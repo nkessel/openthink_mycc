@@ -299,6 +299,37 @@ function mapFeedback_(b) {
   a[Q.fbArea] = String(b.page || '').slice(0, 200);
   if (email) a[Q.fbFollowUp] = 'Yes';
   saveFeedback_(a, email);
+  chatAlert_(msg, email, String(b.page || '').slice(0, 200));
   return { ok: true, message: feedbackThanks_() };
 }
 function feedbackThanks_() { return 'Thank you! Your note went straight to the map team.'; }
+
+/**
+ * Nov 29: an email the moment someone sends a message through the map's chat bubble. Reply-To is the sender (when
+ * they left an email), so answering is just Reply. Who gets it: script property FEEDBACK_ALERT_EMAIL (comma-separated)
+ * if set, otherwise the account that deployed the script. Never blocks the message being saved.
+ */
+function chatAlertTo_() {
+  var one = String(PropertiesService.getScriptProperties().getProperty('FEEDBACK_ALERT_EMAIL') || '').trim();
+  if (one) return one.split(/[,;\s]+/).filter(function (e) { return /@/.test(e); });
+  try { var me = Session.getEffectiveUser().getEmail(); if (me) return [me]; } catch (e) { /* no access */ }
+  return confirmAlertTo_();
+}
+/** Pure: the alert's subject and body. */
+function chatAlertText_(msg, email, page) {
+  var first = msg.replace(/\s+/g, ' ').slice(0, 60);
+  return {
+    subject: 'New chat message on the map: ' + first + (msg.length > 60 ? '…' : ''),
+    body: msg + '\n\n— ' + (email ? email + ' (hit Reply to answer them)' : 'No email left, so there is no way to reply.') +
+      (page ? '\nSent from: ' + page : '') +
+      '\n\nIt is saved on the Feedback tab: ' + ss_().getUrl(),
+  };
+}
+function chatAlert_(msg, email, page) {
+  try {
+    var to = chatAlertTo_();
+    if (!to.length || !mailBudgetOk_(to.length)) return;
+    var t = chatAlertText_(msg, email, page);
+    sendMail_(to.join(','), t.subject, t.body, email);
+  } catch (e) { /* email quota or no mail access: the Feedback tab still has it */ }
+}

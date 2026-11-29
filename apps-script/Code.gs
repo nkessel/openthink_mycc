@@ -55,10 +55,10 @@ function adminEmails_() {
  *  - MAIL_REPLY_TO: where replies go (default: MAIL_FROM).
  * If the shared team account itself deploys the web app, leave MAIL_FROM blank: mail already comes from it.
  */
-function sendMail_(to, subject, body) {
+function sendMail_(to, subject, body, replyToOverride) {
   var p = PropertiesService.getScriptProperties();
   var from = String(p.getProperty('MAIL_FROM') || '').trim().toLowerCase();
-  var replyTo = String(p.getProperty('MAIL_REPLY_TO') || '').trim() || from;
+  var replyTo = String(replyToOverride || '').trim() || String(p.getProperty('MAIL_REPLY_TO') || '').trim() || from;
   var opts = { name: String(p.getProperty('MAIL_NAME') || '').trim() || REGION.title };
   if (replyTo) opts.replyTo = replyTo;
   if (from && typeof GmailApp !== 'undefined') {
