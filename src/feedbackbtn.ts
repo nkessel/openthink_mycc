@@ -8,7 +8,7 @@ import { FORMS } from "./forms.config";
 
 const STORE = "openthink.feedbackPos"; // { side: "left" | "right", y: fraction of the screen height }
 type Pos = { side: "left" | "right"; y: number };
-const ICON = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`;
+const ICON = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`;
 
 let openPanel: ((from?: string) => void) | null = null;
 /** Opens the chat (from the + menu or the note's "let us know" link). */
