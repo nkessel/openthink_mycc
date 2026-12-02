@@ -12,14 +12,12 @@
          Same look as about.html. Google's sign-in setup links here, so keep this address. Update "Last updated" with any change. -->
     <style>
 :root{
-  --bg:#F3F7F5; --surface:#FFFFFF; --ink:#11261F; --muted:#4C615A; --line:#D3DED8; --accent:#0C7559;
+  /* Dec 2: the map's palette, dark only, to match the map and About */
+  --bg:#0a0a0f; --surface:#15151c; --ink:#e5e7eb; --muted:#9ca3af; --line:#2a2a36; --accent:#38bdf8;
   --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
   --f-body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0C1613; --surface:#13221D; --ink:#E5EFEA; --muted:#9CB2A9; --line:#25392F; --accent:#4ECCA2; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0C1613; --surface:#13221D; --ink:#E5EFEA; --muted:#9CB2A9; --line:#25392F; --accent:#4ECCA2; color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
 .wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .about-top{border-bottom:1px solid var(--line);font-size:.875rem}
