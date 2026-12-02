@@ -101,12 +101,12 @@ async function main() {
   }
 
   bootWin.bootPhase?.("build"); // the bar's second stage follows the lines below
-  // The loading lines Nathan picked (2026-10-05): what is loading, then true counts from the data.
-  // Each line says what is loading, with its count running up on screen ("(1/25)" … "(25/25)", index.html)
-  const n = (label: string, count: number) => `Loading ${label} (${count}/${count})`;
-  bootDetail(n("coalitions", data.coalitions.length));
-  bootDetail(n("groups", data.organizations.length));
-  bootDetail(`Linking coalition memberships (${data.edges.length}/${data.edges.length})`);
+  // The loading lines: a warm verb, then a true count from the data (Nathan picked Load 2A, 2026-12-02).
+  // The first number in each line counts up on screen (countUp in index.html).
+  const n = (verb: string, count: number, label: string) => `${verb} ${count} ${label}\u2026`;
+  bootDetail(n("Gathering", data.coalitions.length, "coalitions"));
+  bootDetail(n("Meeting", data.organizations.length, "groups"));
+  bootDetail(n("Linking", data.edges.length, "coalition memberships"));
   await attachThoughts(data);
   // Sector layers (Map settings → Social justice) that this browser has switched on.
   const sectorsOn = await attachSectors(data, currentMap.id);
@@ -117,7 +117,7 @@ async function main() {
   for (const g of groups) g.logo = webLogo(g.logo); // small WebP copies (src/weblogos.ts)
   const bridges = data.organizations.filter((o) => (o.coalition_ids?.length || 0) > 1).length;
   const facts: string[] = [];
-  if (bridges) facts.push(`Finding groups that work across coalitions (${bridges}/${bridges})`);
+  if (bridges) facts.push(n("Finding", bridges, "groups that work across coalitions"));
   // "Connecting N groups across N towns": each placed group goes to its nearest town centre (the map's states' town lists)
   if (currentMap.geo.length) {
     try {
@@ -137,7 +137,7 @@ async function main() {
         }
         if (best && Math.sqrt(bd) < 0.08) { towns.add(best); placed++; } // within ~9 km of a town centre
       }
-      if (towns.size > 1) facts.push(`Connecting ${placed} groups across towns (${towns.size}/${towns.size})`);
+      if (towns.size > 1) facts.push(n("Connecting", placed, `groups across ${towns.size} towns`));
     } catch {
       /* no towns list: skip this line */
     }
@@ -148,15 +148,15 @@ async function main() {
     return t >= now - 12 * 3600e3 && t <= now + days * 864e5;
   }).length;
   const week = eventsWithin(7), month = eventsWithin(30);
-  if (week) facts.push(n("events this week", week));
-  if (month) facts.push(n("events in the next 30 days", month));
+  if (week) facts.push(n("Finding", week, week === 1 ? "event this week" : "events this week"));
+  if (month) facts.push(n("Finding", month, month === 1 ? "event in the next 30 days" : "events in the next 30 days"));
   const projectsNow = groups.flatMap((g) => g.projects || []).filter((p) => (p.status || "active") === "active").length;
-  if (projectsNow) facts.push(n("projects underway", projectsNow));
+  if (projectsNow) facts.push(n("Finding", projectsNow, projectsNow === 1 ? "project underway" : "projects underway"));
   const today = new Date().toISOString().slice(0, 10);
   const acts = groups.flatMap((g) => g.actions || []).filter((a) => !a.deadline || a.deadline >= today);
   const roles = acts.filter((a) => a.kind === "role").length;
-  if (acts.length - roles) facts.push(n("actions you can take", acts.length - roles));
-  if (roles) facts.push(n("volunteer opportunities", roles));
+  if (acts.length - roles) facts.push(n("Finding", acts.length - roles, acts.length - roles === 1 ? "action you can take" : "actions you can take"));
+  if (roles) facts.push(n("Finding", roles, roles === 1 ? "volunteer opportunity" : "volunteer opportunities"));
   // a different order each visit, so a quick load still shows something new
   for (let i = facts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [facts[i], facts[j]] = [facts[j], facts[i]]; }
   for (const f of facts) bootDetail(f);

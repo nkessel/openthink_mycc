@@ -70,7 +70,7 @@
       <button type="button" id="boot-hold" class="boot-hold" title="The map keeps loading behind this screen">Keep this screen open</button>
       <div class="boot-hint" hidden></div>
       <div class="land-text" id="land-dedication">
-        <p>This platform was designed in Natick, Cambridge, and Boston, MA&mdash;on the ancestral homelands of the Massachusett, Nipmuc and Wampanoag peoples.</p>
+        <p>This map was made in Natick, Cambridge, and Boston, MA&mdash;on the ancestral homelands of the Massachusett, Nipmuc and Wampanoag peoples.</p>
         <p>It was built with the help of Claude (AI), which was built on land seized from the Ramaytush Ohlone (San Francisco), and taken from the Duwamish and Suquamish (Seattle) and Lenape (New York) peoples. It runs on data centers in the stolen homeland of the Pokagon Potawatomi in Indiana, and other places whose names we don't yet know. We honor these first peoples, and the lands and waters they have cared for over countless generations.</p>
         <p>With respect and gratitude, we receive the many gifts of the Earth along with the great labors of our sisters and brothers across the planet: including minerals in our computer chips mined by slaves, water extracted for cooling data centers, and the electricity generated from coal, gas, wind, and sunlight that powers this platform.</p>
         <p>We acknowledge the harm woven into this, and commit to its repair, beginning with the return of land to Indigenous peoples and the freedom of enslaved people everywhere.</p>
@@ -245,14 +245,14 @@
         var queue = [], timer = null, shownAt = performance.now(), dwell = 900; // the opening line moves on quickly
         // once the map is ready, the lines still waiting go by quickly instead of keeping everyone waiting
         var dwellFor = function (t) { return finished ? 320 : Math.min(1600, 750 + 16 * t.length); };
-        // "Loading volunteer opportunities (25/25)" shows its count running up from 1
+        // "Meeting 150 groups…" shows its first number running up from 1 (Load 2A, Dec 2)
         function countUp(text) {
-          var m = /^(.*\()(\d+)\/(\d+)(\).*)$/.exec(text);
+          var m = /^(\D*)(\d+)(.*)$/.exec(text);
           if (!m || reduce) { msg.textContent = text; return; }
-          var total = +m[3], t0 = performance.now(), span = Math.min(800, 250 + total * 6);
+          var total = +m[2], t0 = performance.now(), span = Math.min(800, 250 + total * 6);
           (function tick() {
             var f = Math.min(1, (performance.now() - t0) / span);
-            msg.textContent = m[1] + Math.max(1, Math.round(total * f)) + "/" + total + m[4];
+            msg.textContent = m[1] + Math.max(1, Math.round(total * f)) + m[3];
             if (f < 1 && msg.dataset.line === text) requestAnimationFrame(tick);
           })();
         }
@@ -291,7 +291,7 @@
           if (!timer) pump();
         };
         // While the data is still on its way, the line changes every few seconds so the screen never looks stuck.
-        var WAITING = ["Fetching today's events, projects and actions\u2026", "Checking the coalition's sheet for updates\u2026", "Still gathering \u2014 thanks for your patience\u2026"];
+        var WAITING = ["Getting the latest events and actions\u2026", "Almost there\u2026", "Thanks for waiting. It's worth it."]; // Load 3A, Dec 2
         var waitI = 0;
         var waitTimer = setInterval(function () {
           if (phase !== "fetch" || !document.body.contains(boot)) { clearInterval(waitTimer); return; }
