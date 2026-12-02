@@ -1,6 +1,6 @@
 // Chat bubble, always on the map (Nov 23, board 94; Nov 29: a plain support-chat bubble, no "Feedback" label). It opens
-// "Chat with the map team", which goes straight to the Feedback tab of the sheet (apps-script/SignIn.gs, mapFeedback_)
-// and emails the team an alert. No sign-in, no Google Form. Real people answer, so the welcome says replies take 1-3 days.
+// "Write to the map team" (Dec 2, Option A: team faces, a signed people-only note), which goes straight to the Feedback tab of the sheet (apps-script/SignIn.gs, mapFeedback_)
+// and emails the team an alert. No sign-in, no Google Form. Real people answer, so the note says replies take 1-3 days.
 // Drag it anywhere: it snaps to the nearest side and remembers the spot on this device. It starts beside the + button.
 import { h } from "./dom";
 import { api } from "./auth";
@@ -19,7 +19,7 @@ export function openFeedback(from = ""): boolean {
 }
 
 export function createFeedbackButton(where: () => string): void {
-  const btn = h("button", { type: "button", class: "fbk", "aria-haspopup": "dialog", "aria-expanded": "false", title: "Chat with the map team", "aria-label": "Chat with the map team" }) as HTMLButtonElement;
+  const btn = h("button", { type: "button", class: "fbk", "aria-haspopup": "dialog", "aria-expanded": "false", title: "Write to the map team", "aria-label": "Write to the map team" }) as HTMLButtonElement;
   btn.innerHTML = ICON;
   document.body.appendChild(btn);
 
@@ -84,32 +84,34 @@ export function createFeedbackButton(where: () => string): void {
     if (panel.hidden) show(); else close();
   });
 
-  // ---- the panel: a support chat (team greeting, your message, our reply-time note)
-  const TEAM = "MA Climate Organization Map Team";
-  const avatar = () => h("span", { class: "fbk-av", "aria-hidden": "true" }, "MA");
-  const msg = h("textarea", { rows: "3", placeholder: "Type your message…", "aria-label": "Your message" }) as HTMLTextAreaElement;
-  const email = h("input", { type: "email", placeholder: "Your email, so we can reply", autocomplete: "email", "aria-label": "Your email (so we can reply)" }) as HTMLInputElement;
+  // ---- the panel (Dec 2, Option A): the team's faces and names, a signed note saying people read every message
+  // (no bots, no AI), your message, then a plain "Sent" receipt. No avatar and no automatic reply bubble.
+  const TITLE = "Write to the map team";
+  const faces = h("div", { class: "faces", "aria-hidden": "true" },
+    h("span", { class: "face n" }, "N"), h("span", { class: "face a" }, "A"), h("span", { class: "face t" }, "T"));
+  const msg = h("textarea", { rows: "3", placeholder: "Write your message…", "aria-label": "Your message" }) as HTMLTextAreaElement;
+  const email = h("input", { type: "email", placeholder: "Your email (we'll reply there)", autocomplete: "email", "aria-label": "Your email (we'll reply there)" }) as HTMLInputElement;
   const trap = h("input", { type: "text", name: "website", tabindex: "-1", autocomplete: "off", class: "fbk-trap", "aria-hidden": "true" }) as HTMLInputElement;
   const status = h("p", { class: "fbk-status", role: "status", "aria-live": "polite" });
-  const send = h("button", { type: "button", class: "fbk-send" }, "Send") as HTMLButtonElement;
+  const send = h("button", { type: "button", class: "fbk-send" }, "Send to the team") as HTMLButtonElement;
   const x = h("button", { type: "button", class: "fbk-x", "aria-label": "Close" }, "✕");
-  const head = h("div", { class: "fbk-head" }, avatar(),
-    h("div", {}, h("h3", {}, "Chat with the map team"), h("p", { class: "fbk-sub" }, "Real people, not a bot")), x);
-  const greet = h("div", { class: "fbk-msg them" }, avatar(),
-    h("div", { class: "fbk-bubble" },
-      h("p", {}, "Hi there! Ask us anything: feedback, questions, ideas, a group we're missing, or something that looks wrong."),
-      h("p", {}, "This goes to the real team behind the map, so it can take 1 to 3 days for us to reply. Leave your email and we'll answer there.")));
-  const log = h("div", { class: "fbk-log" }, greet);
+  const head = h("div", { class: "fbk-head" }, faces,
+    h("div", {}, h("h3", {}, TITLE), h("p", { class: "fbk-sub" }, "Nathan, Aissata and Turibius")), x);
+  const intro = h("div", { class: "a-intro" },
+    h("span", { class: "human" }, "● Read by people. No bots, no AI."),
+    h("p", {}, "Hi! We're the volunteers who build this map. Every message is read and answered by one of us, by hand."),
+    h("p", {}, "We're a small team, so it can take 1 to 3 days to hear back."),
+    h("span", { class: "sig" }, "— Nathan, Aissata and Turibius"));
+  const log = h("div", { class: "fbk-log" }, intro);
   const form = h("div", { class: "fbk-form" }, msg, email, trap, status, h("div", { class: "fbk-row" }, send));
-  const panel = h("div", { class: "fbk-panel", role: "dialog", "aria-label": "Chat with the map team", hidden: "" }, head, log, form);
+  const panel = h("div", { class: "fbk-panel", role: "dialog", "aria-label": TITLE, hidden: "" }, head, log, form);
   document.body.appendChild(panel);
   function addSent(text: string, replyTo: string) {
     const mine = h("div", { class: "fbk-msg me" }, h("div", { class: "fbk-bubble" }, text));
-    const reply = h("div", { class: "fbk-msg them" }, avatar(), h("div", { class: "fbk-bubble" },
-      replyTo ? `Got it, thank you! We'll reply to ${replyTo} within 1 to 3 days.`
-        : "Got it, thank you! You didn't leave an email, so add it below if you'd like a reply."));
-    reply.setAttribute("aria-label", `${TEAM}: ${reply.textContent}`);
-    log.append(mine, reply);
+    const receipt = h("p", { class: "receipt" }, h("b", {}, "Sent ✓"),
+      replyTo ? ` One of us will read this and reply to ${replyTo}, usually within 1 to 3 days.`
+        : " Add your email below if you'd like a reply.");
+    log.append(mine, receipt);
     log.scrollTop = log.scrollHeight;
   }
   let from = "";

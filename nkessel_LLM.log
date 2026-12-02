@@ -964,3 +964,4 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 
 2026-12-01 (Claude, Opus): sent Wave 1 batch 2 (32) and scheduled batch 3 (36) in Mailmeteor at Nathan's request; recounted email item counts from the live feed first; updated the change request log tab. Why: Nathan asked to send today's blast and schedule the rest.
 2026-11-29 11:45 — Support-chat bubble (no "Feedback" label, 1-3 day reply note) + instant email alert per chat message (SignIn.gs chatAlert_), for Nathan; on branch claude/support-chat until he OKs the design.
+2026-12-02 03:10 — Map chat Option A (team faces + names, signed "no bots, no AI" note, Sent receipt instead of an auto reply; "Write to the map team" in the + menu), rebased claude/support-chat on development_branch, for Nathan.
