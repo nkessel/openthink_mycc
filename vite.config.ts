@@ -33,7 +33,7 @@ export default defineConfig({
   plugins: [versionFile()],
   build: {
     rollupOptions: {
-      input: { main: resolve(__dirname, "index.html"), confirm: resolve(__dirname, "confirm.html") },
+      input: { main: resolve(__dirname, "index.html"), confirm: resolve(__dirname, "confirm.html"), about: resolve(__dirname, "about.html") },
     },
   },
   server: {
