@@ -172,7 +172,7 @@ export function createMapLegend(
   // While open, the title row carries a visible "Hide" pill (Nov 12: the small arrow alone wasn't a clear way out).
   const head = h("button", { class: "map-legend-head", type: "button", "aria-expanded": String(startOpen) },
     h("span", { class: "map-legend-title" }, "Legend"),
-    h("span", { class: "map-legend-close", "aria-hidden": "true" }, "Hide \u2715"));
+    h("span", { class: "map-legend-close", "aria-hidden": "true" }, "\u25BE Hide")); // Dec 2: a caret like the other folds (Nathan: "should have a carat not an X")
   const label = (open: boolean) => head.setAttribute("aria-label", open ? "Hide the legend" : "Show the legend");
   label(startOpen);
   head.addEventListener("click", () => {
