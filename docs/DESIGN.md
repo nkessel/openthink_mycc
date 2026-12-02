@@ -2,6 +2,17 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-02: Loading lines and acknowledgement opening
+
+> "2a and 3a are good.  load 1 needs work.  the main thing is that it repeats the same thing on every load, which makes it seem dumb and repetetive.  let's workshop the land acknowledgement later.  elements of 1A are good, but I want it to start with "This map was made in..." (you can update that sentence now)"
+
+What changed:
+- Load 2A: counting lines read "Meeting 150 groups…", "Finding 5 events this week…", with the number counting up.
+- Load 3A: slow-connection lines are "Getting the latest events and actions…", "Almost there…", "Thanks for waiting. It's worth it."
+- The land acknowledgement now opens "This map was made in Natick, Cambridge, and Boston, MA…". The rest is to be workshopped later.
+
+Still open: the first loading line should change from visit to visit (new options in the Doorway mockup).
+
 ## 2026-12-02: About page
 
 > "the about page shouldn't have a different design language from the map. the color scheme is quite different. also the contact form should be centered, and let's make the "how to get involved" sections highlight on hover (instead of on scroll) for desktop interfaces. let's make that section, and the additional contributors (please call the section that instead of "key"), and any other relevant sections more centered instead of left-aligned. 100% should be "free and volunteer-run" / any other numbers or figures that can replace the "since 2021" number? / also, in my bio, please add "in 2021" after "created the first map""
