@@ -4,6 +4,19 @@ Read this first, then `CLAUDE.md` and `LLM_GUIDELINES.md`. **Update this file at
 first under "Recent"), so the next person or account can pick up without a separate handoff doc.
 This repo is public: no emails, phone numbers, passwords or private sheet contents here.
 
+## Account handover (Dec 2)
+Nathan is moving this work to another Claude account. This file, `CLAUDE.md` and `LLM_GUIDELINES.md` are enough to pick up the code. Private links (review pages, people, outreach details) are in Nathan's handover doc, outside this public repo.
+
+State on Dec 2:
+1. **Live:** `development_branch` at 9b358e3 (support chat Option A, PR #175). Apps Script deployed as **Version 21** on the same web-app URL: each chat message is saved to the Feedback tab and emailed right away to the account that deployed the script, with Reply-To set to the sender. No test message has been sent yet.
+2. **Waiting on Nathan's OK:** the About page, branch `claude/about-page` (`about.html`, photos in `public/about/`, an About link at the end of the top bar). Its contact form uses the existing `feedback` action, so no script deploy is needed. Review codes AB-1 to AB-3. After his OK: PR into `development_branch`, merge, check the live page.
+3. **Outreach Wave 1** (team-run, Mailmeteor on the team account): batch 3 scheduled Wed Dec 2, 10:01 am; reminder 1 Wed Dec 9; last call Tue Dec 15; final day Fri Dec 18; remove unverified items Mon Dec 21 (pending team OK).
+4. **Not set up:** text alerts for chat messages (needs a paid SMS service). The Google sign-in button, sender account, default branch and a broken event link are under "Waiting on a person".
+
+How Nathan likes to work: one thing at a time and short messages; every decision gets a code with a link to its exact spot in a mockup of the real page; do every step you can and hand him only what must be his; ask before sending updates he didn't ask for.
+
+Access a new account needs (granted by Nathan; nothing was changed for this handover): this GitHub repo, the data sheet and its Apps Script (deployed from Nathan's Google account), the "Running: Climate Network Map" doc, and Mailmeteor on the team account.
+
 ## Direction
 - Moving from Google Forms to point people adding and editing their group's information directly on the map. First step: the confirmation screen (`apps-script/Confirm.gs`, one private link per group). Forms keep working during the switch.
 - Research items for Nathan: dynamic hosting (Vercel free plan is personal/non-commercial only; Cloudflare Workers free = 100k requests/day; Turibius's Raspberry Pi), Google sign-in on the map (a free OAuth client ID; the script verifies the token).
@@ -30,6 +43,7 @@ This repo is public: no emails, phone numbers, passwords or private sheet conten
 
 ## Recent (newest first)
 
+- **Dec 2:** account handover section added above. About page built on branch `claude/about-page` from the settled About design (team, story, get involved, values, contact form), waiting on Nathan's OK of AB-1 to AB-3.
 - **Dec 1:** Wave 1 batch 2 sent from Mailmeteor (dashboard, maclimateorgmap): 6 emails with template A (tab "Tue A (6)") + 26 with template B ("Tue B (26)"), 12:10 pm. Batch 3 scheduled Wed 12/2 10:01 am: "Wed A (10)" + "Wed B (26)". Item counts in the emails were recomputed from the live feed (upcoming events only, as of the send day) on Nov 24 and rechecked Dec 1 (no change); 16 of 68 rows had changed since Nov 18. MA Youth for Climate Justice's link showed "opened" before we ever emailed them (ask the team). Change request log tab (Running doc, t.2ssb17l9rm8h) updated: top reformatted like the 10-01 tab, Oct 30 to Dec 1 work added, done items struck through.
 - **Dec 2 (branch `claude/support-chat`, Nathan picked Option A):** the chat now reads "Write to the map team" with the team's faces and names (Nathan, Aissata, Turibius; initials for now), a signed note "Read by people. No bots, no AI." with the 1-3 day reply time, and after sending a plain "Sent ✓ One of us will read this and reply to …" receipt (no avatar, no automatic reply bubble). Chat icon is bigger (30px). The instant email alert needs SignIn.gs + Code.gs pasted into the sheet's Apps Script and a new version deployed.
 - **Nov 29 (branch `claude/support-chat`, waiting on Nathan's OK of the look):** the Feedback pill is now a round support-chat bubble (no label) that opens "Chat with the map team": team greeting bubble saying real people answer within 1 to 3 days, message + "Your email, so we can reply", Enter sends, the sent message and an instant "Got it" note stay in the chat. + menu item renamed to match. SignIn.gs `chatAlert_`: emails each new chat message right away to script property `FEEDBACK_ALERT_EMAIL`, else the account that deployed the script (Nathan), Reply-To = the sender. **Needs SignIn.gs + Code.gs (sendMail_ reply-to) deployed as a new script version** for the alert. Design review page with codes SC-1..SC-6, AL-1: https://claude.ai/artifact/2QRvEuWCW3aC8xRw8ofpqB
