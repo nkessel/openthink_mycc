@@ -63,7 +63,7 @@ const ctx = {
   ContentService: { MimeType: { JSON: "json" }, createTextOutput: (s) => ({ getContent: () => s, setMimeType() { return this; } }) },
   HtmlService: { createHtmlOutput: (h) => ({ html: h, setTitle() { return this; }, addMetaTag() { return this; } }) },
   LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
-  Session: { getScriptTimeZone: () => "America/New_York", getActiveUser: () => ({ getEmail: () => "" }) },
+  Session: { getScriptTimeZone: () => "America/New_York", getActiveUser: () => ({ getEmail: () => "" }), getEffectiveUser: () => ({ getEmail: () => "deployer@example.org" }) },
   MailApp: { sendEmail: (to, subject, body, opts) => mail.push({ to, subject, body, opts }), getRemainingDailyQuota: () => mailQuota.left },
   // Apps Script's Utilities, backed by Node's crypto (bytes come back signed, as in Apps Script)
   Utilities: {
@@ -1208,5 +1208,20 @@ console.log("second round trip (org-owned items, locations, links) OK");
   assert.match(post({ action: "feedback", message: "x", email: "nope" }).error, /doesn't look right/);
   const n0 = fbRows().length;
   assert.ok(post({ action: "feedback", message: "spam", website: "http://x" }).ok); assert.equal(fbRows().length, n0, "honeypot: nothing kept");
+  // chat alert: an email right away, to the deploying account (or FEEDBACK_ALERT_EMAIL), Reply-To the sender
+  let m0 = mail.length;
+  assert.ok(post({ action: "feedback", message: "Can my group join?", email: "asker@example.org", page: "Network map" }).ok);
+  let alert = mail.slice(m0).find((m) => /New chat message/.test(m.subject));
+  assert.ok(alert, "chat alert sent"); assert.equal(alert.to, "deployer@example.org"); assert.equal(alert.opts.replyTo, "asker@example.org");
+  assert.match(alert.subject, /Can my group join\?/); assert.match(alert.body, /Can my group join\?/); assert.match(alert.body, /Network map/);
+  props.FEEDBACK_ALERT_EMAIL = "a@example.org, b@example.org";
+  m0 = mail.length;
+  assert.ok(post({ action: "feedback", message: "No email here", email: "" }).ok);
+  alert = mail.slice(m0).find((m) => /New chat message/.test(m.subject));
+  assert.equal(alert.to, "a@example.org,b@example.org"); assert.match(alert.body, /No email left/);
+  m0 = mail.length;
+  post({ action: "feedback", message: "spam", website: "http://x" });
+  assert.equal(mail.length, m0, "honeypot: no alert");
+  delete props.FEEDBACK_ALERT_EMAIL;
   console.log("sign-in OK");
 }

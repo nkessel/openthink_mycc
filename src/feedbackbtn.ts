@@ -1,5 +1,6 @@
-// Feedback button, always on the map (Nov 23, board 94): a small "Feedback" pill that opens "Send us a note", which
-// goes straight to the Feedback tab of the sheet (apps-script/SignIn.gs, mapFeedback_). No sign-in, no Google Form.
+// Chat bubble, always on the map (Nov 23, board 94; Nov 29: a plain support-chat bubble, no "Feedback" label). It opens
+// "Write to the map team" (Dec 2, Option A: team faces, a signed people-only note), which goes straight to the Feedback tab of the sheet (apps-script/SignIn.gs, mapFeedback_)
+// and emails the team an alert. No sign-in, no Google Form. Real people answer, so the note says replies take 1-3 days.
 // Drag it anywhere: it snaps to the nearest side and remembers the spot on this device. It starts beside the + button.
 import { h } from "./dom";
 import { api } from "./auth";
@@ -7,10 +8,10 @@ import { FORMS } from "./forms.config";
 
 const STORE = "openthink.feedbackPos"; // { side: "left" | "right", y: fraction of the screen height }
 type Pos = { side: "left" | "right"; y: number };
-const ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`;
+const ICON = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`;
 
 let openPanel: ((from?: string) => void) | null = null;
-/** Opens "Send us a note" (from the + menu or the note's "let us know" link). */
+/** Opens the chat (from the + menu or the note's "let us know" link). */
 export function openFeedback(from = ""): boolean {
   if (!openPanel) return false;
   openPanel(from);
@@ -18,8 +19,8 @@ export function openFeedback(from = ""): boolean {
 }
 
 export function createFeedbackButton(where: () => string): void {
-  const btn = h("button", { type: "button", class: "fbk", "aria-haspopup": "dialog", "aria-expanded": "false", title: "Send feedback (drag to move)" }) as HTMLButtonElement;
-  btn.innerHTML = `${ICON}<span>Feedback</span>`;
+  const btn = h("button", { type: "button", class: "fbk", "aria-haspopup": "dialog", "aria-expanded": "false", title: "Write to the map team", "aria-label": "Write to the map team" }) as HTMLButtonElement;
+  btn.innerHTML = ICON;
   document.body.appendChild(btn);
 
   let pos: Pos | null = null;
@@ -83,26 +84,41 @@ export function createFeedbackButton(where: () => string): void {
     if (panel.hidden) show(); else close();
   });
 
-  // ---- the panel
-  const msg = h("textarea", { rows: "4", placeholder: "What's on your mind? An idea, a bug, a group we're missing…", "aria-label": "Your note" }) as HTMLTextAreaElement;
-  const email = h("input", { type: "email", placeholder: "Your email (optional, if you'd like a reply)", autocomplete: "email", "aria-label": "Your email (optional)" }) as HTMLInputElement;
+  // ---- the panel (Dec 2, Option A): the team's faces and names, a signed note saying people read every message
+  // (no bots, no AI), your message, then a plain "Sent" receipt. No avatar and no automatic reply bubble.
+  const TITLE = "Write to the map team";
+  const faces = h("div", { class: "faces", "aria-hidden": "true" },
+    h("span", { class: "face n" }, "N"), h("span", { class: "face a" }, "A"), h("span", { class: "face t" }, "T"));
+  const msg = h("textarea", { rows: "3", placeholder: "Write your message…", "aria-label": "Your message" }) as HTMLTextAreaElement;
+  const email = h("input", { type: "email", placeholder: "Your email (we'll reply there)", autocomplete: "email", "aria-label": "Your email (we'll reply there)" }) as HTMLInputElement;
   const trap = h("input", { type: "text", name: "website", tabindex: "-1", autocomplete: "off", class: "fbk-trap", "aria-hidden": "true" }) as HTMLInputElement;
   const status = h("p", { class: "fbk-status", role: "status", "aria-live": "polite" });
-  const send = h("button", { type: "button", class: "fbk-send" }, "Send") as HTMLButtonElement;
+  const send = h("button", { type: "button", class: "fbk-send" }, "Send to the team") as HTMLButtonElement;
   const x = h("button", { type: "button", class: "fbk-x", "aria-label": "Close" }, "✕");
-  const form = h("div", { class: "fbk-form" },
-    h("h3", {}, "Send us a note"),
-    h("p", { class: "fbk-sub" }, "Ideas, bugs, a group we're missing: it goes straight to the map team."),
-    msg, email, trap, status,
-    h("div", { class: "fbk-row" }, h("span", { class: "fbk-hint" }, "Read by a person"), send));
-  const thanks = h("div", { class: "fbk-thanks", hidden: "" }, h("div", { class: "fbk-check", "aria-hidden": "true" }, "✓"), h("p", {}, "Thank you! Your note went straight to the map team."));
-  const panel = h("div", { class: "fbk-panel", role: "dialog", "aria-label": "Send us a note", hidden: "" }, x, form, thanks);
+  const head = h("div", { class: "fbk-head" }, faces,
+    h("div", {}, h("h3", {}, TITLE), h("p", { class: "fbk-sub" }, "Nathan, Aissata and Turibius")), x);
+  const intro = h("div", { class: "a-intro" },
+    h("span", { class: "human" }, "● Read by people. No bots, no AI."),
+    h("p", {}, "Hi! We're the volunteers who build this map. Every message is read and answered by one of us, by hand."),
+    h("p", {}, "We're a small team, so it can take 1 to 3 days to hear back."),
+    h("span", { class: "sig" }, "— Nathan, Aissata and Turibius"));
+  const log = h("div", { class: "fbk-log" }, intro);
+  const form = h("div", { class: "fbk-form" }, msg, email, trap, status, h("div", { class: "fbk-row" }, send));
+  const panel = h("div", { class: "fbk-panel", role: "dialog", "aria-label": TITLE, hidden: "" }, head, log, form);
   document.body.appendChild(panel);
+  function addSent(text: string, replyTo: string) {
+    const mine = h("div", { class: "fbk-msg me" }, h("div", { class: "fbk-bubble" }, text));
+    const receipt = h("p", { class: "receipt" }, h("b", {}, "Sent ✓"),
+      replyTo ? ` One of us will read this and reply to ${replyTo}, usually within 1 to 3 days.`
+        : " Add your email below if you'd like a reply.");
+    log.append(mine, receipt);
+    log.scrollTop = log.scrollHeight;
+  }
   let from = "";
 
   function aim() {
     const r = btn.getBoundingClientRect(), W = innerWidth, H = innerHeight, m = 12;
-    const pw = Math.min(340, W - 2 * m), ph = panel.offsetHeight || 300;
+    const pw = Math.min(360, W - 2 * m), ph = panel.offsetHeight || 420;
     const left = Math.min(Math.max(r.left + r.width / 2 < W / 2 ? r.left : r.right - pw, m), W - pw - m);
     const above = r.top - ph - 10 > m;
     panel.style.left = `${left}px`;
@@ -111,7 +127,7 @@ export function createFeedbackButton(where: () => string): void {
   }
   function show(f = "") {
     from = f;
-    form.hidden = false; thanks.hidden = true; status.textContent = "";
+    status.textContent = "";
     panel.hidden = false; panel.classList.remove("closing");
     aim();
     btn.setAttribute("aria-expanded", "true");
@@ -129,9 +145,11 @@ export function createFeedbackButton(where: () => string): void {
   panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); btn.focus(); } });
   document.addEventListener("pointerdown", (e) => { if (!panel.hidden && !panel.contains(e.target as Node) && !btn.contains(e.target as Node)) close(); });
 
+  // Enter sends, Shift+Enter makes a new line (as in other chats)
+  msg.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send.click(); } });
   send.addEventListener("click", async () => {
     const text = msg.value.trim();
-    if (!text) { status.textContent = "Please write a note first."; msg.focus(); return; }
+    if (!text) { status.textContent = "Please type a message first."; msg.focus(); return; }
     send.disabled = true;
     status.textContent = "Sending…";
     const page = [where(), from].filter(Boolean).join(" · ");
@@ -139,15 +157,15 @@ export function createFeedbackButton(where: () => string): void {
     send.disabled = false;
     if (r.ok) {
       status.textContent = "";
-      form.hidden = true; thanks.hidden = false;
+      addSent(text, email.value.trim());
       msg.value = "";
-      setTimeout(close, 2600);
+      msg.focus();
       return;
     }
     if (/reload the page/i.test(r.error || "") && FORMS.feedback.url) {
       // the sheet script hasn't been updated with the Feedback button yet: use the feedback form, note copied
       try { await navigator.clipboard.writeText(text); } catch { /* no clipboard */ }
-      status.textContent = "Opening the feedback form; your note is copied, so you can paste it there.";
+      status.textContent = "Opening the feedback form; your message is copied, so you can paste it there.";
       window.open(FORMS.feedback.url, "_blank", "noopener");
       return;
     }
