@@ -282,6 +282,8 @@ section{padding-block:clamp(36px,6vw,64px);border-top:1px solid var(--line)}
 
 footer{border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
 footer .wrap{padding-block:28px 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.footer-link{color:inherit}
 
 .toast{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none;
   padding:0 max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -829,7 +831,7 @@ footer .wrap{padding-block:28px 40px}
     x.w.appendChild(ul);var th=el('div','sec-head');th.style.margin='0';th.appendChild(field('p','partners.thanks','thanks'));th.appendChild(code('TH-2'));x.w.appendChild(th);
     return x.s;
   }
-  function buildFooter(){var f=el('footer');f.id='footer';var w=el('div','wrap');w.appendChild(field('p','footer'));f.appendChild(w);return f;}
+  function buildFooter(){var f=el('footer');f.id='footer';var w=el('div','wrap');w.appendChild(field('p','footer'));var pp=el('a','footer-link','Privacy policy');pp.href='./privacy.html';var pl=el('p');pl.appendChild(pp);w.appendChild(pl);f.appendChild(w);return f;}
   function buildBar(){
     var b=el('div','bar');b.id='bar';var w=el('div','wrap');
     var left=el('span');left.appendChild(el('strong',null,'Private draft'));

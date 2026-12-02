@@ -190,6 +190,8 @@ export function accountButton(): HTMLElement {
       ...(googleEnabled() ? [gbox] : []),
       emailBox(msg, () => undefined),
       msg,
+      // Dec 2: Google's sign-in setup asks for a privacy policy link where people sign in.
+      h("p", { class: "acct-note acct-privacy" }, h("a", { href: "./privacy.html", target: "_blank", rel: "noopener" }, "Privacy policy")),
     );
   }
 

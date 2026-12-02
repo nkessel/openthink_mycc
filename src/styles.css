@@ -3217,6 +3217,8 @@ html, body { overflow-x: clip; max-width: 100%; }
 .acct-head { font-weight: 700; font-size: 15px; }
 .acct-email { margin: 0; font-weight: 600; word-break: break-all; }
 .acct-note, .acct-label { margin: 0; font-size: 13px; color: var(--text-dim); }
+.acct-privacy a { color: var(--text-dim); }
+.acct-privacy a:hover { color: var(--accent); }
 .acct-msg { margin: 0; font-size: 13px; }
 .acct-msg:empty { display: none; }
 .acct-google { min-height: 44px; }
