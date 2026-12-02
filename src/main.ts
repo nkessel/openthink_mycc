@@ -73,7 +73,14 @@ async function main() {
   // The map's name at the top of the loading screen, and the welcome line while the data is on its way
   const bootTitle = document.querySelector<HTMLElement>("#boot .boot-title");
   if (bootTitle) bootTitle.textContent = currentMap.fullTitle;
-  {
+  // When the map reloads itself for newer data (applyLateUpdate), the small card says what's new instead of welcoming
+  // again, and skips the counts you just saw (Nathan picked Load 4B, 2026-12-02).
+  const quick = !!document.getElementById("boot")?.classList.contains("quick");
+  if (quick) {
+    let line = "";
+    try { line = sessionStorage.getItem(REFRESH_KEY) || ""; sessionStorage.removeItem(REFRESH_KEY); } catch { /* ignore */ }
+    bootDetail(line || REFRESH_FALLBACK);
+  } else {
     const WELCOME = ["Inviting everyone to a seat at the table\u2026", "Making room for every voice\u2026"];
     let v = 0;
     try { v = Number(localStorage.getItem("openthink.visits")) || 0; } catch { /* private mode */ }
@@ -104,9 +111,11 @@ async function main() {
   // The loading lines: a warm verb, then a true count from the data (Nathan picked Load 2A, 2026-12-02).
   // The first number in each line counts up on screen (countUp in index.html).
   const n = (verb: string, count: number, label: string) => `${verb} ${count} ${label}\u2026`;
-  bootDetail(n("Gathering", data.coalitions.length, "coalitions"));
-  bootDetail(n("Meeting", data.organizations.length, "groups"));
-  bootDetail(n("Linking", data.edges.length, "coalition memberships"));
+  if (!quick) {
+    bootDetail(n("Gathering", data.coalitions.length, "coalitions"));
+    bootDetail(n("Meeting", data.organizations.length, "groups"));
+    bootDetail(n("Linking", data.edges.length, "coalition memberships"));
+  }
   await attachThoughts(data);
   // Sector layers (Map settings → Social justice) that this browser has switched on.
   const sectorsOn = await attachSectors(data, currentMap.id);
@@ -159,7 +168,7 @@ async function main() {
   if (roles) facts.push(n("Finding", roles, roles === 1 ? "volunteer opportunity" : "volunteer opportunities"));
   // a different order each visit, so a quick load still shows something new
   for (let i = facts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [facts[i], facts[j]] = [facts[j], facts[i]]; }
-  for (const f of facts) bootDetail(f);
+  if (!quick) for (const f of facts) bootDetail(f);
   // The map's first view uses the 32px copies for groups (graph.ts sharpens them later); coalitions are few and large.
   const logosReady = preloadLogos([...data.coalitions.map((c) => c.logo), ...data.organizations.map((o) => tinyLogo(o.logo))]);
 
@@ -507,9 +516,32 @@ let lastErrBg: unknown = null;
  */
 let touched = false;
 for (const ev of ["pointerdown", "keydown", "wheel", "touchstart"]) window.addEventListener(ev, () => { touched = true; }, { once: true, capture: true, passive: true });
-function applyLateUpdate() {
+const REFRESH_KEY = "openthink.refreshline";
+const REFRESH_FALLBACK = "Updating the map with the latest groups and events\u2026";
+/** The refresh card's line (Load 4B): what the newer data adds, e.g. "Adding 2 new events and 1 new group…". */
+function refreshLine(was: DataFile, now: DataFile): string {
+  const all = (d: DataFile) => [...d.coalitions, ...d.organizations];
+  // key-sorted, so the same group from the snapshot and from the sheet compares equal
+  const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
+  const before = new Map(all(was).map((g) => [g.id, stable(g)]));
+  const oldEvents = new Set(all(was).flatMap((g) => (g.events || []).map((e) => e.id)));
+  let groups = 0, events = 0, changed = 0;
+  for (const g of all(now)) {
+    const b = before.get(g.id);
+    if (b === undefined) groups++;
+    else if (b !== stable(g)) changed++;
+    for (const e of g.events || []) if (!oldEvents.has(e.id)) events++;
+  }
+  const count = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
+  const parts = [events && count(events, "new event", "new events"), groups && count(groups, "new group", "new groups")].filter(Boolean);
+  if (parts.length) return `Adding ${parts.join(" and ")}\u2026`;
+  if (changed) return `Updating details for ${count(changed, "group", "groups")}\u2026`;
+  return REFRESH_FALLBACK;
+}
+function applyLateUpdate(was?: DataFile, now?: DataFile) {
   if (touched || document.visibilityState !== "visible") return;
   try { sessionStorage.setItem("openthink.quickboot", "1"); } catch { /* ignore */ }
+  try { if (was && now) sessionStorage.setItem(REFRESH_KEY, refreshLine(was, now)); } catch { /* ignore */ }
   location.reload();
 }
 
@@ -585,7 +617,8 @@ async function loadData(map: MapDef = currentMap): Promise<DataFile> {
       if (!first) return live; // nothing else to show: wait for the sheet after all
     }
     const shownKey = strip(first);
-    live.then((d) => { if (strip(d) !== shownKey) applyLateUpdate(); }).catch(() => { /* offline: keep what is shown */ });
+    const shownCopy = JSON.parse(shownKey) as DataFile; // the map changes its own copy as it opens (thoughts, recurring dates)
+    live.then((d) => { if (strip(d) !== shownKey) applyLateUpdate(shownCopy, d); }).catch(() => { /* offline: keep what is shown */ });
     return first;
   }
   let lastErr: unknown = null;

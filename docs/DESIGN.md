@@ -2,6 +2,16 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-02: Refresh card (Load 4B)
+
+> "Also, this is used as the default loading screen when loading updates, yes?  So unless it's just shown on the welcome screen, there should be more clear indication of what is loading"
+
+> "Let's push the load 4 lines.  The 1D lines still need revision/review"
+
+When the map reloads itself for newer data, the small card now says what's new ("Adding 2 new events and 1 new group…", or "Updating details for 5 groups…") instead of the welcome line, and skips the counts. If nothing countable changed it says "Updating the map with the latest groups and events…".
+
+Still open: the ten 1D welcome lines need revision and Nathan's review before going live.
+
 ## 2026-12-02: Sign-in confirmation (Sign 1A)
 
 > "This is good, but sign out should be just a small text link (maybe even red) and the default colored button should be the button to continue to the map"
