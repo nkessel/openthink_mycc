@@ -168,21 +168,24 @@ export function accountButton(): HTMLElement {
   function renderPanel() {
     const s = session();
     if (s) {
+      // Dec 2 (Sign 1A): the panel says it worked. Nathan: "sign out should be just a small text link (maybe even red)
+      // and the default colored button should be the button to continue to the map"
+      const go = h("button", { type: "button", class: "acct-go" }, "Continue to the map");
+      go.addEventListener("click", () => { setOpen(false); btn.focus(); });
       const out = h("button", { type: "button", class: "acct-out" }, "Sign out");
       out.addEventListener("click", () => { signOut(); setOpen(false); });
       panel.replaceChildren(
-        h("div", { class: "acct-head" }, "Signed in"),
+        h("div", { class: "acct-head acct-done" }, h("span", { class: "acct-ok", "aria-hidden": "true" }, "\u2713"), "You're signed in"),
         h("p", { class: "acct-email" }, s.email),
-        h("p", { class: "acct-note" }, `Until ${new Date(s.expires).toLocaleDateString(undefined, { month: "short", day: "numeric" })} on this device. The + forms are sent straight to the map for the groups you're a point person for.`),
-        out,
+        h("p", { class: "acct-note" }, `You'll stay signed in on this device until ${new Date(s.expires).toLocaleDateString(undefined, { month: "short", day: "numeric" })}.`),
+        h("div", { class: "acct-actions" }, go, out),
       );
       return;
     }
     const msg = h("p", { class: "acct-msg", role: "status" });
     const gbox = h("div", { class: "acct-google" });
     googleButton(gbox, (r) => {
-      if (r.ok) setOpen(false);
-      else msg.textContent = r.error || "Google sign-in didn't work.";
+      if (!r.ok) msg.textContent = r.error || "Google sign-in didn't work."; // on success the panel stays open and shows "You're signed in"
     });
     panel.replaceChildren(
       h("div", { class: "acct-head" }, "Sign in"),

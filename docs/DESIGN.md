@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-02: Sign-in confirmation (Sign 1A)
+
+> "This is good, but sign out should be just a small text link (maybe even red) and the default colored button should be the button to continue to the map"
+
+After signing in, the panel stays open and says "You're signed in" with a green check, the email and how long it lasts. The main button is "Continue to the map"; Sign out is a small red text link. It no longer explains the + forms ("no need to explain about the + button").
+
 ## 2026-12-02: Loading lines and acknowledgement opening
 
 > "2a and 3a are good.  load 1 needs work.  the main thing is that it repeats the same thing on every load, which makes it seem dumb and repetetive.  let's workshop the land acknowledgement later.  elements of 1A are good, but I want it to start with "This map was made in..." (you can update that sentence now)"
@@ -41,4 +47,4 @@ The legend's hide button is now "▾ Hide", matching the other folds.
 
 > (on the mockup) "no need to explain about the + button"
 
-Options are in the Doorway mockup (Load 1–3, Ack 1, Sign 1). Picks not made yet.
+Options are in the Doorway mockup. Load 2A, 3A and Sign 1A are picked; Load 1 and the acknowledgement are still open.
