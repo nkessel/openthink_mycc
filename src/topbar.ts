@@ -166,6 +166,13 @@ export function createTopbar(
     buttons.set(t.id, btn);
     nav.appendChild(btn);
   }
+  // Dec 2: the About page (about.html: who makes the map, its story, how to get involved, contact form). A plain link,
+  // last in the bar and in the phone menu, styled like the other pages. Only the Massachusetts map has one.
+  if (currentMap.id === "ma") {
+    const hint = "Who makes the map, its story, and how to get involved";
+    nav.appendChild(h("a", { class: "tab tab-about", href: "about.html", title: hint },
+      h("span", { class: "tab-label" }, "About"), h("span", { class: "tab-hint" }, hint)));
+  }
   // (No "Switch map…" item: the other maps stay a quiet extra, reached by long-pressing or right-clicking the title.)
   bar.appendChild(nav);
   bar.appendChild(accessibilityButton());
