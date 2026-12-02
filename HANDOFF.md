@@ -12,7 +12,8 @@ State on Dec 2:
 2. **Live: About page** (PR #177, Dec 2, Nathan OK'd AB-1 to AB-3): `about.html`, photos in `public/about/`, an About link at the end of the top bar. Its contact form uses the existing `feedback` action (Feedback tab + email alert). Content comes from Nathan's edited About page draft; Turibius's OK on his bio and photo isn't confirmed.
 3. **Outreach Wave 1** (team-run, Mailmeteor on the team account): batch 3 scheduled Wed Dec 2, 10:01 am (it sends on its own; don't schedule it again); reminder 1 Wed Dec 9; last call Tue Dec 15; final day Fri Dec 18; remove unverified items Mon Dec 21 (pending team OK).
 4. **Live: privacy policy** at `/privacy.html` (Dec 2, Nathan approved the text as "PP: OK"). Linked from the About page footer and the Sign in panel. Google's sign-in setup points to this address, so keep it.
-5. **Not set up:** text alerts for chat messages (needs a paid SMS service). The Google sign-in button, sender account, default branch and a broken event link are under "Waiting on a person".
+5. **Live: Sign in with Google** (Dec 2): client ID in the script property `GOOGLE_CLIENT_ID` and `src/signin.config.ts`, Google Cloud app published.
+6. **Not set up:** text alerts for chat messages (needs a paid SMS service). The sender account, default branch and a broken event link are under "Waiting on a person".
 
 Deploy gotcha: if "Deploy to GitHub Pages" fails at deploy-pages with "Fetching artifact metadata failed", a re-run fails again (two artifacts with one name). Start a fresh run instead: Actions → Deploy to GitHub Pages → Run workflow on `development_branch`.
 
@@ -39,13 +40,14 @@ Access a new account needs (granted by Nathan; nothing was changed for this hand
 ## Waiting on a person
 1. **Confirmation links: deployed, ready to send** (Nov 4). PR #114 merged, script deployed as Version 8 (same web-app URL), "Update confirmation link addresses" run (0 changed; link cells are now plain text). 158 links (150 groups + 8 coalitions). Tested: one org link loads and "Save for later" saves (test row reset to its earlier status). Not yet tested: a browser with 2 Google accounts signed in, a coalition link, Finalize and Submit. To test a link without losing its tracking, set its status to `test sent` first (opening keeps that status), then reset status and clear `opened_at`/`saved_at`/`draft` after. Sending them (Wave 1) is the team's call. Optional: script property `ADMIN_EMAILS`.
 2. **Sign-in on the map: live** (Nov 6). PR #116 merged; Code.gs + Confirm.gs + SignIn.gs deployed as Version 9 (same web-app URL). Tested live: data, confirm API, "Confirm with email" (login link arrived). Still to do:
-   - **Google button**: sign in to Google Cloud as maclimateorgmap@gmail.com, create the OAuth web client ID (origin https://ma.climateorgmap.earth), put it in script property `GOOGLE_CLIENT_ID` and `src/signin.config.ts` (small PR). Until then the button stays hidden.
+   - **Google button: done Dec 2.** OAuth web client in Google Cloud (team account; origins https://ma.climateorgmap.earth and http://localhost:5173, no redirect URIs; app published Dec 2 so any Google account can sign in). The client ID is in script property `GOOGLE_CLIENT_ID` and `src/signin.config.ts`. Privacy policy for the consent screen: `/privacy.html`.
    - **Sender**: `MAIL_FROM` = maclimateorgmap@gmail.com and `MAIL_NAME` = "MA Climate Organization Map Team" are set, and the address is verified as "Send mail as" on nathandkessel@gmail.com. But the script wasn't granted Gmail access (that needs full read/send access to Nathan's personal mail), so mail goes out from nathandkessel@gmail.com with the team name and replies to the team inbox. Decision (Nathan, Nov 6): keep it that way for now; after the Nov 7 conference, have the team account deploy the script (option B) so mail comes from it with send-only permission. That changes the web-app URL: update `DEFAULT_WEB_APP_URL`, `src/data.config.ts` and the link sheet.
 3. **Default branch** on GitHub (`development_branch` vs `main`): Nathan's call.
 4. **Event descriptions**: 25 upcoming/recurring events rewritten from their own pages on Oct 29 (Change Log row). Broken link: passive_house_massachusetts_e3 (Green Building Showcase page is 404).
 
 ## Recent (newest first)
 
+- **Dec 2 (late):** Sign in with Google switched on: client ID set as script property `GOOGLE_CLIENT_ID` (no redeploy needed; properties are read at run time) and in `src/signin.config.ts`. Nathan published the Google Cloud app the same night.
 - **Dec 2 (late):** privacy policy page (`privacy.html`, same look as About) with the text Nathan approved, linked from the About footer and the Sign in panel, for the Google sign-in app's setup.
 - **Dec 2 (later):** About page live (PR #177). Its first Pages deploy failed on a GitHub artifact error; a fresh manual run deployed d8963fd. Checked live: About link in the top bar, the page, photos and contact form.
 - **Dec 2:** account handover section added above. About page built on branch `claude/about-page` from the settled About design (team, story, get involved, values, contact form), waiting on Nathan's OK of AB-1 to AB-3.
