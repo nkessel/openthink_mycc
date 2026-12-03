@@ -1616,11 +1616,17 @@ a.tab { display: inline-flex; align-items: center; text-decoration: none; } /* A
   box-shadow: var(--shadow);
 }
 .view.map.sidebar-collapsed .sidebar-show {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  box-sizing: border-box;
 }
+.sidebar-show svg { flex: none; }
+/* Dec 3: room for the wider "Map settings" button beside the search box */
 .view.map.sidebar-collapsed .graph-overlay {
-  left: 104px;
-  width: min(340px, calc(100% - 116px));
+  left: 148px;
+  width: min(340px, calc(100% - 160px));
 }
 
 /* ---------- Brand + tabs fit on one line ---------- */
@@ -3524,3 +3530,12 @@ html, body { overflow-x: clip; max-width: 100%; }
 .fbk-status:empty { display: none; }
 @media print { .fbk, .fbk-panel { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fbk, .fbk.snapping { transition: none; } .fbk-panel, .fbk-panel.closing, .fbk-msg { animation: none; } }
+
+/* Dec 3 (Nathan): Settings 3B, Partners 1A, Access 1A + 2A */
+.map-legend .legend-more { display: block; width: 100%; appearance: none; background: none; border: 0; border-top: 1px solid var(--border); margin: 8px 0 0; padding: 8px 0 2px; color: var(--accent); font: inherit; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; }
+.map-legend .legend-more:hover, .map-legend .legend-more:focus-visible { text-decoration: underline; outline: none; }
+.org-link-hint { margin: -2px 0 8px; }
+.a11y-more { display: block; width: 100%; appearance: none; background: none; border: 0; border-top: 1px solid var(--border); margin-top: 4px; padding: 10px 0 6px; text-align: left; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: pre-wrap; }
+.a11y-more:hover, .a11y-more:focus-visible { text-decoration: underline; outline: none; }
+.fbk-topic { display: inline-block; margin: 0 0 8px; padding: 3px 10px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--accent); font-size: 12px; font-weight: 600; }
+.fbk-topic[hidden] { display: none; }

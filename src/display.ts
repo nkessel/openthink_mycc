@@ -148,6 +148,20 @@ export function accessibilityButton(): HTMLElement {
     switchRow("Large print", "Bigger text and buttons, fewer things on screen, simpler pages.", largePrint, setLargePrint),
     switchRow("Reduce motion", weakDevice() ? "On by default for this device: less movement and animation, lighter pages." : "Less movement and animation, and lighter pages for older phones and tablets.", lowPower, (v) => setLowPower(v)),
   );
+  // Dec 3 (Nathan, Access 1A and 2A): his words, capitalized, the whole phrase one link. It opens "Write to the map
+  // team" (feedbackbtn.ts) marked as being about accessibility, with an empty box.
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "a11y-more";
+  more.textContent = "Want to see more accessibility options here?  Let us know";
+  more.addEventListener("click", (e) => {
+    e.stopPropagation();
+    set(false);
+    window.dispatchEvent(new CustomEvent("openthink:feedback", {
+      detail: { from: "Accessibility panel", topic: { name: "Accessibility", ask: "Which option would help you?" } },
+    }));
+  });
+  panel.append(more);
   // The top bar scrolls sideways on small screens (overflow: auto), which clips anything popping out of it, so the
   // panel lives on <body> and is placed under the button each time it opens (Oct 24 bug: it opened invisibly).
   const place = () => {

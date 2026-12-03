@@ -2,6 +2,34 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-03 (later): Settings picks, partner switch, accessibility link, About timeline and colors
+
+Picks (from the Settings, Partners and Access mockups): Nathan took all my picks ("I like all your suggestions") with these changes:
+
+> "Partners 1A - "Show partnership connections" the hint can be "Lines between groups that work directly with one another""
+
+> "Access 1A- yes to capitalization, and please make the whole phrase into a link"
+
+So: Settings 1B "Map settings", Settings 2A (labeled button, top left), Settings 3B "More map settings ›", Partners 1A as above, Access 1A capitalized with the whole phrase as the link, Access 2A (topic tag, empty box).
+
+Mockup process (applies to every future mockup):
+
+> "I'd like the mockup options to include the full thing I should refer to - so before each 1A 1B etc it should say "Access 1A" etc."
+
+> "if I don't capitalize the start of a phrase, claude can auto-capitalize for me in mockups without asking"
+
+About page:
+
+> "can we reverse the order of the timeline, and also have the section highlights happen as the user scrolls through it?  and can we have more color variation through the dates?  (2021 and 2022 are the same color, and so are the 2023-2024 and 2024-2025 labels. can we also vary the color of the buttons and hilights for the how to get involved section?  it can hilight as you scroll, but prioritize the hover-over hilighting (for that section and the previous section) if the user hovers over a different bubble section"
+
+What changed:
+- Map: the settings panel starts hidden on every screen. "☰ Filters" is now a "Map settings" button with a sliders icon, top left. The legend ends with "More map settings ›", which opens the same panel.
+- Map: the partner switch reads "Show partnership connections", with the hint "Lines between groups that work directly with one another". The legend key reads "Partnership connections".
+- Map: the Accessibility panel ends with "Want to see more accessibility options here?  Let us know", all one link. It opens "Write to the map team" with an "About: Accessibility" tag and an empty box that asks "Which option would help you?".
+- About: the timeline runs oldest first (2021 at the top). Each date has its own color along the map's gradient: 2021 green, 2022 blue, 2023–2024 purple, 2024–2025 pink, 2026 red. The card you've scrolled to lights up in its color.
+- About: each How to get involved card has its own color (green, blue, purple, pink) for its button and highlight. On both the timeline and these cards, the card under the mouse lights up first; otherwise the one you've scrolled to. This replaces the Dec 2 hover-only rule on desktop.
+- About: Aditya Prasad added at the end of Additional contributors, with the fitted line Nathan picked (option 2).
+
 ## 2026-12-03: Feedback button, settings headings, legend
 
 > "on a smaller view, the feedback button covers up the main FAB-- can we make sure this doesn't happen? can we make the feedback button ~15% smaller? and can we make the feedback button start somewhere that's not directly next to the main FAB?"

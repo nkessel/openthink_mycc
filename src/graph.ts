@@ -275,7 +275,8 @@ export function createGraph(
     linkForce.strength(linkStrengthFor);
     applyVisibility();
   });
-  const toggleLabel = orgLinkCount ? "Show groups that work together" : "Groups that work together (none reported yet)";
+  // Dec 3 (Nathan, Partners 1A with his words): "Show partnership connections", with a one-line hint under it.
+  const toggleLabel = orgLinkCount ? "Show partnership connections" : "Partnership connections (none reported yet)";
   const toggleText = document.createElement("span");
   toggleText.className = "ctrl-label";
   toggleText.textContent = toggleLabel;
@@ -291,6 +292,12 @@ export function createGraph(
   box.addEventListener("change", syncSwitch);
   syncSwitch();
   toggle.append(toggleText, sw, box);
+  const toggleHint = document.createElement("div");
+  toggleHint.className = "ctrl-hint org-link-hint";
+  toggleHint.textContent = "Lines between groups that work directly with one another";
+  const toggleBlock = document.createElement("div");
+  toggleBlock.className = "org-link-block";
+  toggleBlock.append(toggle, toggleHint);
 
   const svg = d3
     .select(wrap)
@@ -2430,7 +2437,7 @@ export function createGraph(
 
   const api: Graph = {
     orgLinkToggle() {
-      return toggle;
+      return toggleBlock;
     },
     setVisibleCoalitions(ids) {
       visibleCoalitions = new Set(ids);

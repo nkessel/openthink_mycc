@@ -13,11 +13,13 @@ const STORE = "openthink.feedbackPos"; // { side: "left" | "right", y: fraction 
 type Pos = { side: "left" | "right"; y: number };
 const ICON = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`;
 
-let openPanel: ((from?: string) => void) | null = null;
-/** Opens the chat (from the + menu or the note's "let us know" link). */
-export function openFeedback(from = ""): boolean {
+let openPanel: ((from?: string, topic?: Topic) => void) | null = null;
+/** A topic tag above an empty box (Dec 3, Access 2A): the team still sees what it's about, with nothing to delete. */
+export type Topic = { name: string; ask: string };
+/** Opens the chat (from the + menu, the note's "let us know" link, or the Accessibility panel's link). */
+export function openFeedback(from = "", topic?: Topic): boolean {
   if (!openPanel) return false;
-  openPanel(from);
+  openPanel(from, topic);
   return true;
 }
 
@@ -110,7 +112,9 @@ export function createFeedbackButton(where: () => string): void {
   const TITLE = "Write to the map team";
   const faces = h("div", { class: "faces", "aria-hidden": "true" },
     h("span", { class: "face n" }, "N"), h("span", { class: "face a" }, "A"), h("span", { class: "face t" }, "T"));
-  const msg = h("textarea", { rows: "3", placeholder: "Write your message…", "aria-label": "Your message" }) as HTMLTextAreaElement;
+  const ASK = "Write your message…";
+  const msg = h("textarea", { rows: "3", placeholder: ASK, "aria-label": "Your message" }) as HTMLTextAreaElement;
+  const tag = h("span", { class: "fbk-topic", hidden: "" });
   const email = h("input", { type: "email", placeholder: "Your email (we'll reply there)", autocomplete: "email", "aria-label": "Your email (we'll reply there)" }) as HTMLInputElement;
   const trap = h("input", { type: "text", name: "website", tabindex: "-1", autocomplete: "off", class: "fbk-trap", "aria-hidden": "true" }) as HTMLInputElement;
   const status = h("p", { class: "fbk-status", role: "status", "aria-live": "polite" });
@@ -124,7 +128,7 @@ export function createFeedbackButton(where: () => string): void {
     h("p", {}, "We're a small team, so it can take 1 to 3 days to hear back."),
     h("span", { class: "sig" }, "— Nathan, Aissata and Turibius"));
   const log = h("div", { class: "fbk-log" }, intro);
-  const form = h("div", { class: "fbk-form" }, msg, email, trap, status, h("div", { class: "fbk-row" }, send));
+  const form = h("div", { class: "fbk-form" }, tag, msg, email, trap, status, h("div", { class: "fbk-row" }, send));
   const panel = h("div", { class: "fbk-panel", role: "dialog", "aria-label": TITLE, hidden: "" }, head, log, form);
   document.body.appendChild(panel);
   function addSent(text: string, replyTo: string) {
@@ -136,6 +140,7 @@ export function createFeedbackButton(where: () => string): void {
     log.scrollTop = log.scrollHeight;
   }
   let from = "";
+  let topic: Topic | undefined;
 
   function aim() {
     const r = btn.getBoundingClientRect(), W = innerWidth, H = innerHeight, m = 12;
@@ -146,8 +151,12 @@ export function createFeedbackButton(where: () => string): void {
     panel.style.top = `${above ? r.top - ph - 10 : Math.min(r.bottom + 10, H - ph - m)}px`;
     panel.style.transformOrigin = `${r.left + r.width / 2 - left}px ${above ? "100%" : "0"}`;
   }
-  function show(f = "") {
+  function show(f = "", t?: Topic) {
     from = f;
+    topic = t;
+    tag.hidden = !t;
+    tag.textContent = t ? `About: ${t.name}` : "";
+    msg.placeholder = t ? t.ask : ASK;
     status.textContent = "";
     panel.hidden = false; panel.classList.remove("closing");
     aim();
@@ -162,6 +171,11 @@ export function createFeedbackButton(where: () => string): void {
     setTimeout(() => { panel.hidden = true; panel.classList.remove("closing"); }, 170);
   }
   openPanel = show;
+  window.addEventListener("openthink:feedback", (e) => {
+    const d = (e as CustomEvent).detail || {};
+    // opened from a link elsewhere: the chat sits by its bubble, so ignore the click that opened it
+    setTimeout(() => show(String(d.from || ""), d.topic), 0);
+  });
   x.addEventListener("click", close);
   panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); btn.focus(); } });
   document.addEventListener("pointerdown", (e) => { if (!panel.hidden && !panel.contains(e.target as Node) && !btn.contains(e.target as Node)) close(); });
@@ -173,7 +187,7 @@ export function createFeedbackButton(where: () => string): void {
     if (!text) { status.textContent = "Please type a message first."; msg.focus(); return; }
     send.disabled = true;
     status.textContent = "Sending…";
-    const page = [where(), from].filter(Boolean).join(" · ");
+    const page = [topic ? `About: ${topic.name}` : "", where(), from].filter(Boolean).join(" · ");
     const r = await api({ action: "feedback", message: text, email: email.value.trim(), website: trap.value, page });
     send.disabled = false;
     if (r.ok) {

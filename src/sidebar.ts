@@ -16,8 +16,8 @@ const MOBILE = "(max-width: 720px)";
 const COLLAPSE_KEY = "mccm.sidebarCollapsed";
 
 /**
- * Retractable sidebar. Desktop: the panel slides away and the map takes the full width
- * (remembered per browser). Phones: it starts hidden and opens as an overlay.
+ * Retractable sidebar. It starts hidden (Dec 3). Desktop: it slides in beside the map (open or closed is remembered
+ * per browser). Phones: it opens as an overlay.
  */
 export function setupSidebarToggle(view: HTMLElement, aside: HTMLElement, graphArea: HTMLElement): void {
   const mobile = () => window.matchMedia(MOBILE).matches;
@@ -25,7 +25,9 @@ export function setupSidebarToggle(view: HTMLElement, aside: HTMLElement, graphA
   try { saved = localStorage.getItem(COLLAPSE_KEY); } catch { /* storage unavailable */ }
 
   const hideBtn = h("button", { class: "sidebar-hide", type: "button", "aria-label": "Hide panel", title: "Hide panel" }, "‹ Hide");
-  const showBtn = h("button", { class: "sidebar-show", type: "button", "aria-label": "Show filters and settings", title: "Show filters and settings" }, "☰ Filters");
+  // Dec 3 (Nathan picked Settings 1B and 2A): "☰ Filters" becomes a labeled "Map settings" button in the same spot.
+  const showBtn = h("button", { class: "sidebar-show", type: "button", "aria-label": "Open map settings", title: "Open map settings" });
+  showBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Map settings</span>';
   // A header that stays at the top while the panel scrolls, with the hide button always next to it.
   const head = h("div", { class: "sidebar-head" }, h("span", { class: "sidebar-title" }, "Map settings"), hideBtn);
   aside.prepend(head);
@@ -42,11 +44,15 @@ export function setupSidebarToggle(view: HTMLElement, aside: HTMLElement, graphA
   };
   hideBtn.addEventListener("click", () => set(true, true));
   showBtn.addEventListener("click", () => set(false, true));
+  // The legend's "More map settings ›" link (Settings 3B) opens the same panel.
+  window.addEventListener("openthink:open-settings", () => set(false, true));
   // On phones, tapping the map closes the overlay.
   graphArea.addEventListener("pointerdown", (e) => {
     if (mobile() && !view.classList.contains("sidebar-collapsed") && e.target !== showBtn) set(true, false);
   });
-  set(mobile() ? true : saved === "1", false);
+  // Dec 3 (Nathan): the panel starts hidden on every screen, so the map gets the whole view. On a computer it stays
+  // open next time only if this browser opened it last time.
+  set(mobile() ? true : saved !== "0", false);
 }
 
 export interface SidebarCallbacks {
@@ -208,17 +214,25 @@ export function createMapLegend(
         row(h("span", { class: "line money-line side-bad" }), "Lobbying by opposing groups"),
         row(h("span", { class: "line money-line k-political" }), "Political spending (opposing group)"),
       ] : []),
+      // Dec 3 (Nathan picked Settings 3B): a second way into Map settings, at the bottom of the legend.
+      moreSettings(),
     ),
   );
   parent.appendChild(legend);
   return legend;
 }
 
-/** The "work together" key: shown only while that switch in Map settings is on (Dec 3). */
+function moreSettings(): HTMLElement {
+  const b = h("button", { class: "legend-more", type: "button" }, "More map settings \u203A");
+  b.addEventListener("click", () => window.dispatchEvent(new Event("openthink:open-settings")));
+  return b;
+}
+
+/** The "partnership connections" key: shown only while that switch in Map settings is on (Dec 3). */
 function orgLinkRows(box: HTMLInputElement): HTMLElement {
   const row = (mark: HTMLElement, text: string) => h("div", { class: "row" }, mark, h("span", {}, text));
   const wrap = h("div", { class: "legend-org-links" },
-    row(h("span", { class: "line org" }), "Groups that work together (thicker = more often)"),
+    row(h("span", { class: "line org" }), "Partnership connections (thicker = more often)"),
     row(h("span", { class: "line org mutual-key" }), "Both groups named each other"),
     row(h("span", { class: "line org one-way-key" }), "Named by one group (arrow points to the group it named)"));
   const sync = () => { wrap.hidden = !box.checked; };
