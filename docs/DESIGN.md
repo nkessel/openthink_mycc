@@ -33,6 +33,11 @@ What changed:
 - Nathan, Dec 3: "in the about page numbers, can we get more specific on the events, actions, and projects number?  as well as the number of groups?  can't we just have it auto-update with the actual numbers?" The numbers now count what the map shows: organizations, coalitions, upcoming events, open actions and volunteer roles, and active projects, from the nightly copy and then the live sheet. A leftover last row is centered.
 - Nathan, Dec 3: "and for the about page addtl contributors, can we center any boxes at the bottom that don't fit neatly into the 2-3 column grid?" The contributor boxes now wrap in centered rows, so a short last row sits in the middle.
 - Nathan, Dec 3, on mockup About 3B (one gradient across the row of numbers): "yes, but the projects, actions, events, and volunteer opportunities should show up as one combined number". Live: About 3B, and one number labelled "events, projects, actions and volunteer roles" (upcoming events + open actions and volunteer roles + active projects). Five numbers in a row on desktop.
+- Nathan, Dec 3, mockup picks: "let's combine About 1B + 1C" / "About 2C is best, but is missing a color of our gradient (purple)" / "about 3B" / "4C" / "Team 1A (with hover-over borders for the additional contributors section bubbles)". Live: the "About the map" label in the green-blue-purple-red gradient with a short gradient line under the title; the map sketch keeps its colors and adds purple; section titles stay white; team bio boxes have a thin still gradient border, and contributor boxes show the same border on hover.
+- Nathan, Dec 3: "take off the 2021 on the numbers section, and change the 242 subtitle to "events, actions, projects, and volunteer roles"". Four numbers now.
+- Nathan, Dec 3: "let's have the timeline colors be reversed in order, and have a plant emoji after "life" (instead of the period)". 2021 red through 2026 green; "The map comes back to life 🌱".
+- Nathan, Dec 3: "for the "how to get involved" section, have the order be: Share the Map -> Add or update -> Start a map -> Help co-create".
+- Nathan, Dec 3: "and in the about page, let's make sure to include the full map name in full gradient colors". The full name in the About top bar is now bold in the green-blue-purple-red gradient.
 
 ## 2026-12-03: Feedback button, settings headings, legend
 
