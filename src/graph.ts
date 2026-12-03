@@ -260,11 +260,14 @@ export function createGraph(
     api.updateSettings({ alwaysShow: on });
     window.dispatchEvent(new CustomEvent("openthink:previewsmode", { detail: { on } }));
   }
-  // Org-to-org toggle: built here (it drives the graph), shown in the sidebar with the other filters.
-  const toggle = document.createElement("label");
-  toggle.className = "org-link-toggle";
+  // Org-to-org toggle: built here (it drives the graph), shown in Map settings with the other switches.
+  // Dec 3 (Nathan): a normal on/off switch like the others, not a checkbox, and no line count. The hidden checkbox
+  // stays as the one source of truth: the legend and the switch both listen to its "change" event.
+  const toggle = document.createElement("div");
+  toggle.className = "control toggle-row org-link-toggle";
   const box = document.createElement("input");
   box.type = "checkbox";
+  box.hidden = true;
   box.checked = showOrgLinks;
   box.addEventListener("change", () => {
     showOrgLinks = box.checked;
@@ -272,14 +275,22 @@ export function createGraph(
     linkForce.strength(linkStrengthFor);
     applyVisibility();
   });
-  toggle.appendChild(box);
-  toggle.appendChild(
-    document.createTextNode(
-      orgLinkCount
-        ? ` Show groups that work together (${orgLinkCount}) — thicker line = more often`
-        : " Groups that work together (none reported yet)",
-    ),
-  );
+  const toggleLabel = orgLinkCount ? "Show groups that work together" : "Groups that work together (none reported yet)";
+  const toggleText = document.createElement("span");
+  toggleText.className = "ctrl-label";
+  toggleText.textContent = toggleLabel;
+  const sw = document.createElement("button");
+  sw.type = "button";
+  sw.className = "switch";
+  sw.setAttribute("role", "switch");
+  sw.setAttribute("aria-label", toggleLabel);
+  sw.appendChild(Object.assign(document.createElement("span"), { className: "knob" }));
+  const syncSwitch = () => { sw.classList.toggle("on", box.checked); sw.setAttribute("aria-checked", String(box.checked)); };
+  sw.disabled = !orgLinkCount;
+  sw.addEventListener("click", () => { box.checked = !box.checked; box.dispatchEvent(new Event("change")); });
+  box.addEventListener("change", syncSwitch);
+  syncSwitch();
+  toggle.append(toggleText, sw, box);
 
   const svg = d3
     .select(wrap)

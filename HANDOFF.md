@@ -47,6 +47,7 @@ Access a new account needs (granted by Nathan; nothing was changed for this hand
 
 ## Recent (newest first)
 
+- **Dec 3:** map fixes on branch `claude/map-legend-feedback-fixes` (feedback bubble smaller and clear of the +, settings heading sizes, simpler legend, partner-lines switch hidden from the legend until on, "◂ Hide"), and Nathan's new About bio. Mockups Settings, Partners and Access wait on Nathan; see docs/DESIGN.md (Dec 3).
 - **Dec 2 (late):** Sign in with Google switched on: client ID set as script property `GOOGLE_CLIENT_ID` (no redeploy needed; properties are read at run time) and in `src/signin.config.ts`. Nathan published the Google Cloud app the same night.
 - **Dec 2 (late):** privacy policy page (`privacy.html`, same look as About) with the text Nathan approved, linked from the About footer and the Sign in panel, for the Google sign-in app's setup.
 - **Dec 2 (later):** About page live (PR #177). Its first Pages deploy failed on a GitHub artifact error; a fresh manual run deployed d8963fd. Checked live: About link in the top bar, the page, photos and contact form.

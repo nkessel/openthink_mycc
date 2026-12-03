@@ -1,14 +1,17 @@
 // Chat bubble, always on the map (Nov 23, board 94; Nov 29: a plain support-chat bubble, no "Feedback" label). It opens
 // "Write to the map team" (Dec 2, Option A: team faces, a signed people-only note), which goes straight to the Feedback tab of the sheet (apps-script/SignIn.gs, mapFeedback_)
 // and emails the team an alert. No sign-in, no Google Form. Real people answer, so the note says replies take 1-3 days.
-// Drag it anywhere: it snaps to the nearest side and remembers the spot on this device. It starts beside the + button.
+// Drag it anywhere: it snaps to the nearest side and remembers the spot on this device.
+// Dec 3 (Nathan): it covered the + button on smaller screens. It now starts on the right edge, well above the + button
+// (not next to it), sits beside the details panel while that is open, steps out of the way of the + button wherever
+// it is dragged, and hides while the + menu is open.
 import { h } from "./dom";
 import { api } from "./auth";
 import { FORMS } from "./forms.config";
 
 const STORE = "openthink.feedbackPos"; // { side: "left" | "right", y: fraction of the screen height }
 type Pos = { side: "left" | "right"; y: number };
-const ICON = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`;
+const ICON = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`;
 
 let openPanel: ((from?: string) => void) | null = null;
 /** Opens the chat (from the + menu or the note's "let us know" link). */
@@ -25,27 +28,45 @@ export function createFeedbackButton(where: () => string): void {
 
   let pos: Pos | null = null;
   try { pos = JSON.parse(localStorage.getItem(STORE) || "null"); } catch { /* private window */ }
-  const place = () => {
-    const bw = btn.offsetWidth, bh = btn.offsetHeight, W = innerWidth, H = innerHeight, m = 12;
-    btn.style.left = btn.style.top = btn.style.right = btn.style.bottom = "";
-    if (pos) {
-      const y = Math.min(Math.max(pos.y * H, 70), H - bh - m);
-      btn.style.top = `${y}px`;
-      btn.style[pos.side] = `${m}px`;
-      return;
-    }
-    // first visit: beside the + button (left of it when it sits at the bottom middle, above it in a corner)
+  /** The details panel on the right, while it is open beside the map (on phones it covers the whole screen). */
+  const drawerWidth = () => {
+    const d = document.querySelector(".drawer.open") as HTMLElement | null;
+    if (!d) return 0;
+    const w = d.getBoundingClientRect().width;
+    return w < innerWidth - 40 ? w : 0;
+  };
+  /** Keep clear of the + button and its glow: if the two would touch, move up above it. */
+  const clearOfFab = () => {
     const fab = document.querySelector(".fab")?.getBoundingClientRect();
-    if (fab && fab.width) {
-      const corner = W - fab.right < 40;
-      if (corner) { btn.style.right = `${W - fab.right}px`; btn.style.top = `${fab.top - bh - 12}px`; }
-      else { btn.style.left = `${Math.max(m, fab.left - bw - 14)}px`; btn.style.top = `${fab.top + (fab.height - bh) / 2}px`; }
-    } else { btn.style.right = `${m}px`; btn.style.bottom = `${m + 70}px`; }
+    if (!fab || !fab.width) return;
+    const r = btn.getBoundingClientRect(), pad = 18;
+    const touches = r.left < fab.right + pad && r.right > fab.left - pad && r.top < fab.bottom + pad && r.bottom > fab.top - pad;
+    if (!touches) return;
+    btn.style.bottom = "";
+    btn.style.top = `${Math.max(70, fab.top - pad - r.height)}px`;
+  };
+  const place = () => {
+    const bh = btn.offsetHeight, H = innerHeight, m = 12;
+    btn.style.left = btn.style.top = btn.style.right = btn.style.bottom = "";
+    const side = pos?.side ?? "right";
+    // first visit: on the right edge, a bit above the middle of the screen
+    const y = Math.min(Math.max((pos ? pos.y : 0.42) * H, 70), H - bh - m);
+    btn.style.top = `${y}px`;
+    btn.style[side] = `${m + (side === "right" ? drawerWidth() : 0)}px`;
+    clearOfFab();
   };
   requestAnimationFrame(() => { place(); btn.classList.add("in"); });
   addEventListener("resize", () => { place(); if (!panel.hidden) aim(); });
-  // the + button settles after the map loads; follow it until the person moves this one
-  for (const t of [600, 1800, 4000]) setTimeout(() => { if (!pos) place(); }, t);
+  // the + button settles after the map loads, and the details panel opens and closes: follow both
+  for (const t of [600, 1800, 4000]) setTimeout(place, t);
+  const watch = new MutationObserver(() => {
+    const menuOpen = !!document.querySelector(".fab-wrap.open");
+    btn.classList.toggle("tucked", menuOpen);
+    if (!drag) { btn.classList.add("snapping"); place(); setTimeout(() => btn.classList.remove("snapping"), 260); }
+  });
+  const watchAll = () => document.querySelectorAll(".drawer, .fab-wrap").forEach((el) => watch.observe(el, { attributes: true, attributeFilter: ["class"] }));
+  watchAll();
+  setTimeout(watchAll, 1800); // the map's own parts may arrive after this button
 
   // ---- dragging (a press that moves more than a few pixels is a drag, not a click)
   let drag: { x: number; y: number; ox: number; oy: number; moved: boolean } | null = null;
