@@ -397,6 +397,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
 .contrib::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s ease;background:linear-gradient(135deg,#34d399,#38bdf8,#a78bfa,#f87171);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 @media (hover:hover){.contrib:hover::before{opacity:1}}
 .contrib:focus-within::before{opacity:1}
+/* Dec 3 (Nathan): "include the full map name in full gradient colors" (the name in the top bar) */
+.about-top span{font-weight:700;background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 </style>
   </head>
   <body>

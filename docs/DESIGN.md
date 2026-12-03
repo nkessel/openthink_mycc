@@ -37,6 +37,7 @@ What changed:
 - Nathan, Dec 3: "take off the 2021 on the numbers section, and change the 242 subtitle to "events, actions, projects, and volunteer roles"". Four numbers now.
 - Nathan, Dec 3: "let's have the timeline colors be reversed in order, and have a plant emoji after "life" (instead of the period)". 2021 red through 2026 green; "The map comes back to life 🌱".
 - Nathan, Dec 3: "for the "how to get involved" section, have the order be: Share the Map -> Add or update -> Start a map -> Help co-create".
+- Nathan, Dec 3: "and in the about page, let's make sure to include the full map name in full gradient colors". The full name in the About top bar is now bold in the green-blue-purple-red gradient.
 
 ## 2026-12-03: Feedback button, settings headings, legend
 
