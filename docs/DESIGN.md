@@ -19,6 +19,8 @@ What changed:
 - The partner-lines option is a switch with no count. Its name stays "Show groups that work together" until Partners 1 is picked.
 - Legend hide button reads "◂ Hide".
 
+- Nathan's About bio now reads exactly as he wrote it on Dec 3: > "Nathan co-created the first version of the map in 2021 while studying at UMass Amherst.  After funding disappeared and the map went offline in 2024, his training at the Monastic Academy for the Preservation of Life on Earth deepened his appreciation of the existential risks we face as a species, and inspired him to help relaunch the map in 2026.  He hopes this website can support our collective efforts to restore balance to our biosphere, and to our culture as a whole."
+
 Waiting on Nathan (mockups: Settings, Partners, Access):
 - Settings 1-3: hide the settings panel by default, rename "☰ Filters", and a link at the bottom of the legend ("view more map settings").
 - Partners 1: a clearer name for the partner-lines switch ("'show groups that work together' is super unclear, since all the groups already on the map work together already").
