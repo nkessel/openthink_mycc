@@ -32,6 +32,7 @@ What changed:
 
 - Nathan, Dec 3: "in the about page numbers, can we get more specific on the events, actions, and projects number?  as well as the number of groups?  can't we just have it auto-update with the actual numbers?" The numbers now count what the map shows: organizations, coalitions, upcoming events, open actions and volunteer roles, and active projects, from the nightly copy and then the live sheet. A leftover last row is centered.
 - Nathan, Dec 3: "and for the about page addtl contributors, can we center any boxes at the bottom that don't fit neatly into the 2-3 column grid?" The contributor boxes now wrap in centered rows, so a short last row sits in the middle.
+- Nathan, Dec 3, on mockup About 3B (one gradient across the row of numbers): "yes, but the projects, actions, events, and volunteer opportunities should show up as one combined number". Live: About 3B, and one number labelled "events, projects, actions and volunteer roles" (upcoming events + open actions and volunteer roles + active projects). Five numbers in a row on desktop.
 
 ## 2026-12-03: Feedback button, settings headings, legend
 

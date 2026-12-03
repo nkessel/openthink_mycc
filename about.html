@@ -68,7 +68,10 @@ section{padding-block:clamp(36px,6vw,64px);border-top:1px solid var(--line)}
 
 /* numbers */
 .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 16px}
-.stat{display:grid;gap:4px;min-width:0;flex:0 0 calc((100% - 48px)/4);align-content:start}
+.stat{display:grid;gap:4px;min-width:0;flex:0 0 calc((100% - 64px)/5);align-content:start}
+/* Dec 3, About 3B: one green-blue-purple-red gradient flows across the row of numbers. */
+.stat .n{background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171);background-size:500% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat:nth-child(2) .n{background-position:25% 0}.stat:nth-child(3) .n{background-position:50% 0}.stat:nth-child(4) .n{background-position:75% 0}.stat:nth-child(5) .n{background-position:100% 0}
 .stat .n{font:700 clamp(2rem,4vw,2.75rem)/1 var(--f-display);color:var(--accent);font-variant-numeric:tabular-nums}
 .stat .l{color:var(--muted);font-size:.9375rem}
 .stats-note{margin-top:16px;font-size:.8125rem;color:var(--muted)}
@@ -410,19 +413,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
     "live": "coalitions"
    },
    {
-    "n": "31",
-    "l": "upcoming events",
-    "live": "events"
-   },
-   {
-    "n": "64",
-    "l": "open actions and volunteer roles",
-    "live": "actions"
-   },
-   {
-    "n": "156",
-    "l": "active projects",
-    "live": "projects"
+    "n": "242",
+    "l": "events, projects, actions and volunteer roles",
+    "live": "items"
    },
    {
     "n": "2021",
@@ -741,7 +734,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
       list(o,'actions').forEach(function(a){if(!(a.deadline&&String(a.deadline).slice(0,10)<today))ac++;});
       list(o,'projects').forEach(function(p){if(p.status!=='completed')pr++;});
     });
-    return {orgs:d.organizations.length,coalitions:d.coalitions.length,events:ev,actions:ac,projects:pr};
+    return {orgs:d.organizations.length,coalitions:d.coalitions.length,events:ev,actions:ac,projects:pr,items:ev+ac+pr};
   }
   function showCounts(g){if(!counts)return;g.querySelectorAll('[data-live]').forEach(function(n){if(n.closest('.editing'))return;var v=counts[n.getAttribute('data-live')];if(typeof v==='number')n.textContent=v.toLocaleString('en-US');});}
   function liveStats(g){
