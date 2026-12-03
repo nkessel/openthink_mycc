@@ -172,7 +172,9 @@ export function createMapLegend(
   // While open, the title row carries a visible "Hide" pill (Nov 12: the small arrow alone wasn't a clear way out).
   const head = h("button", { class: "map-legend-head", type: "button", "aria-expanded": String(startOpen) },
     h("span", { class: "map-legend-title" }, "Legend"),
-    h("span", { class: "map-legend-close", "aria-hidden": "true" }, "\u25BE Hide")); // Dec 2: a caret like the other folds (Nathan: "should have a carat not an X")
+    // Dec 2: a caret like the other folds (Nathan: "should have a carat not an X"); Dec 3: it points left
+    // ("I think it makes more sense if the legend hide carat points to the left").
+    h("span", { class: "map-legend-close", "aria-hidden": "true" }, "\u25C2 Hide"));
   const label = (open: boolean) => head.setAttribute("aria-label", open ? "Hide the legend" : "Show the legend");
   label(startOpen);
   head.addEventListener("click", () => {
@@ -185,14 +187,12 @@ export function createMapLegend(
   legend.append(
     head,
     h("div", { class: "map-legend-body" },
-      row(h("span", { class: "swatch", style: "width:18px;height:18px" }), "Coalition (size = member groups)"),
-      // "Coalition" reads as jargon to some (Oct 23 meeting), and testers asked how the big bubbles relate to the small ones.
-      h("div", { class: "map-legend-note" }, "A coalition is a network of groups that work toward shared goals. Each big bubble is a coalition; the small bubbles linked to it are its member groups."),
+      // Dec 3 (Nathan): simpler. No note on what the sizes mean or what a coalition is, and the "work together" lines
+      // only appear here once someone switches them on in Map settings (until there's better data on them).
+      row(h("span", { class: "swatch", style: "width:18px;height:18px" }), "Coalition"),
       row(h("span", { class: "swatch", style: "width:9px;height:9px" }), "Organization"),
       row(h("span", { class: "line" }), "Member of a coalition"),
-      ...(orgLinks && orgLinks.count ? [orgLinkRow(orgLinks.box, orgLinks.count),
-        row(h("span", { class: "line org mutual-key" }), "Both groups named each other"),
-        row(h("span", { class: "line org one-way-key" }), "Named by one group (arrow points to the group it named)")] : []),
+      ...(orgLinks && orgLinks.count ? [orgLinkRows(orgLinks.box)] : []),
       h("div", { class: "map-legend-sub" }, "Dots around each group"),
       row(h("span", { class: "kdot k-event" }), "Event"),
       row(h("span", { class: "kdot k-project" }), "Project"),
@@ -214,22 +214,17 @@ export function createMapLegend(
   return legend;
 }
 
-/** "Works with (n)" in the legend, with a Hide/Show button that drives the same switch as Map settings → Advanced. */
-function orgLinkRow(box: HTMLInputElement, count: number): HTMLElement {
-  const btn = h("button", { type: "button", class: "legend-hide" }) as HTMLButtonElement;
-  const sync = () => {
-    btn.textContent = box.checked ? "Hide" : "Show";
-    btn.setAttribute("aria-pressed", String(!box.checked));
-    row.classList.toggle("off", !box.checked);
-  };
-  btn.addEventListener("click", () => {
-    box.checked = !box.checked;
-    box.dispatchEvent(new Event("change"));
-  });
+/** The "work together" key: shown only while that switch in Map settings is on (Dec 3). */
+function orgLinkRows(box: HTMLInputElement): HTMLElement {
+  const row = (mark: HTMLElement, text: string) => h("div", { class: "row" }, mark, h("span", {}, text));
+  const wrap = h("div", { class: "legend-org-links" },
+    row(h("span", { class: "line org" }), "Groups that work together (thicker = more often)"),
+    row(h("span", { class: "line org mutual-key" }), "Both groups named each other"),
+    row(h("span", { class: "line org one-way-key" }), "Named by one group (arrow points to the group it named)"));
+  const sync = () => { wrap.hidden = !box.checked; };
   box.addEventListener("change", sync);
-  const row = h("div", { class: "row" }, h("span", { class: "line org" }), h("span", {}, `Groups that work together (${count})`), btn);
   sync();
-  return row;
+  return wrap;
 }
 
 /** A dialog with the same text as the loading screen's land acknowledgement and dedication (copied from index.html once at startup). */

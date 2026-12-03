@@ -383,7 +383,7 @@ export function createControls(
     }, { hint: "Closer ← → further: the distance between a coalition and its member groups." }),
   );
   // the zoomed-in view after you click a group (Oct 26 sliders, moved here Oct 29)
-  coalBody.appendChild(h("div", { class: "ctrl-label weight-head" }, "When you open a group"));
+  coalBody.appendChild(h("div", { class: "ctrl-subhead" }, "When you open a group"));
   for (const [k, label, min, max, step, hint] of FOCUS_SPACING) coalBody.appendChild(focusSlider(k, label, min, max, step, hint));
   parent.insertBefore(coalSection, bubbleSection.nextSibling); // right under Bubble size weighting
 

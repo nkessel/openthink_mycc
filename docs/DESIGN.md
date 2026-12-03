@@ -2,6 +2,28 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-03: Feedback button, settings headings, legend
+
+> "on a smaller view, the feedback button covers up the main FAB-- can we make sure this doesn't happen? can we make the feedback button ~15% smaller? and can we make the feedback button start somewhere that's not directly next to the main FAB?"
+
+> "when you open a group" settings section title is larger and bolder than the parent section title - the settings organization hierarchy should be clear from the font/visual layout.
+
+> "for the legend, we should simplify it - don't need to explain the size on the legend, or explain what an organization. let's hide the gorups that work together from the legend by default (until we have better data on this), and have it show if the user clicks the toggle in the main view settings. speaking of which, the option to show this should have a normal toggle (not checkbox) and doesn't need to say how many lines there are"
+
+> "I think it makes more sense if the legend hide carat points to the left. I'm not sure why, but this seems like better UI style"
+
+What changed:
+- Feedback bubble is 48px (was 56px). It starts on the right edge, well above the + button, moves beside the details panel while that is open, steps out of the way of the + wherever it is dragged, and hides while the + menu is open.
+- Settings section titles are now the strongest heading (12px bold caps); sub-headings like "When you open a group" are smaller and lighter, in sentence case.
+- Legend: no size note, no "what a coalition is" note. The partner-line keys show only while the switch is on (off by default).
+- The partner-lines option is a switch with no count. Its name stays "Show groups that work together" until Partners 1 is picked.
+- Legend hide button reads "◂ Hide".
+
+Waiting on Nathan (mockups: Settings, Partners, Access):
+- Settings 1-3: hide the settings panel by default, rename "☰ Filters", and a link at the bottom of the legend ("view more map settings").
+- Partners 1: a clearer name for the partner-lines switch ("'show groups that work together' is super unclear, since all the groups already on the map work together already").
+- Access 1-2: > "at the bottom of the accessibility settings button, have a clear link for "want to see more accessibility options here?  Let us know" - which will auto-fill a feedback form related to this."
+
 ## 2026-12-02: Refresh card (Load 4B)
 
 > "Also, this is used as the default loading screen when loading updates, yes?  So unless it's just shown on the welcome screen, there should be more clear indication of what is loading"
