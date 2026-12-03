@@ -30,6 +30,9 @@ What changed:
 - About: each How to get involved card has its own color (green, blue, purple, pink) for its button and highlight. On both the timeline and these cards, the card under the mouse lights up first; otherwise the one you've scrolled to. This replaces the Dec 2 hover-only rule on desktop.
 - About: Aditya Prasad added at the end of Additional contributors, with the fitted line Nathan picked (option 2).
 
+- Nathan, Dec 3: "in the about page numbers, can we get more specific on the events, actions, and projects number?  as well as the number of groups?  can't we just have it auto-update with the actual numbers?" The numbers now count what the map shows: organizations, coalitions, upcoming events, open actions and volunteer roles, and active projects, from the nightly copy and then the live sheet. A leftover last row is centered.
+- Nathan, Dec 3: "and for the about page addtl contributors, can we center any boxes at the bottom that don't fit neatly into the 2-3 column grid?" The contributor boxes now wrap in centered rows, so a short last row sits in the middle.
+
 ## 2026-12-03: Feedback button, settings headings, legend
 
 > "on a smaller view, the feedback button covers up the main FAB-- can we make sure this doesn't happen? can we make the feedback button ~15% smaller? and can we make the feedback button start somewhere that's not directly next to the main FAB?"

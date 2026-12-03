@@ -67,12 +67,12 @@ section{padding-block:clamp(36px,6vw,64px);border-top:1px solid var(--line)}
 .editing [data-field]:focus{outline-style:solid;background:var(--code-bg)}
 
 /* numbers */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.stat{display:grid;gap:4px;min-width:0}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 16px}
+.stat{display:grid;gap:4px;min-width:0;flex:0 0 calc((100% - 48px)/4);align-content:start}
 .stat .n{font:700 clamp(2rem,4vw,2.75rem)/1 var(--f-display);color:var(--accent);font-variant-numeric:tabular-nums}
 .stat .l{color:var(--muted);font-size:.9375rem}
 .stats-note{margin-top:16px;font-size:.8125rem;color:var(--muted)}
-@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
+@media (max-width:640px){.stat{flex-basis:calc((100% - 16px)/2)}}
 
 /* team */
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
@@ -362,7 +362,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
 #contributors .lead,#get-involved .lead,#contact .lead,#how-we-work .lead,#partners .lead{margin-inline:auto;text-align:center}
 #get-involved .intro-row{justify-content:center}#get-involved .intro-row>.lead{flex:0 1 auto}
 .stat{text-align:center}
-.contribs{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),280px));justify-content:center}
+.contribs{display:flex;flex-wrap:wrap;justify-content:center}.contribs>.contrib{flex:0 1 280px;min-width:min(230px,100%)}
 .contrib{text-align:center}.contrib .vhead{justify-content:center}.contrib-tools{justify-content:center}
 .ways{max-width:760px;margin-inline:auto}.way{text-align:center}.way .vhead,.way-btn{justify-content:center}
 .foot-note{text-align:center}
@@ -400,12 +400,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
  "stats": {
   "items": [
    {
-    "n": "150+",
-    "l": "organizations"
+    "n": "150",
+    "l": "organizations",
+    "live": "orgs"
    },
    {
     "n": "8",
-    "l": "coalitions"
+    "l": "coalitions",
+    "live": "coalitions"
+   },
+   {
+    "n": "31",
+    "l": "upcoming events",
+    "live": "events"
+   },
+   {
+    "n": "64",
+    "l": "open actions and volunteer roles",
+    "live": "actions"
+   },
+   {
+    "n": "156",
+    "l": "active projects",
+    "live": "projects"
    },
    {
     "n": "2021",
@@ -708,9 +725,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
     var x=shell('numbers');x.s.setAttribute('aria-label','The map in numbers');
     var h=head(x.s,null,['NUM-1'],'the numbers');h.style.marginBottom='20px';x.w.appendChild(h);
     var g=el('div','stats');
-    S.stats.items.forEach(function(it,i){var d=el('div','stat');d.appendChild(field('span','stats.items.'+i+'.n','n'));d.appendChild(field('span','stats.items.'+i+'.l','l'));g.appendChild(d);});
+    S.stats.items.forEach(function(it,i){var d=el('div','stat');var nn=field('span','stats.items.'+i+'.n','n');if(it.live)nn.setAttribute('data-live',it.live);d.appendChild(nn);d.appendChild(field('span','stats.items.'+i+'.l','l'));g.appendChild(d);});
     x.w.appendChild(g);if(S.stats.note)x.w.appendChild(field('p','stats.note','stats-note'));
+    liveStats(g);
     return x.s;
+  }
+  /* The numbers count what the map shows today (Dec 3): the nightly copy first, then the live sheet when it answers. */
+  var LIVE_SHEET='https://script.google.com/macros/s/AKfycbwj2109KXf2Ndv-0ZCHp0a6MH3aVSejxkqofBOfOFHRSvMi61DXjkeIe25OlsHNbs5S/exec',counts=null;
+  function countData(d){
+    if(!d||!Array.isArray(d.organizations)||!Array.isArray(d.coalitions))return null;
+    var all=d.coalitions.concat(d.organizations),now=Date.now(),today=new Date().toISOString().slice(0,10),ev=0,ac=0,pr=0;
+    function list(o,k){return Array.isArray(o[k])?o[k]:[];}
+    all.forEach(function(o){
+      list(o,'events').forEach(function(e){if(e.recurrence){ev++;return;}var t=String(e.end||e.date||'');var ms=Date.parse(t.length>10?t:t+'T00:00:00')+(t.length>10?0:86400000);if(!(ms<now))ev++;});
+      list(o,'actions').forEach(function(a){if(!(a.deadline&&String(a.deadline).slice(0,10)<today))ac++;});
+      list(o,'projects').forEach(function(p){if(p.status!=='completed')pr++;});
+    });
+    return {orgs:d.organizations.length,coalitions:d.coalitions.length,events:ev,actions:ac,projects:pr};
+  }
+  function showCounts(g){if(!counts)return;g.querySelectorAll('[data-live]').forEach(function(n){if(n.closest('.editing'))return;var v=counts[n.getAttribute('data-live')];if(typeof v==='number')n.textContent=v.toLocaleString('en-US');});}
+  function liveStats(g){
+    if(counts){showCounts(g);return;}
+    if(liveStats.started)return;liveStats.started=true;
+    function use(d){var c=countData(d);if(c){counts=c;var gg=document.querySelector('#numbers .stats');if(gg)showCounts(gg);}}
+    try{var raw=localStorage.getItem('openthink.data.v1.ma');if(raw){var c=JSON.parse(raw);if(Date.now()-c.at<7*86400000)use(c.data);}}catch(e){}
+    function get(u){return fetch(u,{credentials:'omit',redirect:'follow'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
+    var snap=counts?Promise.resolve():get('data.json').then(use).catch(function(){});
+    get(LIVE_SHEET).then(function(d){return snap.then(function(){use(d);});}).catch(function(){});
   }
   function initials(n){return String(n||'').split(/\s+/).filter(Boolean).slice(0,2).map(function(p){return p.charAt(0).toUpperCase();}).join('');}
   function buildTeam(){
