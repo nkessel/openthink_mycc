@@ -979,3 +979,4 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 2026-12-04T19:23:28Z Privacy link: About footer and the Sign in panel now link /privacy (GitHub Pages serves privacy.html there); privacy.html still works and stays in Google's sign-in setup.
 2026-12-04T20:05:00Z About edits for Nathan: How we work wording, Free/public/volunteer-run with open source popup, Contact and Get involved headers in gradient, Send message centered, Our story header centered, numbers coalitions first, Start 1A line. Mockups for header/button/timeline gradients separate.
 2026-12-04 Claude: docs only, "Open and transparent" keeps its title (Nathan: "you can ignore that"); DESIGN.md and HANDOFF.md updated.
+2026-12-04T20:00:00Z CLAUDE.md: added "Project rules" section (Nathan's rules 1-4 for meeting notes and outreach emails) so they carry across accounts. Docs only, no site change.
