@@ -2,6 +2,10 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: Core team box borders (Bios 1B)
+
+Nathan picked Bios 1B (one gradient across the three team boxes, 2px border), on the mockup: "this one, but it should be a horizontal gradient on desktop displays, and a vertical one on mobile (so either way, the gradient shows once across the three bubbles)". Not built on the live site yet.
+
 ## 2026-12-04: Open source popup wording
 
 Nathan picked Popup E: "put popup e live". The popup now reads "Our code is free for anyone to see, use, and improve, so the map can grow with the people who use it." with the GitHub link after it.
