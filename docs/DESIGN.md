@@ -2,6 +2,32 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: About page wording, headers, numbers order
+
+> "take out "change is in everyone's hands""
+
+> "change "Anyone can explore the map, not just insiders, and new grassroots groups sit alongside long-standing organizations." into "Anyone can add to the map or suggest improvements."  and take out "on climate initiatives" and replace it with "together""
+
+> "for the last part, have the title be "Free, public, and volunteer-run" "Our code is open source (have that text hyperlinked, so that when someone clicks it, there's a little popup that explains what this mean, along with the github link to see/access/edit the code) so we can develop the platform together.  We make it out of love for our communities and the living world.""
+
+> "have the contact us header be our signature gradient"
+
+> "have the send message button in the contact form be centered"
+
+> "having the how to get involved header our core gradient"
+
+> "make "our story" header centered"
+
+> "for the numbers section, have the coalitions first, then the org number"
+
+What changed: How we work wording as above ("Open and transparent" keeps its title until Nathan finishes "make that section title"); "Our code is open source" opens a small popup explaining open source with a GitHub link; Contact us and How to get involved headers in the green-blue-purple-red gradient; Send message centered; Our story header centered; numbers read coalitions, organizations, items, 100%.
+
+- Nathan picked Start 1A for the "Start a map" card: "See how to create a map like this for your state or region."
+
+Mockup process:
+
+> "I'm wondering if we can make it so that clicking the decisions can somehow be submitted through that page (instead of having to copy all the codes into here?) along with a textbox for more specific instructions before submitting?"
+
 ## 2026-12-03 (later): Settings picks, partner switch, accessibility link, About timeline and colors
 
 Picks (from the Settings, Partners and Access mockups): Nathan took all my picks ("I like all your suggestions") with these changes:
