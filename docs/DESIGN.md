@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: Timeline line colors, and Nathan's picks from the mockup
+
+Nathan: "the line from 2021 to 2022 shouldn't include the whole rainbow". Fixed live: the line between two years now runs only from one year's color to the next, and it reveals in place as you scroll instead of squeezing the whole rainbow into the first part.
+
+His picks sent from the About page mockup: Hero 1B, Bios 1B, Bios 2B, Headers 1C, Timeline 1B, Involve 1B, Values 1C, with "I added comments to some of these". His comments win where they differ: Bios 1B horizontal on desktop and vertical on mobile, Involve 1D (his mix), Values 1C with matching bars, and Headers waits on 1D, 1E or 1F. Not built on the live site yet.
+
 ## 2026-12-04: How to get involved buttons (Involve 1D), contributors wording
 
 Nathan on the mockup: "a mix of 1b and 1a" and "(1a is too soft and 1b is too loud)". Involve 1D: each button's color leans partway toward the next card's color, with a slight shine at the top left. Not built on the live site yet.
