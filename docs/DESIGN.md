@@ -2,6 +2,10 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: How we work value titles (Values 1C)
+
+Nathan picked Values 1C (one gradient across the four titles), on the mockup: "1C, but the solid bas on the left should match and not contrast". Each value's left bar now takes the color where its title's slice of the gradient starts. Not built on the live site yet.
+
 ## 2026-12-04: How to get involved buttons (Involve 1D), contributors wording
 
 Nathan on the mockup: "a mix of 1b and 1a" and "(1a is too soft and 1b is too loud)". Involve 1D: each button's color leans partway toward the next card's color, with a slight shine at the top left. Not built on the live site yet.
