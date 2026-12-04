@@ -2,6 +2,10 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: Bubbles 1G picked
+
+Nathan picked Bubbles 1G (flat, one color: a deeper to a lighter shade of the coalition's own color, left to right): "yes to 1G but it shows up incorrectly for the CCCC bubble". Fixed in the mockup: the gradient now fills the whole bubble at any size. With "do 3C for sure", the Bubbles picks are 1G, 2C and 3C. Not built on the live site yet.
+
 ## 2026-12-04: Headers 1F, and the mockups trimmed
 
 Nathan on Headers 1F: "for this option, it should show the section subtitle (we are grateful to the many...) in the full gradient". Headers 1F now puts each section's intro line in the full map gradient, with white titles.
@@ -12,7 +16,7 @@ Nathan: "please simplify the mockup decisions to reflect the decisions made and 
 
 ## 2026-12-04: Bubbles for groups with no logo (Bubbles mockup)
 
-Coalitions (Bubbles 1): Nathan on Bubbles 1B: "this gradient makes it look 3D.  let's have a simpler gradient that looks 2D, and have options for bicolor and monocolor and in-between". Added flat left-to-right options: Bubbles 1E (two colors), 1F (in between) and 1G (one color). Waiting on his pick.
+Coalitions (Bubbles 1): Nathan on Bubbles 1B: "this gradient makes it look 3D.  let's have a simpler gradient that looks 2D, and have options for bicolor and monocolor and in-between". Added flat left-to-right options: Bubbles 1E (two colors), 1F (in between) and 1G (one color). He picked 1G (see above).
 
 Groups (Bubbles 2): Nathan picked Bubbles 2C (white circle, letters in its coalition's color): "does the map show in light mode at all, or is the background always dark?  if it's always dark we can chose this option." The map is always dark, so 2C stands.
 
