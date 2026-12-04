@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: Headers 1F, and the mockups trimmed
+
+Nathan on Headers 1F: "for this option, it should show the section subtitle (we are grateful to the many...) in the full gradient". Headers 1F now puts each section's intro line in the full map gradient, with white titles. Still waiting on his pick of Headers 1D, 1E or 1F.
+
+Nathan: "please simplify the mockup decisions to reflect the decisions made and modifications requested in the comments". Both mockups now show only the open choices, with his settled picks built in.
+
 ## 2026-12-04: Bubbles for groups with no logo (Bubbles mockup)
 
 Coalitions (Bubbles 1): Nathan on Bubbles 1B: "this gradient makes it look 3D.  let's have a simpler gradient that looks 2D, and have options for bicolor and monocolor and in-between". Added flat left-to-right options: Bubbles 1E (two colors), 1F (in between) and 1G (one color). Waiting on his pick.
