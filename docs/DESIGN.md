@@ -2,6 +2,14 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: How to get involved buttons (Involve 1D), contributors wording
+
+Nathan on the mockup: "a mix of 1b and 1a" and "(1a is too soft and 1b is too loud)". Involve 1D: each button's color leans partway toward the next card's color, with a slight shine at the top left. Not built on the live site yet.
+
+Wording, live: "say "friends" instead of hands" (contributors intro now "the many friends who helped make this map possible"), and "take out Kessel here" (Aditya Prasad's note now says "Taught Nathan how to use Claude Code").
+
+Section titles: Nathan asked for "a mono-duo color gradient, that progresses through each section - pink gradient for meet the team, purple gradient for additional contributors, etc", with "one that is duo color" (Headers 1D), "one that's a little more mono-color" (Headers 1E) and "one more option to make the subtitles the gradient instead" (Headers 1F). Waiting on his pick.
+
 ## 2026-12-04: Core team box borders (Bios 1B)
 
 Nathan picked Bios 1B (one gradient across the three team boxes, 2px border), on the mockup: "this one, but it should be a horizontal gradient on desktop displays, and a vertical one on mobile (so either way, the gradient shows once across the three bubbles)". Not built on the live site yet.
