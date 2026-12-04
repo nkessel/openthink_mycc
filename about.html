@@ -388,7 +388,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
 .stats .stat .n{background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .stats .stat:nth-child(2) .n{background-position:33.333% 0}.stats .stat:nth-child(3) .n{background-position:66.667% 0}.stats .stat:nth-child(4) .n{background-position:100% 0}
 /* Dec 3 (Nathan): About 1B + 1C, the label above the title in the gradient and a gradient line under the title */
-.hero .eyebrow{background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .eyebrow{color:#38bdf8}
+/* Dec 4 (Nathan): Hero 1B, blue label, and the title in the map's colors from top to bottom (the line under it stays) */
+.hero h1{background:linear-gradient(180deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171) 0 0/100% calc(100% - 21px) no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .hero h1::after{content:"";display:block;width:min(240px,60%);height:3px;margin-top:18px;border-radius:3px;background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171)}
 /* Dec 3 (Nathan): Team 1A, a thin still gradient border on the team bio boxes */
 .person{border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#34d399,#38bdf8,#a78bfa,#f87171) border-box}
@@ -400,7 +402,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
 /* Dec 3 (Nathan): "include the full map name in full gradient colors" (the name in the top bar) */
 .about-top span{font-weight:700;background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 /* Dec 4 (Nathan): "have the contact us header be our signature gradient", "having the how to get involved header our core gradient" */
-#contact .sec-head h2,#get-involved .wrap>.sec-head h2{background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* Dec 4 (Nathan): Headers 1D, "please reverse the order of the gradient": colors move section by section down the page, softened a little, every title centered */
+#team{--s1:#f472b6;--s2:#a78bfa}#contributors{--s1:#a78bfa;--s2:#818cf8}#story{--s1:#818cf8;--s2:#38bdf8}
+#get-involved{--s1:#38bdf8;--s2:#2dd4bf}#how-we-work{--s1:#2dd4bf;--s2:#34d399}#contact{--s1:#34d399;--s2:#a3e635}
+#team .sec-head h2,#contributors .sec-head h2,#story .sec-head h2,#get-involved .wrap>.sec-head h2,#how-we-work .sec-head h2,#contact .sec-head h2{background:linear-gradient(90deg,color-mix(in srgb,var(--s2) 72%,#fff),color-mix(in srgb,var(--s1) 72%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#team .sec-head{justify-content:center;text-align:center}#team .sec-head .edit{margin-left:0}
+/* Dec 4 (Nathan): Bios 1B, one gradient across the three team boxes, left to right on a computer, top to bottom on a phone (JS sets --gx/--gw/--gy/--gh) */
+.person{border-width:2px;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171) border-box;background-size:auto,var(--gw,100%) 100%;background-position:0 0,calc(var(--gx,0px) * -1) 0;background-repeat:no-repeat}
+.person.g-stack{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(180deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171) border-box;background-size:auto,100% var(--gh,100%);background-position:0 0,0 calc(var(--gy,0px) * -1);background-repeat:no-repeat}
+/* Dec 4 (Nathan): Timeline 1B, each year blends into the next year's color; "have the year gradients be vertical instead of horizontal" */
+.story-wrap .story li .year .yr{background:linear-gradient(180deg,var(--tc),var(--tn,var(--tc)));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* Dec 4 (Nathan): Involve 1D, each button leans partway toward the next card's color, with a slight shine */
+.way .btn-contact{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(90deg,var(--wc) 15%,color-mix(in srgb,var(--wn,var(--wc)) 55%,var(--wc)))}
+/* Dec 4 (Nathan): Values 1C, one gradient across the four titles; "the side lines should be the four solid colors: green, blue, purple, pink" */
+#how-we-work .values>.value h3{background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#how-we-work .values>.value:nth-child(2) h3{background-position:33.333% 0}#how-we-work .values>.value:nth-child(3) h3{background-position:66.667% 0}#how-we-work .values>.value:nth-child(4) h3{background-position:100% 0}
+#how-we-work .values>.value:nth-child(1){border-left-color:#34d399}#how-we-work .values>.value:nth-child(2){border-left-color:#38bdf8}
+#how-we-work .values>.value:nth-child(3){border-left-color:#a78bfa}#how-we-work .values>.value:nth-child(4){border-left-color:#f472b6}
 /* Dec 4 (Nathan): "make "our story" header centered" */
 #story .sec-head{justify-content:center;text-align:center}#story .sec-head .edit{margin-left:0}
 /* Dec 4 (Nathan): "have the send message button in the contact form be centered" */
@@ -636,7 +654,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
    },
    {
     "name": "Aditya Prasad",
-    "note": "Taught Nathan how to use Claude Code and helped him rebuild the map in 2026."
+    "note": "Taught Nathan how to use Claude Code and helped him rebuild the map at the Monastic Academy for the Preservation of Life on Earth in 2026."
    }
   ]
  },
@@ -837,7 +855,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
     // Dec 3 (Nathan): oldest first ("reverse the order of the timeline"), each date its own color along the map's gradient.
     var ord=S.story.items.map(function(_,i){return i;}).reverse();
     ord.forEach(function(i,k){var it=S.story.items[i];
-      var li=el('li');li.id='story-'+String(it.year).slice(0,4);li.setAttribute('data-i',k);li.style.setProperty('--tc',TLC[k%TLC.length]);if(i===0)li.classList.add('now');li.appendChild(field('div','story.items.'+i+'.year','year'));
+      var li=el('li');li.id='story-'+String(it.year).slice(0,4);li.setAttribute('data-i',k);li.style.setProperty('--tc',TLC[k%TLC.length]);li.style.setProperty('--tn',TLC[k+1]||'#a7f3d0');if(i===0)li.classList.add('now');var yd=el('div','year');yd.appendChild(field('span','story.items.'+i+'.year','yr'));li.appendChild(yd);
       var b=el('div','story-body');
       if(it.lead!=null){var lr=el('div','sec-head');lr.style.margin='0';lr.appendChild(field('h3','story.items.'+i+'.lead','story-lead'));if(i===0)lr.appendChild(code('TL-3C'));b.appendChild(lr);
         if(i===0&&S.draft&&S.draft.leadAlts&&S.draft.leadAlts.length){var la=el('div','bio-alts');la.appendChild(el('p','bio-alts-h','Other headlines to pick from'));S.draft.leadAlts.forEach(function(a){var r=el('div','bio-alt');r.appendChild(code(a.code));r.appendChild(el('p','bio',a.text));la.appendChild(r);});b.appendChild(la);}}
@@ -873,7 +891,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
     var ir=el('div','intro-row');ir.appendChild(field('p','involve.intro','lead'));ir.appendChild(code(S.involve.introCode||'GI-0'));x.w.appendChild(ir);
     if(S.draft&&S.draft.introAlts&&S.draft.introAlts.length){var ia=el('div','bio-alts');ia.appendChild(el('p','bio-alts-h','Other intro lines to pick from'));S.draft.introAlts.forEach(function(b){var r=el('div','bio-alt');r.appendChild(code(b.code));r.appendChild(el('p','bio',b.text));ia.appendChild(r);});x.w.appendChild(ia);}
     var g=el('div','ways');
-    S.involve.cards.forEach(function(c,i){var a=el('article','way'+(c.button?' has-btn':''));a.style.setProperty('--wc',WAYC[i%WAYC.length]);var th=el('div','vhead');th.appendChild(field('h3','involve.cards.'+i+'.title'));th.appendChild(code(c.code||'GI-'+(i+1)));a.appendChild(th);a.appendChild(field('p','involve.cards.'+i+'.text'));if(c.code==='GI-4B'&&S.draft&&S.draft.gi4Alts&&S.draft.gi4Alts.length){var ga=el('div','bio-alts');ga.appendChild(el('p','bio-alts-h','Other wordings to pick from'));S.draft.gi4Alts.forEach(function(b){var r=el('div','bio-alt');r.id=String(b.code).toLowerCase();r.appendChild(code(b.code));r.appendChild(el('p','bio',b.text));ga.appendChild(r);});a.appendChild(ga);}if(c.button&&c.button.href&&/^(https:\/\/|\.\/)/.test(c.button.href)){var ab=el('a','btn-contact btn-small',c.button.label||'Open');ab.href=c.button.href;if(/^https:/.test(c.button.href)){ab.target='_blank';ab.rel='noopener';}var br3=el('div','way-btn');br3.appendChild(ab);a.appendChild(br3);}
+    S.involve.cards.forEach(function(c,i){var a=el('article','way'+(c.button?' has-btn':''));a.style.setProperty('--wc',WAYC[i%WAYC.length]);a.style.setProperty('--wn',WAYC[i+1]||'#f87171');var th=el('div','vhead');th.appendChild(field('h3','involve.cards.'+i+'.title'));th.appendChild(code(c.code||'GI-'+(i+1)));a.appendChild(th);a.appendChild(field('p','involve.cards.'+i+'.text'));if(c.code==='GI-4B'&&S.draft&&S.draft.gi4Alts&&S.draft.gi4Alts.length){var ga=el('div','bio-alts');ga.appendChild(el('p','bio-alts-h','Other wordings to pick from'));S.draft.gi4Alts.forEach(function(b){var r=el('div','bio-alt');r.id=String(b.code).toLowerCase();r.appendChild(code(b.code));r.appendChild(el('p','bio',b.text));ga.appendChild(r);});a.appendChild(ga);}if(c.button&&c.button.href&&/^(https:\/\/|\.\/)/.test(c.button.href)){var ab=el('a','btn-contact btn-small',c.button.label||'Open');ab.href=c.button.href;if(/^https:/.test(c.button.href)){ab.target='_blank';ab.rel='noopener';}var br3=el('div','way-btn');br3.appendChild(ab);a.appendChild(br3);}
       else if(c.button&&c.button.target){var cb=jump(el('span',null,c.button.label||'Contact us'),c.button.target,x.s);cb.className='btn-contact btn-small';cb.id='gi-contact';var br=el('div','way-btn');br.appendChild(cb);a.appendChild(br);}else if(c.button&&c.button.share&&/^https:\/\//.test(c.button.share)){var url=c.button.share,sb=el('button','btn-contact btn-small',c.button.label||'Share the map');sb.type='button';sb.id='gi-share';var note=el('span','share-note');note.setAttribute('role','status');sb.onclick=function(){if(x.s.classList.contains('editing'))return;function shown(t){note.textContent=t;}try{navigator.clipboard.writeText(url).then(function(){shown('Link copied: '+url);},function(){shown('Copy this link: '+url);});}catch(e){shown('Copy this link: '+url);}};var br2=el('div','way-btn');br2.appendChild(sb);br2.appendChild(note);a.appendChild(br2);}g.appendChild(a);});
     x.w.appendChild(g);if(S.involve.footnote)x.w.appendChild(field('p','involve.footnote','foot-note'));
     glow([].slice.call(g.children),'active');
@@ -1075,6 +1093,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
 
   try{if(localStorage.getItem('hideCodes')==='1')document.documentElement.classList.add('hide-codes');}catch(e){}
   render();
+  /* Dec 4 (Nathan): Bios 1B. Each team box shows its own slice of one gradient across the row; when the boxes stack (phone), the gradient runs top to bottom. */
+  (function(){var busy=false;function place(){if(busy)return;busy=true;var ps=[].slice.call(document.querySelectorAll('.person'));
+    if(ps.length){var row=ps[0].parentNode.getBoundingClientRect(),rs=ps.map(function(p){return p.getBoundingClientRect();});
+      var stack=ps.length>1&&rs.every(function(r){return Math.abs(r.left-rs[0].left)<2;});
+      var top=Math.min.apply(null,rs.map(function(r){return r.top;})),bot=Math.max.apply(null,rs.map(function(r){return r.bottom;}));
+      ps.forEach(function(p,i){p.classList.toggle('g-stack',stack);p.style.setProperty('--gw',Math.round(row.width)+'px');p.style.setProperty('--gx',Math.round(rs[i].left-row.left)+'px');p.style.setProperty('--gh',Math.round(bot-top)+'px');p.style.setProperty('--gy',Math.round(rs[i].top-top)+'px');});}
+    busy=false;}
+    if(window.ResizeObserver)new ResizeObserver(place).observe(document.documentElement);
+    if(window.MutationObserver)new MutationObserver(place).observe(app,{childList:true,subtree:true});
+    place();})();
   function openShot(im){var fc=im.parentNode&&im.parentNode.querySelector&&im.parentNode.querySelector('figcaption');var cap=fc&&fc.firstChild&&fc.firstChild.nodeType===3?fc.firstChild.nodeValue:'';var prev=document.activeElement;var ov=el('div','lb');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',cap||'Screenshot');var fg=el('figure');var big=el('img');big.src=im.src;big.alt=im.alt||'';fg.appendChild(big);if(cap)fg.appendChild(el('figcaption',null,cap));ov.appendChild(fg);var xb=el('button','lb-x','Close');xb.type='button';ov.appendChild(xb);
     function close(){document.removeEventListener('keydown',key);ov.remove();if(prev&&prev.focus)try{prev.focus();}catch(e){}}function key(e){if(e.key==='Escape')close();}ov.onclick=function(e){if(e.target!==big)close();};document.addEventListener('keydown',key);document.body.appendChild(ov);xb.focus();}
   window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var im=t.closest('.td-shot img');if(!im||t.closest('.editing'))return;e.preventDefault();openShot(im);});

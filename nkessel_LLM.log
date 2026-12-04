@@ -992,3 +992,6 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 2026-12-04T21:10:28Z Logged Headers 1D/1E feedback in docs/DESIGN.md.
 2026-12-04T21:13:53Z Logged Bubbles 1G pick in docs/DESIGN.md.
 2026-12-04T21:18:17Z About: only "open source" is the popup link in the How we work value (Nathan's comment). Logged Headers 1D reverse, Values bars, Subtitles 1 mockup feedback in docs/DESIGN.md.
+2026-12-04T21:30:05Z About: built Nathan's settled picks live (Hero 1B, Bios 1B, Headers 1D reversed, Timeline 1B, Involve 1D, Values 1C with solid green/blue/purple/pink side lines, Subtitles 1C). Timeline year text now in span.yr for its gradient.
+2026-12-04T21:30:21Z About: Aditya Prasad's line now says where the map was rebuilt (Nathan's wording).
+2026-12-04T21:31:06Z About: timeline year gradients now run top to bottom (Nathan's comment).
