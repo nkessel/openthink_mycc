@@ -194,7 +194,8 @@ export function accountButton(): HTMLElement {
       emailBox(msg, () => undefined),
       msg,
       // Dec 2: Google's sign-in setup asks for a privacy policy link where people sign in.
-      h("p", { class: "acct-note acct-privacy" }, h("a", { href: "./privacy.html", target: "_blank", rel: "noopener" }, "Privacy policy")),
+      // Dec 4: linked as /privacy (no .html), like /about; privacy.html still works and stays the address in Google's sign-in setup.
+      h("p", { class: "acct-note acct-privacy" }, h("a", { href: "./privacy", target: "_blank", rel: "noopener" }, "Privacy policy")),
     );
   }
 
