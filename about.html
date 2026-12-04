@@ -399,6 +399,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
 .contrib:focus-within::before{opacity:1}
 /* Dec 3 (Nathan): "include the full map name in full gradient colors" (the name in the top bar) */
 .about-top span{font-weight:700;background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* Dec 4 (Nathan): "have the contact us header be our signature gradient", "having the how to get involved header our core gradient" */
+#contact .sec-head h2,#get-involved .wrap>.sec-head h2{background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* Dec 4 (Nathan): "make "our story" header centered" */
+#story .sec-head{justify-content:center;text-align:center}#story .sec-head .edit{margin-left:0}
+/* Dec 4 (Nathan): "have the send message button in the contact form be centered" */
+.cf-actions{justify-content:center}
+/* Dec 4 (Nathan): the open source popup */
+.os-wrap{position:relative;display:inline}
+.os-link{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.os-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.os-pop{position:absolute;z-index:20;left:0;top:calc(100% + 8px);width:min(300px,78vw);display:grid;gap:10px;padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 16px 40px -12px rgba(0,0,0,.6);font-size:.875rem;line-height:1.5;color:var(--ink);text-align:left;animation:osIn .18s ease}
+.os-pop[hidden]{display:none}
+.os-pop-a{color:var(--accent);font-weight:600;text-decoration:none}.os-pop-a:hover{text-decoration:underline}
+@keyframes osIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.os-pop{animation:none}}
 </style>
   </head>
   <body>
@@ -415,14 +430,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
  "stats": {
   "items": [
    {
-    "n": "150",
-    "l": "organizations",
-    "live": "orgs"
-   },
-   {
     "n": "8",
     "l": "coalitions",
     "live": "coalitions"
+   },
+   {
+    "n": "150",
+    "l": "organizations",
+    "live": "orgs"
    },
    {
     "n": "242",
@@ -525,7 +540,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
    },
    {
     "title": "Start a map for your region",
-    "text": "Our guide walks you through copying the map for another state or region.",
+    "text": "See how to create a map like this for your state or region.",
     "code": "GI-5",
     "button": {
      "label": "Read the guide",
@@ -558,17 +573,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
    {
     "code": "VL-2C",
     "title": "Open and transparent.",
-    "text": "Anyone can explore the map, not just insiders, and new grassroots groups sit alongside long-standing organizations. We believe that the more we know about what each other is doing, the more effectively we can coordinate and collaborate on climate initiatives."
+    "text": "Anyone can add to the map or suggest improvements. We believe that the more we know about what each other is doing, the more effectively we can coordinate and collaborate together."
    },
    {
     "code": "VL-4C",
     "title": "Rooted in community.",
-    "text": "Change is in everyone's hands. We shape the map through conversations with coalitions and the feedback groups send us. Each group decides what's shown on its own page and can change it anytime."
+    "text": "We shape the map through conversations with coalitions and the feedback groups send us. Each group decides what's shown on its own page and can change it anytime."
    },
    {
     "code": "HW-2C",
-    "title": "Free, open source and volunteer-run.",
-    "text": "The map costs nothing to use or to join, and we make it out of love for our communities and the living world. Its code is open source so we can develop the platform together: https://github.com/nkessel/openthink_mycc"
+    "title": "Free, public, and volunteer-run",
+    "text": "Our code is open source so we can develop the platform together.  We make it out of love for our communities and the living world."
    }
   ],
   "introCode": "WY-1B"
@@ -895,11 +910,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
     if(!ok){var nt=el('p','cf-note');nt.appendChild(code('CF-3'));nt.appendChild(document.createTextNode(" Not connected yet: press Edit and paste the map's Apps Script web app link."));x.w.appendChild(nt);}
     return x.s;
   }
+  /* Dec 4 (Nathan): "Our code is open source" opens a small popup that explains it, with the GitHub link */
+  var OS_REPO='https://github.com/nkessel/openthink_mycc';
+  function osLink(p){var t=[].filter.call(p.childNodes,function(n){return n.nodeType===3&&n.nodeValue.indexOf('Our code is open source')>-1;})[0];if(!t)return;
+    var i=t.nodeValue.indexOf('Our code is open source'),mid=t.splitText(i);mid.splitText('Our code is open source'.length);
+    var w=el('span','os-wrap'),b=el('button','os-link','Our code is open source');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','os-pop');
+    var pop=el('span','os-pop');pop.id='os-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','What open source means');pop.hidden=true;
+    pop.appendChild(el('span','os-pop-t','Open source means the code that runs this map is public. Anyone can read it, suggest changes, or copy it to start a map of their own.'));
+    var a=el('a','os-pop-a','See the code on GitHub ↗');a.href=OS_REPO;a.target='_blank';a.rel='noopener';pop.appendChild(a);
+    function shut(){pop.hidden=true;b.setAttribute('aria-expanded','false');document.removeEventListener('pointerdown',out,true);document.removeEventListener('keydown',esc,true);}
+    function out(e){if(!w.contains(e.target))shut();}function esc(e){if(e.key==='Escape'){shut();b.focus();}}
+    b.onclick=function(e){if(document.querySelector('.editing'))return;e.preventDefault();if(!pop.hidden){shut();return;}pop.hidden=false;b.setAttribute('aria-expanded','true');document.addEventListener('pointerdown',out,true);document.addEventListener('keydown',esc,true);};
+    w.appendChild(b);w.appendChild(pop);mid.parentNode.replaceChild(w,mid);}
   function buildValues(){
     var x=shell('how-we-work');x.w.appendChild(head(x.s,'values.title',['VAL-1'],'how we work'));
     var g=el('div','values');
     if(S.values.intro!=null){var vi=el('div','sec-head');vi.style.margin='0 0 28px';var vp=field('p','values.intro','lead');vp.style.margin='0';vi.appendChild(vp);vi.appendChild(code(S.values.introCode||'WY-1'));x.w.appendChild(vi);}
-    S.values.items.forEach(function(v,i){var d=el('div','value');var vh=el('div','vhead');vh.appendChild(field('h3','values.items.'+i+'.title'));if(v.code)vh.appendChild(code(v.code));d.appendChild(vh);d.appendChild(field('p','values.items.'+i+'.text'));var fo=S.draft&&S.draft.foldOpts&&S.draft.foldOpts[v.code];if(fo&&fo.length){var fb=el('div','bio-alts');fb.id='fo-'+v.code.toLowerCase();fb.appendChild(el('p','bio-alts-h','Fold-in options for this value'));fo.forEach(function(o){var p=el('p');p.appendChild(code(o.code));p.appendChild(document.createTextNode(' '+o.note+': '+o.text));fb.appendChild(p);});d.appendChild(fb);}g.appendChild(d);});
+    S.values.items.forEach(function(v,i){var d=el('div','value');var vh=el('div','vhead');vh.appendChild(field('h3','values.items.'+i+'.title'));if(v.code)vh.appendChild(code(v.code));d.appendChild(vh);var vt=field('p','values.items.'+i+'.text');osLink(vt);d.appendChild(vt);var fo=S.draft&&S.draft.foldOpts&&S.draft.foldOpts[v.code];if(fo&&fo.length){var fb=el('div','bio-alts');fb.id='fo-'+v.code.toLowerCase();fb.appendChild(el('p','bio-alts-h','Fold-in options for this value'));fo.forEach(function(o){var p=el('p');p.appendChild(code(o.code));p.appendChild(document.createTextNode(' '+o.note+': '+o.text));fb.appendChild(p);});d.appendChild(fb);}g.appendChild(d);});
     x.w.appendChild(g);
     var hi=S.draft&&S.draft.hwIdeas;if(hi&&hi.length){var ib=el('div','bio-alts hw-ideas');ib.id='hw-ideas';ib.appendChild(el('p','bio-alts-h','Other ideas I considered, with where each came from'));
       var ig=el('div','values');hi.forEach(function(v){var d=el('div','value');var vh=el('div','vhead');vh.appendChild(el('h3',null,v.title));vh.appendChild(code(v.code));d.appendChild(vh);d.appendChild(el('p',null,v.text));d.appendChild(el('p','idea-src','From: '+v.src));ig.appendChild(d);});ib.appendChild(ig);x.w.appendChild(ib);}
