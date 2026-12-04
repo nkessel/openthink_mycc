@@ -4,7 +4,9 @@ Nathan's design decisions and feedback, in his words, newest first. Add new entr
 
 ## 2026-12-04: Headers 1F, and the mockups trimmed
 
-Nathan on Headers 1F: "for this option, it should show the section subtitle (we are grateful to the many...) in the full gradient". Headers 1F now puts each section's intro line in the full map gradient, with white titles. Still waiting on his pick of Headers 1D, 1E or 1F.
+Nathan on Headers 1F: "for this option, it should show the section subtitle (we are grateful to the many...) in the full gradient". Headers 1F now puts each section's intro line in the full map gradient, with white titles.
+
+Nathan on Headers 1D: "can we make the effect a little more subtle?" Each section's two colors are now softened a little toward white. On Headers 1E: "this option should be a subtler version of 1D, not gradient from one color to white". 1E now uses 1D's two colors, softer still. Still waiting on his pick of Headers 1D, 1E or 1F.
 
 Nathan: "please simplify the mockup decisions to reflect the decisions made and modifications requested in the comments". Both mockups now show only the open choices, with his settled picks built in.
 
