@@ -46,6 +46,7 @@ Access a new account needs (granted by Nathan; nothing was changed for this hand
 4. **Event descriptions**: 25 upcoming/recurring events rewritten from their own pages on Oct 29 (Change Log row). Broken link: passive_house_massachusetts_e3 (Green Building Showcase page is 404).
 
 ## Recent (newest first)
+- Dec 4: Privacy page linked as /privacy (no .html) from the About footer and Sign in panel; /privacy.html still works and is still the address in Google's sign-in setup.
 - Dec 3: About picks live: About 1B+1C, 2C plus purple, 3B, 4C, Team 1A (contributors on hover); numbers now 4 (2021 removed); timeline colors reversed; 🌱 after "life"; get-involved order Share, Add, Start, Help. "Start a map" subtitle wording waits on Nathan.
 
 - **Dec 3 (later):** Nathan's picks built: "Map settings" button and hidden-by-default panel, "More map settings ›" at the end of the legend, "Show partnership connections" switch with a hint, accessibility "Let us know" link that opens the team chat tagged About: Accessibility. About: timeline oldest first with a color per date and scroll/hover highlight, colored get-involved cards, Aditya Prasad added. See docs/DESIGN.md (Dec 3, later).
