@@ -2,6 +2,10 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: Open source popup wording
+
+Nathan picked Popup E: "put popup e live". The popup now reads "Our code is free for anyone to see, use, and improve, so the map can grow with the people who use it." with the GitHub link after it.
+
 ## 2026-12-04: About page wording, headers, numbers order
 
 > "take out "change is in everyone's hands""

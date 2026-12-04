@@ -47,6 +47,7 @@ Access a new account needs (granted by Nathan; nothing was changed for this hand
 
 ## Recent (newest first)
 - Dec 4: Nathan's project rules (meeting notes, outreach emails) added to `CLAUDE.md` under "Project rules", so every account reads them.
+- Dec 4: Open source popup uses Nathan's pick, Popup E ("Our code is free for anyone to see, use, and improve, so the map can grow with the people who use it."), plus the GitHub link.
 - Dec 4: About edits live: How we work wording (Nathan's words), "Free, public, and volunteer-run" with an open source popup and GitHub link, Contact us and How to get involved headers in the gradient, Send message centered, Our story header centered, coalitions before organizations in the numbers, Start a map line (Start 1A). "Open and transparent" keeps its title.
 - Dec 4: Privacy page linked as /privacy (no .html) from the About footer and Sign in panel; /privacy.html still works and is still the address in Google's sign-in setup.
 - Dec 3: About picks live: About 1B+1C, 2C plus purple, 3B, 4C, Team 1A (contributors on hover); numbers now 4 (2021 removed); timeline colors reversed; 🌱 after "life"; get-involved order Share, Add, Start, Help. "Start a map" subtitle wording waits on Nathan.
