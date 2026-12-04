@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: About picks settled and built on the live site
+
+Nathan: "let's do header 1D and Subtitltes 1C". With his earlier picks, the About page now has Hero 1B, Bios 1B, Bios 2B, Headers 1D (reversed order), Timeline 1B, Involve 1D, Values 1C and Subtitles 1C (intro lines stay plain gray).
+
+On the How we work side lines: "the side lines should be the four solid colors: green, blue, purple, pink". Each value's side line is now one solid color, in that order; the titles keep the one gradient across all four.
+
 ## 2026-12-04: About mockup comments (open source link, Headers 1D order, Values bars, Subtitles 1)
 
 On the "Our code is open source" link: "only "open source" should be hyperlinked". Live now: only "open source" opens the popup.
