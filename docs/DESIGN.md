@@ -2,6 +2,16 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: About mockup comments (open source link, Headers 1D order, Values bars, Subtitles 1)
+
+On the "Our code is open source" link: "only "open source" should be hyperlinked". Live now: only "open source" opens the popup.
+
+On Headers 1D: "please reverse the order of the gradient". Each section title now runs the other way (Meet the team purple to pink, and so on); 1E follows 1D.
+
+On How we work: "the side bars still aren't showing the correct colors". Each bar now runs top to bottom through the same colors as its title's slice of the gradient. Mockup only.
+
+On the How to get involved intro: "can you offer a couple view options for each of these subtitles to have a related gradient that is more subtle, but gives a nice visual flow from the title gradient to the section content?" Added Subtitles 1A (title colors, toned down), 1B (title color fading into gray) and 1C (plain gray, as now). Waiting on his pick.
+
 ## 2026-12-04: Bubbles 1G picked
 
 Nathan picked Bubbles 1G (flat, one color: a deeper to a lighter shade of the coalition's own color, left to right): "yes to 1G but it shows up incorrectly for the CCCC bubble". Fixed in the mockup: the gradient now fills the whole bubble at any size. With "do 3C for sure", the Bubbles picks are 1G, 2C and 3C. Not built on the live site yet.

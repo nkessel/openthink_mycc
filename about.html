@@ -910,11 +910,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
     if(!ok){var nt=el('p','cf-note');nt.appendChild(code('CF-3'));nt.appendChild(document.createTextNode(" Not connected yet: press Edit and paste the map's Apps Script web app link."));x.w.appendChild(nt);}
     return x.s;
   }
-  /* Dec 4 (Nathan): "Our code is open source" opens a small popup that explains it, with the GitHub link */
+  /* Dec 4 (Nathan): "open source" in "Our code is open source" opens a small popup that explains it, with the GitHub link. Only "open source" is the link. */
   var OS_REPO='https://github.com/nkessel/openthink_mycc';
   function osLink(p){var t=[].filter.call(p.childNodes,function(n){return n.nodeType===3&&n.nodeValue.indexOf('Our code is open source')>-1;})[0];if(!t)return;
-    var i=t.nodeValue.indexOf('Our code is open source'),mid=t.splitText(i);mid.splitText('Our code is open source'.length);
-    var w=el('span','os-wrap'),b=el('button','os-link','Our code is open source');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','os-pop');
+    var i=t.nodeValue.indexOf('Our code is open source')+'Our code is '.length,mid=t.splitText(i);mid.splitText('open source'.length);
+    var w=el('span','os-wrap'),b=el('button','os-link','open source');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','os-pop');
     var pop=el('span','os-pop');pop.id='os-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','What open source means');pop.hidden=true;
     pop.appendChild(el('span','os-pop-t','Our code is free for anyone to see, use, and improve, so the map can grow with the people who use it.'));
     var a=el('a','os-pop-a','See the code on GitHub ↗');a.href=OS_REPO;a.target='_blank';a.rel='noopener';pop.appendChild(a);
