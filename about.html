@@ -916,7 +916,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
     var i=t.nodeValue.indexOf('Our code is open source'),mid=t.splitText(i);mid.splitText('Our code is open source'.length);
     var w=el('span','os-wrap'),b=el('button','os-link','Our code is open source');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','os-pop');
     var pop=el('span','os-pop');pop.id='os-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','What open source means');pop.hidden=true;
-    pop.appendChild(el('span','os-pop-t','Open source means the code that runs this map is public. Anyone can read it, suggest changes, or copy it to start a map of their own.'));
+    pop.appendChild(el('span','os-pop-t','Our code is free for anyone to see, use, and improve, so the map can grow with the people who use it.'));
     var a=el('a','os-pop-a','See the code on GitHub ↗');a.href=OS_REPO;a.target='_blank';a.rel='noopener';pop.appendChild(a);
     function shut(){pop.hidden=true;b.setAttribute('aria-expanded','false');document.removeEventListener('pointerdown',out,true);document.removeEventListener('keydown',esc,true);}
     function out(e){if(!w.contains(e.target))shut();}function esc(e){if(e.key==='Escape'){shut();b.focus();}}
