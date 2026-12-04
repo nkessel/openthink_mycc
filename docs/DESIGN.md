@@ -2,6 +2,16 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-04: Bubbles for groups with no logo (Bubbles mockup)
+
+Coalitions (Bubbles 1): Nathan on Bubbles 1B: "this gradient makes it look 3D.  let's have a simpler gradient that looks 2D, and have options for bicolor and monocolor and in-between". Added flat left-to-right options: Bubbles 1E (two colors), 1F (in between) and 1G (one color). Waiting on his pick.
+
+Groups (Bubbles 2): Nathan picked Bubbles 2C (white circle, letters in its coalition's color): "does the map show in light mode at all, or is the background always dark?  if it's always dark we can chose this option." The map is always dark, so 2C stands.
+
+More ideas: "do 3C for sure" (Bubbles 3C: fill missing logos with each group's own website icon, where it has one).
+
+Not built on the live site yet.
+
 ## 2026-12-04: How we work value titles (Values 1C)
 
 Nathan picked Values 1C (one gradient across the four titles), on the mockup: "1C, but the solid bas on the left should match and not contrast". Each value's left bar now takes the color where its title's slice of the gradient starts. Not built on the live site yet.
