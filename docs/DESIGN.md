@@ -20,7 +20,7 @@ Nathan's design decisions and feedback, in his words, newest first. Add new entr
 
 > "for the numbers section, have the coalitions first, then the org number"
 
-What changed: How we work wording as above ("Open and transparent" keeps its title until Nathan finishes "make that section title"); "Our code is open source" opens a small popup explaining open source with a GitHub link; Contact us and How to get involved headers in the green-blue-purple-red gradient; Send message centered; Our story header centered; numbers read coalitions, organizations, items, 100%.
+What changed: How we work wording as above ("Open and transparent" keeps its title; Nathan on the cut-off "make that section title" line: "you can ignore that"); "Our code is open source" opens a small popup explaining open source with a GitHub link; Contact us and How to get involved headers in the green-blue-purple-red gradient; Send message centered; Our story header centered; numbers read coalitions, organizations, items, 100%.
 
 - Nathan picked Start 1A for the "Start a map" card: "See how to create a map like this for your state or region."
 
