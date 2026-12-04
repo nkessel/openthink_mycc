@@ -5,6 +5,11 @@ Nathan's design decisions and feedback, in his words, newest first. Add new entr
 ## 2026-12-04: How we work value titles (Values 1C)
 
 Nathan picked Values 1C (one gradient across the four titles), on the mockup: "1C, but the solid bas on the left should match and not contrast". Each value's left bar now takes the color where its title's slice of the gradient starts. Not built on the live site yet.
+## 2026-12-04: Timeline line colors, and Nathan's picks from the mockup
+
+Nathan: "the line from 2021 to 2022 shouldn't include the whole rainbow". Fixed live: the line between two years now runs only from one year's color to the next, and it reveals in place as you scroll instead of squeezing the whole rainbow into the first part.
+
+His picks sent from the About page mockup: Hero 1B, Bios 1B, Bios 2B, Headers 1C, Timeline 1B, Involve 1B, Values 1C, with "I added comments to some of these". His comments win where they differ: Bios 1B horizontal on desktop and vertical on mobile, Involve 1D (his mix), Values 1C with matching bars, and Headers waits on 1D, 1E or 1F. Not built on the live site yet.
 
 ## 2026-12-04: How to get involved buttons (Involve 1D), contributors wording
 
