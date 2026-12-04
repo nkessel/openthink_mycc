@@ -8,6 +8,8 @@ Nathan: "let's do header 1D and Subtitltes 1C". With his earlier picks, the Abou
 
 On the How we work side lines: "the side lines should be the four solid colors: green, blue, purple, pink". Each value's side line is now one solid color, in that order; the titles keep the one gradient across all four.
 
+On Aditya Prasad's contributor line: include "at the Monastic Academy for the Preservation of Life on Earth" before "in 2026". Done.
+
 ## 2026-12-04: About mockup comments (open source link, Headers 1D order, Values bars, Subtitles 1)
 
 On the "Our code is open source" link: "only "open source" should be hyperlinked". Live now: only "open source" opens the popup.
