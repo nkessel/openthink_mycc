@@ -10,6 +10,8 @@ On the How we work side lines: "the side lines should be the four solid colors: 
 
 On Aditya Prasad's contributor line: include "at the Monastic Academy for the Preservation of Life on Earth" before "in 2026". Done.
 
+On the Our story years: "have the year gradients be vertical instead of horizontal". Each year now blends top to bottom into the next year's color.
+
 ## 2026-12-04: About mockup comments (open source link, Headers 1D order, Values bars, Subtitles 1)
 
 On the "Our code is open source" link: "only "open source" should be hyperlinked". Live now: only "open source" opens the popup.

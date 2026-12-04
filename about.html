@@ -410,8 +410,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
 /* Dec 4 (Nathan): Bios 1B, one gradient across the three team boxes, left to right on a computer, top to bottom on a phone (JS sets --gx/--gw/--gy/--gh) */
 .person{border-width:2px;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171) border-box;background-size:auto,var(--gw,100%) 100%;background-position:0 0,calc(var(--gx,0px) * -1) 0;background-repeat:no-repeat}
 .person.g-stack{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(180deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171) border-box;background-size:auto,100% var(--gh,100%);background-position:0 0,0 calc(var(--gy,0px) * -1);background-repeat:no-repeat}
-/* Dec 4 (Nathan): Timeline 1B, each year blends into the next year's color */
-.story-wrap .story li .year .yr{background:linear-gradient(90deg,var(--tc),var(--tn,var(--tc)));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* Dec 4 (Nathan): Timeline 1B, each year blends into the next year's color; "have the year gradients be vertical instead of horizontal" */
+.story-wrap .story li .year .yr{background:linear-gradient(180deg,var(--tc),var(--tn,var(--tc)));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 /* Dec 4 (Nathan): Involve 1D, each button leans partway toward the next card's color, with a slight shine */
 .way .btn-contact{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(90deg,var(--wc) 15%,color-mix(in srgb,var(--wn,var(--wc)) 55%,var(--wc)))}
 /* Dec 4 (Nathan): Values 1C, one gradient across the four titles; "the side lines should be the four solid colors: green, blue, purple, pink" */
