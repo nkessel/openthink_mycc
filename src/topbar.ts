@@ -80,7 +80,7 @@ export function createTopbar(
   // a tooltip on wide screens.
   const tabs: { id: TopTab; label: string; hint: string; disabled?: boolean; group?: "dir" }[] = [
     { id: "map", label: "Network map", hint: "Groups and coalitions, and who works with whom" },
-    { id: "geo", label: "Geographic", hint: "Where groups and events are, on a map" },
+    { id: "geo", label: "Geographic map", hint: "Where groups and events are, on a map" },
     { id: "topics", label: "Topics", hint: "What groups are working on" },
     { id: "orgs", label: "Organizations", hint: "Every group, with its links and contacts", group: "dir" },
     { id: "events", label: "Events", hint: "Upcoming events you can go to", group: "dir" },

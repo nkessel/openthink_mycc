@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-06: Group view and menu wording
+
+Nathan: "no need to have a "don't zoom on click" button, and don't say that "public thinking will show here" line"; "it should say " back to full map" not "back to network""; "it should say "geographic map" on the menu".
+
+Live: the bar over an opened group says "← Back to full map" (phones: "← Back"), with no "Don't zoom in on click" button and no "Public thinking ... will show here" line (zooming in on click can still be turned off in Map settings). The menu says "Geographic map".
+
 ## 2026-12-06: The Google Forms are no longer used by the site
 
 Nathan, about the Google Forms: "are the forms needed at all?" Then: "if we can do it safely?" Then "yes" to putting it live.
