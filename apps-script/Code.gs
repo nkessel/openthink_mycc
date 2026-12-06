@@ -25,7 +25,7 @@
 // ---------------------------------------------------------------- settings
 /**
  * The region this copy of the map covers. A new map (say Wisconsin) changes only this block
- * and the site's src/region.config.ts. See guide.html → "Start a map for your region".
+ * and the site's src/region.config.ts. See make-your-own.html → "Start a map for your region".
  */
 var REGION = {
   title: 'MA Climate Organization Map',      // the map's name: form titles, emails, the sheet menu
