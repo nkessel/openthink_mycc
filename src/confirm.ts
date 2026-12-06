@@ -135,7 +135,7 @@ const SECTIONS: { key: IconKind; title: string; one: string; add: string }[] = [
 const LABEL: Obj = {
   name: "Name", description: "Description", website: "Website", social_links: "Social media (links to your group's own accounts, separated by commas)", geographic_focus: "Where you work (towns or region)",
   geographic_scope: "Geographic scope", public_contact: "Public contact (email or phone people can use)", date: "Starts",
-  end: "Ends", location: "Where", online: "Online", link: "Web page", rsvp_link: "Sign-up / RSVP link", status: "Status", deadline: "Deadline",
+  end: "Ends", location: "Where", online: "Online", link: "Website", rsvp_link: "Sign-up / RSVP link", status: "Status", deadline: "Deadline",
   // Round 4 (Nov 19): every field the map shows
   abbrev: "Short name or acronym", type: "Type of group", remote: "",
   hq_address: "Group location: the address for your map pin (a street address, or just a town)",
@@ -149,7 +149,7 @@ const PILL: Obj = {
   description: "Description", abbrev: "Short name", type: "Group type", website: "Website", social_links: "Social media",
   public_contact: "Public contact", geographic_focus: "Where you work", geographic_scope: "Geographic scope", topic_tags: "Topics",
   focus_tags: "Focus areas", membership_size: "Membership size", hq_address: "Group location",
-  location: "Location", link: "Web page", skills_needed: "Skills wanted", end: "End time", recurrence: "Repeats", rsvp_link: "Sign-up link",
+  location: "Location", link: "Website", skills_needed: "Skills wanted", end: "End time", recurrence: "Repeats", rsvp_link: "Sign-up link",
   deadline: "Deadline", urgency: "Urgency",
 };
 /** Main social platforms, from what the groups' own websites link to (Nov 13 check): Facebook 105, Instagram 76,
@@ -946,7 +946,7 @@ function start(DATA: Obj, token: string, claimP?: Promise<Obj>) {
       const w = String(val(c, wf) || "").trim();
       if (!w) return "";
       const href = asUrl(w);
-      return `<div class="topics webrow"><span class="tlabel">${k === "org" ? "Website" : "Web page"}:</span>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(w.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, ""))}</a>` : esc(w)}${keys.includes(wf) ? `<button type="button" class="pill-add tedit" data-f="${wf}" aria-expanded="${(pillCard === c.id ? pillOpen : null) === wf}">edit</button>` : ""}</div>`;
+      return `<div class="topics webrow"><span class="tlabel">${"Website"}:</span>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(w.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, ""))}</a>` : esc(w)}${keys.includes(wf) ? `<button type="button" class="pill-add tedit" data-f="${wf}" aria-expanded="${(pillCard === c.id ? pillOpen : null) === wf}">edit</button>` : ""}</div>`;
     };
     if (!ed) {
       box.innerHTML = head + (meta ? `<div class="meta">${meta}</div>` : "") + (val(c, "description") ? `<p class="desc${expanded[c.id] ? "" : " clamp"}">${esc(val(c, "description"))}</p><button type="button" class="textbtn showall" hidden>${expanded[c.id] ? "Show less ▴" : "Show all ▾"}</button>` : `<p class="desc empty">No description yet.</p>`)
@@ -1018,7 +1018,7 @@ function start(DATA: Obj, token: string, claimP?: Promise<Obj>) {
       const online = isOn(val(c, "online"));
       // Nov 20 (Nathan): every missing field shows as its own pill; "+ N more" hid fields groups should fill in.
       const main = (MAIN_PILLS[ks] || []).concat(LESSER_PILLS[ks] || []).filter(missing).filter((f) => (f !== "hq_address" || !isOn(val(c, "remote"))) && (f !== "location" || !online))
-        // Nov 20: an event's sign-up link is chosen inside the "+ Web page" pill; its own pill only shows once there's a web page.
+        // Nov 20: an event's sign-up link is chosen inside the "+ Website" pill; its own pill only shows once there's a website.
         .filter((f) => f !== "rsvp_link" || !!String(val(c, "link") || "").trim());
       const lesser: string[] = [];
       const have = String(val(c, "social_links") || "");

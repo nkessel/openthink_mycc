@@ -34,7 +34,7 @@ export function staleNotice(kind: "project" | "event" | "action", owner: GraphNo
   if (verified && !needsInfo) {
     // Confirmed on the group's own page: no warning, just a quiet note and the way to update it.
     const ok = h("div", { class: "stale-notice verified" });
-    ok.appendChild(h("span", {}, "✓ Listed on the group's own page. "));
+    ok.appendChild(h("span", {}, "✓ Listed on the group's own website. "));
     ok.appendChild(edit());
     if (canCopy) ok.appendChild(copyBtn());
     return ok;
@@ -42,7 +42,7 @@ export function staleNotice(kind: "project" | "event" | "action", owner: GraphNo
   const box = h("div", { class: needsInfo ? "stale-notice needs-info" : "stale-notice" });
   box.appendChild(h("span", {}, needsInfo
     ? `⚠ Needs more information. We couldn't confirm this ${kind} is current. `
-    : "⚠ May be inaccurate or out of date. Gathered from public web pages, not confirmed by the group. "));
+    : "⚠ May be inaccurate or out of date. Gathered from public websites, not confirmed by the group. "));
   box.appendChild(edit());
   if (canCopy) box.appendChild(copyBtn());
   return box;
