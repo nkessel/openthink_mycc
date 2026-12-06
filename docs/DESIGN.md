@@ -69,6 +69,10 @@ Built: the guide is at /make-your-own, and the old /guide.html link forwards the
 
 Nathan picked the defaults in the Make mockup: "and I choose the default choices for the make your own map section". Built with Make 1C (the site's top bar and the map's dark colors, like the About page), Make 2B (title "Make your own map"), Make 3B (Sign in with Google as an optional last step) and Make 4B (a "Done when:" line at the end of each step).
 
+Later on 12/6, Nathan: "for the guide, I thought I said that I wanted to have it say the climate specific title instead of the generic?" and "can you make the subtitle in the guide slightly more mission specific-- We believe in moving forward together, that's why we made it 100% open-source and free to copy and improve." and "instead of the "what you'll end up with" have it be a "What you'll be building" title, and have it be section 0. make sure to link github when you say you need an account, and in section 0, give a little more horizontal room to the name of what is being built."
+
+Built: title "Start a Climate Organization Map for your region" (Make 2A's wording); his sentence in the opening paragraph in place of "It's free to copy."; "0. What you'll be building" as the first section, with the later steps renumbered 1 to 9; "GitHub account" links to GitHub's sign-up page; the first column of the section 0 table is wider.
+
 ## 2026-12-06: Sign-in panel
 
 Nathan: "when logging into the site via email link, it should say that it takes time (using the wording we chose from the mockups), and when logging in with google, there should be some smooth indicator between when I click the button in the popup and when it is confirmed logged in ... there should be a little animation while loading and a little animation to confirm that I am signed in. no need to have the two buttons after, since it's just a little popup. instead we can have an 'x' in the top right corner of the popup and some small close button for closing it as well." Also: "when I click on the profile icon, there's a visual glitch after it loads."
