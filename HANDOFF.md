@@ -46,6 +46,7 @@ Access a new account needs (granted by Nathan; nothing was changed for this hand
 4. **Event descriptions**: 25 upcoming/recurring events rewritten from their own pages on Oct 29 (Change Log row). Broken link: passive_house_massachusetts_e3 (Green Building Showcase page is 404).
 
 ## Recent (newest first)
+- Dec 6: Map chrome: "Map legend" pill (blue folded, gray open, hides downward, drags along the bottom, saved in localStorage openthink.legendX); Map settings and legend animate; Reset view top right, only after the map moves (graph.ts homeT/syncReset; homeT must stay declared before the first zoom event); chat bubble hidden; top bar folds into the dropdown when items don't fit (topbar.ts fit()), headers Maps/Directories/Info, Contact us → about#contact, Accessibility in the dropdown, profile last; phones have no Map settings button. About page uses the same top bar (src/aboutbar.ts, html.about-page overrides in about.html).
 - Dec 6: Sign in panel's email line reads "Or get a login link by email" (no example email providers), on Nathan's ask.
 - Dec 4: Nathan's project rules (meeting notes, outreach emails) added to `CLAUDE.md` under "Project rules", so every account reads them.
 - Dec 4: Open source popup uses Nathan's pick, Popup E ("Our code is free for anyone to see, use, and improve, so the map can grow with the people who use it."), plus the GitHub link.
