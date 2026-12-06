@@ -10,7 +10,7 @@ import { FORMS } from "./forms.config";
 import { coalitionLabel, formUrl, orgLabel } from "./fab";
 import { h } from "./dom";
 import { attachPlaceSuggest } from "./placeSuggest";
-import { emailBox, googleButton, googleEnabled, onSessionChange, session, signOut, submitSignedIn, type Answers } from "./auth";
+import { emailBox, googleButton, googleEnabled, HEADS_UP, onSessionChange, session, signOut, submitSignedIn, waitBox, type Answers } from "./auth";
 
 type Field = { entry: string; type: number; choices?: string[] };
 const forms = FIELDS as Record<string, Record<string, Field>>;
@@ -419,9 +419,11 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
     if (!check()) return;
     if (!extra.childElementCount) {
       const gbox = h("div", { class: "acct-google" });
-      googleButton(gbox, (r) => { status.textContent = r.ok ? "" : r.error || "Google sign-in didn't work."; });
+      googleButton(gbox, (r) => { status.textContent = r.ok ? "" : r.error || "Google sign-in didn't work."; },
+        () => { status.replaceChildren(waitBox("Signing you in\u2026")); });
       extra.append(
         h("p", { class: "qf-note" }, "We'll email you a link. Open it and press Log in within 15 minutes: that sends this and keeps you signed in on that device for 30 days."),
+        h("p", { class: "acct-heads" }, HEADS_UP),
         emailBox(status, () => ({ kind, answers: answers() }), () => { finished = true; renderFoot(); }),
         ...(googleEnabled() ? [h("span", { class: "acct-label" }, "Or sign in with Google, then press Add to map"), gbox] : []),
       );

@@ -3283,7 +3283,34 @@ html, body { overflow-x: clip; max-width: 100%; }
 .acct-avatar { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg); font-size: 13px; flex: none; }
 .acct-btn.on .acct-avatar { background: var(--accent); color: #0f172a; }
 .acct-word { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.acct-panel { position: fixed; right: 12px; top: 56px; z-index: 1200; width: min(320px, calc(100vw - 24px)); background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.acct-panel { position: fixed; right: 12px; top: 56px; z-index: 1200; width: min(320px, calc(100vw - 24px)); background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  opacity: 0; transform: translateY(-6px) scale(0.98); transform-origin: top right; transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.acct-panel.open { opacity: 1; transform: none; }
+/* Dec 6: × at the top right of the signed-in panel, and a small Close button */
+.acct-x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; appearance: none; border: none; background: none; color: var(--text-dim); font-size: 22px; line-height: 1; border-radius: 50%; cursor: pointer; }
+.acct-x:hover { color: var(--text); background: var(--bg); }
+.acct-close { appearance: none; border: 1px solid var(--border); background: none; color: var(--text); font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; min-height: 36px; border-radius: 999px; cursor: pointer; }
+.acct-close:hover { border-color: var(--accent); }
+/* Dec 6, Login 1C + 2C (team picks): the heads-up line, and a moving bar while signing in works */
+.acct-heads { margin: 0; font-size: 13px; color: var(--text); background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 8px 10px; }
+.acct-wait { display: flex; flex-direction: column; gap: 8px; }
+.acct-wait-row { font-weight: 600; }
+.acct-bar { width: 100%; height: 6px; border-radius: 3px; background: #334155; overflow: hidden; }
+.acct-bar b { display: block; height: 100%; background: linear-gradient(90deg, #34d399, #38bdf8, #a7f3d0, #38bdf8, #34d399); background-size: 200% 100%; animation: acct-busy 1.4s linear infinite; }
+@keyframes acct-busy { from { background-position: 200% 0; } to { background-position: 0 0; } }
+/* Dec 6: Google's button fades in over a same-sized placeholder instead of redrawing in stages */
+.acct-google.acct-gwait { position: relative; height: 44px; min-height: 0; }
+.acct-gskel { position: absolute; left: 0; top: 2px; width: 260px; max-width: 100%; height: 40px; border-radius: 20px; background: #131314; border: 1px solid #3c4043; box-sizing: border-box; transition: opacity 0.25s ease; }
+.acct-gholder { position: relative; opacity: 0; transition: opacity 0.25s ease; }
+.acct-gready .acct-gholder { opacity: 1; }
+.acct-gready .acct-gskel { opacity: 0; }
+.acct-busy { opacity: 0.5; pointer-events: none; transition: opacity 0.2s ease; }
+/* Dec 6 (Nathan): "a little animation to confirm that I am signed in" */
+.acct-pop .acct-ok { animation: acct-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes acct-pop { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.acct-btn.acct-just .acct-avatar { animation: acct-ring 1.1s ease-out; }
+@keyframes acct-ring { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); transform: scale(0.85); } 30% { transform: scale(1.12); } 60% { transform: none; } 100% { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0); } }
+@media (prefers-reduced-motion: reduce) { .acct-panel, .acct-gholder, .acct-gskel { transition: none; } .acct-bar b, .acct-pop .acct-ok { animation: none; } }
 .acct-head { font-weight: 700; font-size: 15px; }
 .acct-email { margin: 0; font-weight: 600; word-break: break-all; }
 .acct-note, .acct-label { margin: 0; font-size: 13px; color: var(--text-dim); }
@@ -3295,8 +3322,8 @@ html, body { overflow-x: clip; max-width: 100%; }
 .acct-emailbox { display: flex; flex-direction: column; gap: 6px; }
 .acct-row { display: flex; gap: 6px; }
 .acct-input { flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; min-height: 40px; }
-.acct-send, .acct-go { appearance: none; border: none; border-radius: 999px; background: var(--accent); color: #0f172a; font: inherit; font-weight: 700; padding: 8px 16px; min-height: 40px; cursor: pointer; }
-.acct-done { display: flex; align-items: center; gap: 8px; }
+.acct-send { appearance: none; border: none; border-radius: 999px; background: var(--accent); color: #0f172a; font: inherit; font-weight: 700; padding: 8px 16px; min-height: 40px; cursor: pointer; }
+.acct-done { display: flex; align-items: center; gap: 8px; padding-right: 30px; }
 .acct-ok { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-green); color: #04202a; font-size: 13px; }
 .acct-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .acct-out { appearance: none; border: none; background: none; padding: 4px 0; font: inherit; font-size: 13px; color: #f87171; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
