@@ -17,7 +17,7 @@ export interface TopbarCallbacks {
 export function createTopbar(
   parent: HTMLElement,
   cb: TopbarCallbacks,
-  active: TopTab | "about" = "map",
+  active: TopTab | "about" | "page" = "map", // "page": a page of its own (the guide), so no tab is current
 ): { setActive(tab: TopTab): void } {
   const bar = h("header", { class: "topbar" });
   parent.appendChild(bar);

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" class="guide-page">
+<!-- Built from the Make your own mockup with Nathan's picks (Dec 6): Make 1C, 2B, 3B, 4B. --><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your own map · Climate Organization Map</title>
+<meta name="description" content="How to start a Climate Organization Map for your own state or region: free to copy, one step at a time.">
+<style>
+
+  .g-page * { box-sizing: border-box; }
+  html.guide-page body, .g-page { margin: 0; background: var(--g-bg); color: var(--g-text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .g-page.large { font-size: 21px; }
+  .g-page.spacious p, .g-page.spacious li { line-height: 2; letter-spacing: 0.02em; word-spacing: 0.08em; }
+  .g-page a { color: var(--g-accent); }
+  .g-page a:focus-visible, .g-page button:focus-visible { outline: 3px solid var(--g-accent); outline-offset: 2px; }
+  .g-page header.g-head { border-bottom: 1px solid var(--g-line); background: var(--g-bg-soft); }
+  .g-page .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+  .g-page header.g-head .wrap { padding-top: 28px; padding-bottom: 22px; }
+  .g-page .g-head h1 { font-size: 1.9em; line-height: 1.2; margin: 0 0 8px; }
+  .g-page main h2 { font-size: 1.3em; margin: 2.2em 0 0.4em; padding-top: 0.4em; border-top: 1px solid var(--g-line); }
+  .g-page main h3 { font-size: 1.05em; margin: 1.4em 0 0.3em; }
+  .g-page .lead { color: var(--g-dim); margin: 0; }
+  .g-page .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .g-page .tools button { font: inherit; font-size: 0.85em; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--g-line); background: var(--g-bg); color: var(--g-text); cursor: pointer; }
+  .g-page .tools button[aria-pressed="true"] { background: var(--g-accent-soft); border-color: var(--g-accent); }
+  .g-page nav.toc { background: var(--g-bg-soft); border: 1px solid var(--g-line); border-radius: 10px; padding: 12px 18px; margin: 24px 0; }
+  .g-page nav.toc ol { margin: 6px 0 0; padding-left: 1.3em; }
+  .g-page code, .g-page kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--g-code); padding: 1px 5px; border-radius: 4px; }
+  .g-page pre { background: var(--g-code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 0.85em; }
+  .g-page pre code { background: none; padding: 0; }
+  .g-page .note { background: var(--g-warn-soft); border-left: 4px solid var(--g-warn); padding: 10px 14px; border-radius: 6px; margin: 14px 0; }
+  .g-page .tip { background: var(--g-accent-soft); border-left: 4px solid var(--g-accent); padding: 10px 14px; border-radius: 6px; margin: 14px 0; }
+  .g-page table { border-collapse: collapse; width: 100%; font-size: 0.92em; margin: 10px 0; display: block; overflow-x: auto; }
+  .g-page th, .g-page td { text-align: left; border-bottom: 1px solid var(--g-line); padding: 7px 10px 7px 0; vertical-align: top; }
+  .g-page footer.g-foot { margin: 48px 0 32px; color: var(--g-dim); font-size: 0.9em; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+  /* the map's stylesheet is loaded for its top bar: keep its whole-screen app layout off this page, which scrolls */
+  html.guide-page, html.guide-page body { height: auto; overflow-x: clip; overflow-y: visible; }
+  html.guide-page { font-size: 100%; }
+  #site-top { position: sticky; top: 0; z-index: 50; height: var(--topbar-h, 56px); font: 14px/normal -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; }
+  #site-top .topbar { height: 100%; }
+  .g-page main h2 { scroll-margin-top: calc(var(--topbar-h, 56px) + 12px); }
+  /* Make 1C (Dec 6): the map's own dark colors, like the About page */
+  html.guide-page {
+    color-scheme: dark;
+    --g-bg: #0a0a0f; --g-bg-soft: #15151c; --g-text: #e5e7eb; --g-dim: #9ca3af; --g-line: #2a2a36;
+    --g-accent: #38bdf8; --g-accent-soft: rgba(56,189,248,.12); --g-warn: #f59e0b; --g-warn-soft: rgba(245,158,11,.12); --g-code: #1f1f29;
+  }
+
+  .g-page .why { display: block; margin-top: 4px; color: var(--g-dim); font-size: .92em; }
+  .g-page .done { margin: 14px 0 0; padding: 8px 12px; border: 1px solid var(--g-line); border-radius: 8px; color: var(--g-dim); font-size: .95em; }
+  .g-page .done strong { color: var(--g-text); }
+  .g-page .toc-time { display: block; color: var(--g-dim); font-size: .92em; }
+
+</style>
+</head>
+<body>
+<div id="site-top"></div>
+<script type="module" src="/src/guidebar.ts"></script>
+<div class="g-page" id="gpage">
+<header class="g-head">
+  <div class="wrap">
+    <h1 id="g-title">Make your own map</h1>
+    <p class="lead">Want a map like the <a href="./">MA Climate Organization Map</a> for your state or region? It’s free to copy. This guide takes you through it one step at a time, and you’ll end up with your own map, your own Google Sheet and forms, and your own point people.</p>
+    <div class="tools" role="group" aria-label="Reading options">
+      <button type="button" id="t-large" aria-pressed="false">Large print</button>
+      <button type="button" id="t-space" aria-pressed="false">More spacing</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="toc" aria-label="Steps">
+    <strong>Steps</strong> <span class="toc-time">About an hour of work, plus some waiting at the end if you’d like a climateorgmap.earth address.</span>
+    <ol id="toc"><li><a href="#what">What you’ll end up with</a></li><li><a href="#fork">Copy the code on GitHub</a></li><li><a href="#clean">Clear out Massachusetts and name your region</a></li><li><a href="#sheet">Set up the Google Sheet and forms</a></li><li><a href="#connect">Connect the map to your sheet</a></li><li><a href="#test">Try it out</a></li><li><a href="#domain">Get a climateorgmap.earth address</a></li><li><a href="#update">Get updates from the Massachusetts map</a></li><li><a href="#handover">Who owns what (plan a handover)</a></li><li><a href="#google">Optional: add Sign in with Google</a></li></ol>
+  </nav>
+
+  <section>
+  <h2 id="what">1. What you’ll end up with</h2>
+  <p>Three pieces, all free:</p>
+  <table>
+    <thead><tr><th>Piece</th><th>What it does</th><th>Where it lives</th></tr></thead>
+    <tbody>
+      <tr><td>The map</td><td>What people see. It shows your data but never changes it.</td><td>Your own copy (a fork) of the code on GitHub, published free with GitHub Pages</td></tr>
+      <tr><td>The Google Sheet</td><td>Where everything is kept: every coalition, group, event, project and action, and who may edit each one.</td><td>Your Google Drive. Only your core team opens it.</td></tr>
+      <tr><td>The map’s forms</td><td>How point people add and update their group. They sign in right on the map, with a link sent to their email (or with Google, if you add it), and fill in the map’s own form, which goes straight to the sheet. Changes from anyone not on your Editors tab wait for you to approve them. Each group can also get a private review page to check its whole listing at once.</td><td>Built into the map. Behind the scenes, the sheet’s script makes five Google Forms, and the map’s forms use their questions. People never need to open them.</td></tr>
+    </tbody>
+  </table>
+  <p>The sheet also shares a public data link that the map reads. It only ever shares public information, never the Editors, Needs Review, Feedback or Change Log tabs.</p>
+  <p>Before you start, you’ll need:</p>
+  <ul>
+    <li>A GitHub account.</li>
+    <li>A Google account for the sheet. A shared team account is best (<a href="#handover">step 9</a> says why).</li>
+    <li><a href="https://nodejs.org/">Node.js</a> 22 or newer on your computer, or GitHub Codespaces, which runs in your browser with nothing to install.</li>
+  </ul>
+  </section><section>
+  <h2 id="fork">2. Copy the code on GitHub</h2>
+  <p>This gives you your own copy of the map’s code, which GitHub publishes for you.</p>
+  <ol>
+    <li>Open <a href="https://github.com/nkessel/openthink_mycc">github.com/nkessel/openthink_mycc</a> and press <strong>Fork</strong>. Uncheck <strong>Copy the main branch only</strong>, because the map is published from <code>development_branch</code>.</li>
+    <li>In your copy, open the <strong>Actions</strong> tab and press <strong>I understand my workflows, go ahead and enable them</strong>.</li>
+    <li>Go to <strong>Settings → Pages</strong>. Under <strong>Build and deployment</strong>, set <strong>Source</strong> to <strong>GitHub Actions</strong>.</li>
+    <li>Go to <strong>Settings → Environments → github-pages → Deployment branches</strong> and add <code>development_branch</code>. By default, only <code>main</code> is allowed to publish.</li>
+  </ol>
+  <p class="done"><strong>Done when:</strong> your copy shows under your GitHub name, and its Actions tab is turned on.</p>
+  </section><section>
+  <h2 id="clean">3. Clear out Massachusetts and name your region</h2>
+  <p>Next, you’ll empty out the Massachusetts groups and put in your region’s name. Open your copy on your computer (<code>git clone</code>, then <code>npm install</code>) or in a Codespace (<strong>Code → Codespaces → Create</strong>). Make a new branch, then run:</p>
+  <pre><code>node scripts/start-new-region.mjs        # shows what it will change
+node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
+  <p>It empties the map data, deletes the Massachusetts logos, research and extra maps, and clears the Massachusetts form links and Google sign-in ID. It also turns off the Vermont, Oregon and USA maps. The code, the topic lists and the geography files stay.</p>
+  <p>Then change these files by hand:</p>
+  <table>
+    <thead><tr><th>File</th><th>What to change</th></tr></thead>
+    <tbody>
+      <tr><td><code>src/region.config.ts</code></td><td>Your map’s name and short name, your state’s name and code, your time zone, where the geographic map opens (<code>bounds</code>), and your main city (<code>fallback</code>, where a group with no address yet is placed). Set <code>geo: []</code> unless you add town outlines for your state (see <code>src/geodata.ts</code>).</td></tr>
+      <tr><td><code>apps-script/Code.gs</code></td><td><code>REGION</code> at the top: the same name and state, a box around your state for checking pins, your main city’s point, and example towns and groups for the form hints. Also set <code>SEED_URL = ''</code> so your sheet starts empty.</td></tr>
+      <tr><td><code>index.html</code></td><td>The page title and the land acknowledgement. Please write your own, for the land your team is on.</td></tr>
+      <tr><td><code>about.html</code></td><td>Your About page: your team, your story and how to reach you. Until you change it, it shows the MA team.</td></tr>
+      <tr><td><code>privacy.html</code></td><td>Your map’s name and your team’s contact email.</td></tr>
+      <tr><td><code>README.md</code></td><td>Your map’s name and who to contact.</td></tr>
+    </tbody>
+  </table>
+  <p>Run <code>npm run build</code> to check that nothing broke. Then open a pull request into <code>development_branch</code> on your copy and merge it.</p>
+  <p class="done"><strong>Done when:</strong> <code>npm run build</code> finishes with no errors and your pull request is merged.</p>
+  </section><section>
+  <h2 id="sheet">4. Set up the Google Sheet and forms</h2>
+  <p>The sheet is where your map’s information lives. Its script makes the forms and handles sign-in.</p>
+  <ol>
+    <li>Make a new, blank Google Sheet and name it after your map (for example “WI Climate Organization Map data”).</li>
+    <li>Open <strong>Extensions → Apps Script</strong>. Delete what’s in <code>Code.gs</code> and paste in your edited <code>apps-script/Code.gs</code>. Add two more files with <strong>+ → Script</strong>, named <code>SignIn</code> and <code>Confirm</code>, and paste in <code>apps-script/SignIn.gs</code> and <code>apps-script/Confirm.gs</code>. Press <strong>Save</strong>. You need all three: sign-in, the map’s forms and feedback all go through the last two.</li>
+    <li>Still in Apps Script, open <strong>Project settings</strong> (the gear) → <strong>Script properties → Add script property</strong>, and add two:
+      <ul>
+        <li><code>ADMIN_EMAILS</code>: your core team’s emails, separated by commas. These people can edit everything, approve changes and get alerts. <span class="why">Why here: it keeps personal emails out of your public code.</span></li>
+        <li><code>CONFIRM_PAGE_URL</code>: your map’s address plus <code>confirm.html</code>. For now that’s <code>https://&lt;your-github-name&gt;.github.io/&lt;repo-name&gt;/confirm.html</code>. <span class="why">Why we ask: the sign-in links people get by email, and each group’s review page link, use this address. Without it, they open the Massachusetts map.</span></li>
+      </ul>
+    </li>
+    <li>Close Apps Script and reload the sheet. A menu with your map’s name appears. Choose <strong>Set up sheet + forms (run once)</strong> and allow the permissions Google asks for. It makes the tabs, builds the five forms, shares them with your admins and puts their links on the <strong>Start Here</strong> tab. The map’s own forms take their questions from these, so keep them even though people won’t open them.</li>
+    <li>Back in Apps Script, choose <strong>Deploy → New deployment</strong>, type <strong>Web app</strong>. Set <strong>Execute as</strong> to <strong>Me</strong> and <strong>Who has access</strong> to <strong>Anyone</strong>. Press <strong>Deploy</strong> and copy the web app URL. <span class="why">Why “Anyone”: the map reads its public data from this link. It never shares the private tabs.</span></li>
+  </ol>
+  <div class="note"><strong>When you change the script later:</strong> the web app keeps running the version it was deployed with. After you paste in a new version of any of the three files, go to <strong>Deploy → Manage deployments → ✏️ → Version: New version → Deploy</strong>. The link stays the same.</div>
+  <p class="done"><strong>Done when:</strong> the sheet has a Start Here tab with five form links, and you’ve copied the web app URL.</p>
+  </section><section>
+  <h2 id="connect">5. Connect the map to your sheet</h2>
+  <p>Now tell the map where your sheet is. In one more pull request into <code>development_branch</code>:</p>
+  <ol>
+    <li>Paste the web app URL into <code>LIVE_DATA_URL</code> in <code>src/data.config.ts</code>.</li>
+    <li>On the sheet’s <strong>Start Here</strong> tab, copy the row “For the site: paste into src/forms.config.ts” and paste it over <code>FORMS</code> in <code>src/forms.config.ts</code>.</li>
+    <li>Run <code>node scripts/form-fields.mjs</code>. It reads your forms’ questions and writes <code>src/forms.fields.json</code>, so the map’s own forms ask the right questions, already filled in when someone edits.</li>
+  </ol>
+  <p>Then turn on the nightly backup. On GitHub, go to <strong>Settings → Secrets and variables → Actions → Variables → New repository variable</strong> and add <code>OPENTHINK_DATA_URL</code> with the same web app URL. Each night, if anything changed, you’ll get a pull request with the latest data.</p>
+  <p class="done"><strong>Done when:</strong> the pull request is merged and the variable is saved.</p>
+  </section><section>
+  <h2 id="test">6. Try it out</h2>
+  <ol>
+    <li>Open <strong>Actions → Deploy to GitHub Pages</strong> and wait for the green check. Your map is at <code>https://&lt;your-github-name&gt;.github.io/&lt;repo-name&gt;/</code>.</li>
+    <li>To see which version is live, add <code>version.json</code> to the end of that address.</li>
+    <li>Press the person icon at the top right and sign in with an admin email. The link in the email should open your map, not the Massachusetts one.</li>
+    <li>Press <strong>+</strong> on the map and add a test group. The map’s form opens right there. Because you’re an admin, it’s saved right away. Reload the map and it shows up within about a minute.</li>
+    <li>Now try it as someone else, with an email that isn’t on the Editors tab. Their change should wait in <strong>Needs Review</strong>, and your admins should get an email.</li>
+    <li>When it all works, delete the test rows from the sheet’s tabs (Organizations, Events and so on).</li>
+  </ol>
+  <div class="tip"><strong>Adding your first groups:</strong> type them straight into the Organizations and Coalitions tabs (Start Here explains each column), or send each group its own private review page: choose <strong>Make confirmation links (one private link per group and coalition)</strong> from your map’s menu. It makes a private spreadsheet with one link per group and coalition. Then, on the <strong>Editors</strong> tab, add each group’s point person (up to three) with the group’s id, so they can update their own group.</div>
+  <p class="done"><strong>Done when:</strong> your test group showed up on the map, and the other email’s change waited in Needs Review.</p>
+  </section><section>
+  <h2 id="domain">7. Get a climateorgmap.earth address</h2>
+  <p>Maps can have their own address, like <code>ma.climateorgmap.earth</code>. This step is up to you: your map already works at its github.io address.</p>
+  <ol>
+    <li><strong>Ask first.</strong> Send a request through the <a href="https://docs.google.com/forms/d/e/1FAIpQLScwazw1P9rbQT4KAoUn0DSuI6B9Lpdx-kcrZXdZV45-HlAVKw/viewform">MA map’s feedback form</a> with the address you’d like, your map’s GitHub link and who looks after it. The climateorgmap.earth team approves requests.</li>
+    <li><strong>Once it’s approved, set the address in your copy first:</strong> <strong>Settings → Pages → Custom domain</strong>: <code>&lt;region&gt;.climateorgmap.earth</code>. <span class="why">Why first: GitHub advises it, so no one else can claim the address in between.</span></li>
+    <li>The climateorgmap.earth team then adds a DNS record: <code>CNAME &lt;region&gt; → &lt;your-github-name&gt;.github.io</code>.</li>
+    <li>When the address works, tick <strong>Enforce HTTPS</strong> in the same Pages settings. It can take up to a day to become available.</li>
+    <li>In Apps Script, change <code>CONFIRM_PAGE_URL</code> to <code>https://&lt;region&gt;.climateorgmap.earth/confirm.html</code>, and, if you added Sign in with Google (<a href="#google">step 10</a>), add the new address to its <strong>Authorized JavaScript origins</strong>.</li>
+  </ol>
+  <p>If a map is shut down, its DNS record is removed so no one else can take the address.</p>
+  <p class="done"><strong>Done when:</strong> your map opens at its new address with the lock icon (HTTPS).</p>
+  </section><section>
+  <h2 id="update">8. Get updates from the Massachusetts map</h2>
+  <p>When the MA map gets new features, you can bring them into yours:</p>
+  <ol>
+    <li>On your copy’s GitHub page, press <strong>Sync fork → Update branch</strong> (for <code>development_branch</code>). Your own settings files may show conflicts: keep your values.</li>
+    <li>If anything in <code>apps-script/</code> changed, paste the changed files into Apps Script again (keep your <code>REGION</code> block and <code>SEED_URL</code> in <code>Code.gs</code>), save, and deploy a new version (see the note in <a href="#sheet">step 4</a>).</li>
+    <li>In the sheet, run <strong>Update the forms</strong> from your map’s menu. It’s safe to run any time.</li>
+  </ol>
+  </section><section>
+  <h2 id="handover">9. Who owns what (plan a handover)</h2>
+  <p>A little planning now keeps your map running if someone moves on.</p>
+  <ul>
+    <li>The sheet’s script and its web app <strong>run as the Google account that set them up</strong>. If that person leaves and their account is closed, the forms stop saving and the map stops updating. Use a shared team Google account if you can, or write down who will take over.</li>
+    <li>Your GitHub copy belongs to whoever made it. Please add a second person who can look after it (<strong>Settings → Collaborators</strong>).</li>
+    <li>Keep the sheet shared only with your core team. Point people never need to open it: they sign in on the map.</li>
+  </ul>
+  </section><section id="sec-google">
+  <h2 id="google">10. Optional: add Sign in with Google</h2>
+  <p>You can skip this. Without it, people sign in with a link sent to their email, and the Google button stays hidden. To add the <strong>Sign in with Google</strong> button:</p>
+  <ol>
+    <li>In the <a href="https://console.cloud.google.com/">Google Cloud console</a>, make a project for your map. Then go to <strong>APIs &amp; Services → Credentials → Create credentials → OAuth client ID</strong> and choose <strong>Web application</strong>. If Google asks you to set up the consent screen first, give it your map’s name and your team’s email.</li>
+    <li>Under <strong>Authorized JavaScript origins</strong>, add your map’s address (for example <code>https://&lt;your-github-name&gt;.github.io</code>, and later <code>https://&lt;region&gt;.climateorgmap.earth</code>). Copy the client ID.</li>
+    <li>Paste it into <code>GOOGLE_CLIENT_ID</code> in <code>src/signin.config.ts</code>, in a pull request into <code>development_branch</code>.</li>
+    <li>In Apps Script, add the same value as the script property <code>GOOGLE_CLIENT_ID</code>.</li>
+  </ol>
+  <p class="done"><strong>Done when:</strong> the Google button shows when you sign in on your map.</p>
+  </section><footer class="g-foot">
+    Stuck, or is something here unclear? <a href="https://docs.google.com/forms/d/e/1FAIpQLScwazw1P9rbQT4KAoUn0DSuI6B9Lpdx-kcrZXdZV45-HlAVKw/viewform">Tell us</a> and we’ll help.
+    · <a href="./">Back to the map</a>
+  </footer>
+</main>
+</div>
+
+</body></html>
