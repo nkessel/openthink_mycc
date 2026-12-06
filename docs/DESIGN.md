@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-06: The Google Forms are no longer used by the site
+
+Nathan, about the Google Forms: "are the forms needed at all?" Then: "if we can do it safely?" Then "yes" to putting it live.
+
+Live: every edit and suggestion goes through the map's own forms. "Update this organization's info" opens the map's form, filled with the group's current answers; corrections to other maps and the "please let us know" note go to Contact us. The old Google Forms and their responses were left in place, not deleted.
+
 ## Rule: every mockup has a submit button (2026-12-06)
 
 Nathan, after picking the Make mockup's defaults: "I didn't see a submit button to submit those options on the mockup". Then: "I don't care about that mockup, I just want it in future ones."
