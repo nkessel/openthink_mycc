@@ -61,6 +61,12 @@ Nathan: "clicking contact us button should scroll to the section, not jump"
 
 Built: the top bar's Contact us glides down to the About page's Contact us section (and closes the phone menu); arriving from the map, the About page glides there too. With Reduce motion on, it goes straight there.
 
+## 2026-12-06: "Last updated" on groups
+
+Nathan: "why are the groups and coalitions still showing such old update dates when we've refreshed the data since then?  I like how the coalitions show the number of member orgs in the hover-over, and like the more subtle last updated info foratting". Then: "Yes, write it".
+
+Built (sheet script, live once pasted into the sheet): a group's "last updated" date now also moves when one of its events, projects or actions is added, changed or removed, including by the source check. A run-once menu item sets each group's date from the newest change in Change Log. Keep the coalition member count in the hover, and the subtler "last updated" line (Details mockup).
+
 ## 2026-12-06: Make your own guide (moved from /guide.html)
 
 Nathan: "can you update the guide page to be at /make-your-own and also update the content?" Then: "just bring it up to date, make it clearer, and slightly improve the tone towards what we have in the review page"

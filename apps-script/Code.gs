@@ -307,6 +307,7 @@ function onOpen() {
     .addItem('Link the social justice spreadsheet', 'linkSocialJusticeSheet')
     .addItem('Make confirmation links (one private link per group and coalition)', 'makeConfirmationLinks')
     .addItem('Update confirmation link addresses (new page address, coalitions)', 'updateConfirmationLinkAddresses')
+    .addItem('Set each group\'s "last updated" date from the Change Log (run once)', 'backfillGroupDates')
     .addToUi();
 }
 
@@ -370,11 +371,14 @@ function applySourceCheck() {
       var updates = {};
       Object.keys(want).forEach(function (k) { if (str_(r[k]) !== want[k]) updates[k] = want[k]; });
       if (!Object.keys(updates).length) return;
+      var fixed = Object.keys(updates);
+      updates.last_activity = nowIso_();
       writeFields_(sheet, table.headers, r._row, updates);
-      logChange_('', 'Menu', 'updated', '', t[1], str_(r.id), str_(r.name), Object.keys(updates).map(function (k) { return k + ': ' + (str_(r[k]) || '∅') + ' → ' + updates[k]; }).join('\n'));
+      logChange_('', 'Menu', 'updated', '', t[1], str_(r.id), str_(r.name), fixed.map(function (k) { return k + ': ' + (str_(r[k]) || '∅') + ' → ' + updates[k]; }).join('\n'));
       n++;
     });
   });
+  var touched = []; // items changed or added below; their groups' "last updated" moves too
   [[TAB.events, 'event', 'events'], [TAB.projects, 'project', 'projects'], [TAB.actions, 'action', 'actions']].forEach(function (t) {
     var sheet = ss_().getSheetByName(t[0]);
     if (!sheet) return;
@@ -382,6 +386,7 @@ function applySourceCheck() {
     var table = readTable_(sheet);
     eventCheckUpdates_(table.rows, check).forEach(function (u) {
       writeFields_(sheet, table.headers, u.row._row, u.updates);
+      touched.push(u.row, u.updates);
       logChange_('', 'Menu', u.updates.hidden ? 'removed' : 'updated', '', t[1], str_(u.row.id), str_(u.row.name), u.why);
       n++;
     });
@@ -390,10 +395,12 @@ function applySourceCheck() {
     adds[t[2]].forEach(function (row) {
       if (have[row.id]) return;
       appendObject_(sheet, row);
+      touched.push(row);
       logChange_('', 'Menu', 'added', '', t[1], row.id, row.name, 'added from the source check: ' + row.link);
       n++;
     });
   });
+  touchGroups_(touched, nowIso_());
   ss_().toast(n ? 'Changed ' + n + ' item(s). See Change Log.' : 'Everything already passes the check.');
 }
 
@@ -2409,6 +2416,7 @@ function upsert_(tabName, recordType, selection, newLabel, patch) {
     Object.keys(patch).forEach(function (k) { row[k] = patch[k]; changes.push(k + ': ' + patch[k]); });
     appendObject_(sheet, row);
     name = patch.name || '(no name yet)';
+    if (ITEM_TYPES_[recordType]) touchGroups_([row], now);
   } else {
     id = idFromLabel_(selection, recordType === 'organization' ? 'org' : recordType);
     var rec = findById_(table.rows, id);
@@ -2427,9 +2435,99 @@ function upsert_(tabName, recordType, selection, newLabel, patch) {
     if (changes.length) {
       updates.last_activity = now;
       writeFields_(sheet, table.headers, rec._row, updates);
+      // the group it was under before, and the one it is under now (they differ when it moved)
+      if (ITEM_TYPES_[recordType]) touchGroups_([rec, updates], now);
     }
   }
   return { action: action, type: recordType, id: id, name: name, changes: changes.join('\n') };
+}
+
+// ---------------------------------------------------------------- "last updated" on groups
+// Dec 6 (Nathan): groups kept their import date after the data was refreshed. A group's "last updated" date now
+// also moves when one of its events, projects or actions is added, changed or removed.
+var ITEM_TYPES_ = { event: true, project: true, action: true };
+
+/** Pure: the group ids (host_org_id / coalition_id) named by these rows, split by tab. */
+function groupIdsOf_(rows) {
+  var out = { orgs: {}, coalitions: {} };
+  rows.forEach(function (r) {
+    if (!r) return;
+    if (str_(r.host_org_id)) out.orgs[str_(r.host_org_id)] = true;
+    if (str_(r.coalition_id)) out.coalitions[str_(r.coalition_id)] = true;
+  });
+  return out;
+}
+
+/** Sets last_activity to `when` on the groups these rows belong to (never moves a date back). */
+function touchGroups_(rows, when) {
+  var ids = groupIdsOf_(rows);
+  [[TAB.orgs, ids.orgs], [TAB.coalitions, ids.coalitions]].forEach(function (t) {
+    var want = {};
+    Object.keys(t[1]).forEach(function (id) { want[id] = when; });
+    setGroupDates_(t[0], want);
+  });
+}
+
+/** Writes last_activity on rows of a group tab, from { id: isoDate }, only where it makes the date later. */
+function setGroupDates_(tabName, want) {
+  if (!Object.keys(want).length) return 0;
+  var sheet = ss_().getSheetByName(tabName);
+  if (!sheet) return 0;
+  var table = readTable_(sheet);
+  if (table.headers.indexOf('last_activity') === -1) return 0;
+  var n = 0;
+  table.rows.forEach(function (r) {
+    var when = want[str_(r.id)];
+    if (!when || !laterDate_(when, r.last_activity)) return;
+    writeFields_(sheet, table.headers, r._row, { last_activity: when });
+    n++;
+  });
+  return n;
+}
+
+/** Pure: true when date `a` is later than `b` (a blank or unreadable `b` counts as earlier). */
+function laterDate_(a, b) {
+  var ta = new Date(a).getTime(), tb = b instanceof Date ? b.getTime() : new Date(str_(b)).getTime();
+  if (isNaN(ta)) return false;
+  return isNaN(tb) || ta > tb;
+}
+
+/**
+ * Menu, run once: sets each group's "last updated" to the newest change in Change Log for that group or for any of
+ * its events, projects or actions. Only moves dates later; never earlier.
+ */
+function backfillGroupDates() {
+  var log = readTable_(ss_().getSheetByName(TAB.log)).rows;
+  var owner = {};
+  [TAB.events, TAB.projects, TAB.actions].forEach(function (name) {
+    var sh = ss_().getSheetByName(name);
+    if (!sh) return;
+    readTable_(sh).rows.forEach(function (r) { owner[str_(r.id)] = r; });
+  });
+  var want = groupDatesFromLog_(log, owner);
+  var n = setGroupDates_(TAB.orgs, want.orgs) + setGroupDates_(TAB.coalitions, want.coalitions);
+  SpreadsheetApp.getUi().alert('Done: updated the "last updated" date on ' + n + ' group' + (n === 1 ? '' : 's') + '.');
+}
+
+/** Pure: from Change Log rows and { itemId: itemRow }, the newest change date per group, split by tab. */
+function groupDatesFromLog_(log, owner) {
+  var out = { orgs: {}, coalitions: {} };
+  var put = function (bucket, id, when) {
+    if (id && (!out[bucket][id] || laterDate_(when, out[bucket][id]))) out[bucket][id] = when;
+  };
+  log.forEach(function (r) {
+    if (!/^(added|updated|removed)$/.test(str_(r.status))) return;
+    var when = r.timestamp instanceof Date ? r.timestamp.toISOString() : str_(r.timestamp);
+    if (isNaN(new Date(when).getTime())) return;
+    var type = str_(r.record_type), id = str_(r.record_id);
+    if (type === 'organization' || type === 'org') put('orgs', id, when);
+    else if (type === 'coalition') put('coalitions', id, when);
+    else if (ITEM_TYPES_[type] && owner[id]) {
+      put('orgs', str_(owner[id].host_org_id), when);
+      put('coalitions', str_(owner[id].coalition_id), when);
+    }
+  });
+  return out;
 }
 
 function logChange_(email, form, status, flag, type, id, name, changes) {
