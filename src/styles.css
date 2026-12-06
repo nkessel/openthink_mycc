@@ -3650,3 +3650,8 @@ html, body { overflow-x: clip; max-width: 100%; }
 .a11y-more:hover, .a11y-more:focus-visible { text-decoration: underline; outline: none; }
 .fbk-topic { display: inline-block; margin: 0 0 8px; padding: 3px 10px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--accent); font-size: 12px; font-weight: 600; }
 .fbk-topic[hidden] { display: none; }
+
+/* Dec 6: crash notes box (only with ?debug=1), for the iPhone group-tap crash */
+.crash-notes { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 5000; max-height: 45vh; overflow: auto; background: rgba(8, 10, 16, 0.94); color: #e5e7eb; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px; font: 12px/1.4 system-ui, sans-serif; }
+.crash-notes pre { margin: 6px 0; white-space: pre-wrap; word-break: break-all; font: 10px/1.35 ui-monospace, Menlo, monospace; }
+.crash-notes button { appearance: none; border: 1px solid #f59e0b; background: none; color: inherit; border-radius: 999px; padding: 6px 14px; min-height: 36px; font: inherit; }

@@ -2,6 +2,7 @@ import { attachDoubleTapDragZoom } from "./doubletapzoom";
 import { smallLogo, tinyLogo, SMALL_LOGO_PX, TINY_LOGO_PX } from "./weblogos";
 import * as d3 from "d3";
 import { largePrint, onDisplayChange, lowPower, weakDevice } from "./display";
+import { note } from "./crashnotes";
 import type {
   DataFile,
   GraphNode,
@@ -670,6 +671,7 @@ export function createGraph(
     if (!sharper.size) return;
     const dpr = Math.min(3, window.devicePixelRatio || 1);
     const k = currentTransform.k;
+    let loads = 0;
     for (const [id, s] of sharper) {
       const n = nodeById.get(id);
       if (!n || !(id === openId || onScreen(n))) continue;
@@ -679,10 +681,12 @@ export function createGraph(
       s.have = want;
       if (want === FULL_LOGO) sharper.delete(id);
       const url = want === SMALL_LOGO_PX ? smallLogo(s.full)! : s.full;
+      loads++;
       const pre = new Image(); // fetched first, so the bubble never blanks while the larger copy loads
       pre.onload = () => { if (s.have === want) s.img.setAttribute("href", url); };
       pre.src = url;
     }
+    if (loads) note("sharper logos", { n: loads, open: openId ?? null });
   }
   function sharpenWhenIdle() {
     const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
@@ -1208,6 +1212,7 @@ export function createGraph(
     if (!satsReady || !settings.alwaysShow || satMode !== 1) return;
     const todo = allNodes.filter((n) => satLevel.get(n.id) !== 1 && onScreen(n) && (nodeSel.filter((d) => d.id === n.id).style("display") !== "none") && satItemsOf(n).length);
     if (!todo.length) return;
+    note("draw item icons", { n: todo.length, k: +currentTransform.k.toFixed(2) });
     const token = ++detailToken;
     const BATCH = 8;
     let done = 0;
@@ -2039,6 +2044,7 @@ export function createGraph(
   }
 
   function enterFocus(id: string) {
+    note("open group", { id, k: +currentTransform.k.toFixed(2) });
     parent.classList.add("focus-on"); // shows the "Sizes in this view" panel (controls.ts)
     sharpenLogos(id);
     const n = nodeById.get(id);
@@ -2464,6 +2470,7 @@ export function createGraph(
   }
 
   function exitFocus(fit = true) {
+    note("close group", { k: +currentTransform.k.toFixed(2) });
     if (!focusId) return;
     if (!fit) refocusId = focusId;
     const closing = fit ? nodeSel.filter((d) => d.id === focusId) : null;
