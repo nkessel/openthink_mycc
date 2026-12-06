@@ -2,6 +2,10 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-06: Aditya Prasad's contributor line shortened
+
+Nathan: "For Aditya in additional contributors, can you take the part out about teaching me, and just say that he helped rebuild the map in 2026 using Claude code". Live note now: "Helped rebuild the map in 2026 using Claude Code."
+
 ## 2026-12-06: Bubbles 1G and 2C on the live map; 3C has nothing to show yet
 
 Nathan, on building Bubbles 1G, 2C and 3C live: "Yea-- was there anything I didn't explicitly decide on without additional comments?" All three were his own picks (2C on the condition that the map is always dark, which it is).
