@@ -359,3 +359,16 @@ Asked whether form-building should come out of the sheet script and the forms ou
 > "unless there's a reason to keep them?"
 
 No reason turned up: the map no longer links any Google Form. So "Set up sheet (run once)" no longer builds Google Forms, and the guide doesn't mention them. A sheet that already has them (the MA sheet) keeps them working, and its form menu items stay.
+
+## 2026-12-06: Names on the map (Labels picks)
+
+Nathan's picks in the Improvements mockup:
+
+> "Labels 1A, 2B, 3B (but the full name shows when there's room from zooming in enough), 4C"
+
+- Labels 1A: names sit straight on the map, with no backing pill.
+- Labels 2B: where two names would overlap, the bigger group keeps its name (coalitions first). The other name shows as you zoom in.
+- Labels 3B: on phones, names are two short lines of about 14 letters, the rest trimmed with "…". The full name shows when there's room from zooming in enough.
+- Labels 4C: on phones, groups get a little more room than before (about half of Labels 4B's spread).
+
+Before the picks, on Labels 1B he wrote: "The labels are behind some logos", and then that "the fix on the distancing and other view settings should fix this so the labels don't really overlap on the icons".
