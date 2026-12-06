@@ -1225,3 +1225,35 @@ console.log("second round trip (org-owned items, locations, links) OK");
   delete props.FEEDBACK_ALERT_EMAIL;
   console.log("sign-in OK");
 }
+
+// ---- 13. a group's "last updated" follows its events, projects and actions (Dec 6)
+{
+  assert.equal(G("laterDate_")("2026-12-06T00:00:00Z", "2026-09-25T00:00:00Z"), true);
+  assert.equal(G("laterDate_")("2026-09-01T00:00:00Z", "2026-09-25T00:00:00Z"), false, "never moves a date back");
+  assert.equal(G("laterDate_")("2026-12-06T00:00:00Z", ""), true);
+  const ids = J(G("groupIdsOf_")([{ host_org_id: "a" }, { coalition_id: "c" }, null, { host_org_id: "b", coalition_id: "" }]));
+  assert.deepEqual(ids, { orgs: { a: true, b: true }, coalitions: { c: true } });
+  const log = [
+    { status: "updated", record_type: "event", record_id: "ev_1", timestamp: "2026-11-20T10:00:00Z" },
+    { status: "added", record_type: "project", record_id: "pr_1", timestamp: "2026-12-01T10:00:00Z" },
+    { status: "no changes", record_type: "organization", record_id: "a", timestamp: "2026-12-05T10:00:00Z" },
+    { status: "updated", record_type: "org", record_id: "a", timestamp: "2026-11-01T10:00:00Z" },
+    { status: "updated", record_type: "coalition", record_id: "c", timestamp: "2026-10-01T10:00:00Z" },
+  ];
+  const owner = { ev_1: { host_org_id: "a" }, pr_1: { coalition_id: "c" } };
+  const got = J(G("groupDatesFromLog_")(log, owner));
+  assert.deepEqual(got, { orgs: { a: "2026-11-20T10:00:00Z" }, coalitions: { c: "2026-12-01T10:00:00Z" } });
+  // a real save: editing an event moves its host org's date, and only that org's
+  const tbl = (n) => ctx.readTable_(ctx.ss_().getSheetByName(n)).rows;
+  const ev = tbl("Events").find((r) => r.host_org_id && !r.coalition_id);
+  assert.ok(ev, "fixture has an org-hosted event");
+  const before = J(tbl("Organizations").map((r) => [r.id, String(r.last_activity)]));
+  const res = ctx.upsert_("Events", "event", "[" + ev.id + "]", "", { name: String(ev.name) + " (changed)" });
+  assert.equal(res.action, "updated");
+  const after = tbl("Organizations").map((r) => [r.id, String(r.last_activity)]);
+  after.forEach(([id, d], i) => {
+    if (id === ev.host_org_id) assert.notEqual(d, before[i][1], "host org date moved");
+    else assert.equal(d, before[i][1], "other orgs untouched: " + id);
+  });
+  console.log("group dates OK");
+}
