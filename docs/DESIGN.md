@@ -372,3 +372,15 @@ Nathan's picks in the Improvements mockup:
 - Labels 4C: on phones, groups get a little more room than before (about half of Labels 4B's spread).
 
 Before the picks, on Labels 1B he wrote: "The labels are behind some logos", and then that "the fix on the distancing and other view settings should fix this so the labels don't really overlap on the icons".
+
+## 2026-12-06: Where a group is (Details picks)
+
+Nathan's picks in the Details mockup:
+
+> "let's choose 1A for town groups or groups with specific locations.  regional, statewide, and coalition groups without a specific headquarters or address named should not have a locate on map button"
+
+> "yes to statewide 1C"
+
+- Where 1A: the group's place goes on its own line under the name, then a small "Show on geographic map" link at the end of the line. Only town groups or groups with a specific location get the link. Regional, statewide and coalition groups with no headquarters or address named get none.
+- The map has no address field yet, so in the mockup "a specific location" means the group's area names one town, one Boston neighborhood or one campus.
+- Statewide 1C: statewide groups show a tiny outline of Massachusetts with the words "All of Massachusetts".
