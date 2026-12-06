@@ -2,6 +2,14 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-06: Bubbles 1G and 2C on the live map; 3C has nothing to show yet
+
+Nathan, on building Bubbles 1G, 2C and 3C live: "Yea-- was there anything I didn't explicitly decide on without additional comments?" All three were his own picks (2C on the condition that the map is always dark, which it is).
+
+Live now: Bubbles 1G (coalitions with no logo: a flat left-to-right gradient from a deeper to a lighter shade of their own color) and Bubbles 2C (groups with no logo: a white circle, letters in their coalition's color).
+
+Bubbles 3C (a group's own website icon in place of a missing logo): tried for every group with no logo and a website of its own. None had a usable icon: SCJC's site icon is a photo, HERO's is Squarespace's default, Bodhisara's is Google Sites' default, and Mass Divest, No Sharon Gas Pipeline, 21st Century Schools Fund and HealthLink have none. Those groups keep the 1G or 2C look.
+
 ## 2026-12-04: About picks settled and built on the live site
 
 Nathan: "let's do header 1D and Subtitltes 1C". With his earlier picks, the About page now has Hero 1B, Bios 1B, Bios 2B, Headers 1D (reversed order), Timeline 1B, Involve 1D, Values 1C and Subtitles 1C (intro lines stay plain gray).
