@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="hide-codes about-page">
+<html lang="en" class="hide-codes">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -432,20 +432,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-betw
 .os-pop-a{color:var(--accent);font-weight:600;text-decoration:none}.os-pop-a:hover{text-decoration:underline}
 @keyframes osIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.os-pop{animation:none}}
-/* Dec 6 (Nathan): "make the about page have the same header as the rest of the site". The map's top bar comes in with
-   the map's stylesheet; these keep that stylesheet's whole-screen app layout off this page, which scrolls. */
-html.about-page,html.about-page body{height:auto;overflow-x:clip;overflow-y:visible}
-html.about-page{font-size:100%}
-html.about-page body{font:400 1rem/1.6 var(--f-body)}
-html.about-page #app{display:block;height:auto;width:auto}
-#site-top{position:sticky;top:0;z-index:50;height:var(--topbar-h,56px);font:14px/normal -apple-system,BlinkMacSystemFont,"Segoe UI","Inter","Helvetica Neue",Arial,sans-serif}
-#site-top .topbar{height:100%}
-html.about-page #contact,html.about-page section[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 12px)}
 </style>
   </head>
   <body>
-    <div id="site-top"></div>
-    <script type="module" src="/src/aboutbar.ts"></script>
+    <nav class="about-top" aria-label="Site"><div class="wrap"><a href="./">← Back to the map</a><span>Massachusetts Climate Organization Map</span></div></nav>
     <div id="app"></div>
     <div class="toast" id="toast" hidden><p id="toast-text" role="status" aria-live="polite"></p></div>
     <script type="application/json" id="page-state">{
