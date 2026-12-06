@@ -2,6 +2,15 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## Rule: never remove an open mockup decision (2026-12-06)
+
+Nathan, after the Menu and Tutorial decisions replaced the open Labels 1-4 decisions in the Improvements mockup: "why would you replace it when we hadn't resolved the decisions??  I need urgent universal instructions so this never happens again". Then: "please add back decisions that haven't been made yet (to my knowledge, just the label spacing".
+
+- Never remove or replace a mockup decision that is still open. Add new decisions beside the ones already there.
+- Take a decision out only after Nathan (or the team, in the meeting notes) has picked it, or he has said to drop it.
+- Before publishing a new version of a mockup, check that every open decision's code and link from the last version is still there.
+- Labels 1-4 were put back in the Improvements mockup on 2026-12-06, with the same options, picks and links.
+
 ## 2026-12-06: Map view dropdown, Tutorial, Add event form
 
 Nathan: "can you also show me what it would be like to not have the explainers in the map view dropdown and to include the Tutorial after contact us?  I'd love to replace the static user guide with an interactive tutorial/walkthrough". Mocked up in the Improvements mockup, waiting on his picks.
