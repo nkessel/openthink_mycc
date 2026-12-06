@@ -424,7 +424,32 @@ Nathan, on the Details mockup layouts:
 - The website, description and topics go near the top of a group's details, above the item list.
 - No tabs: they aren't self-explanatory.
 - Info at the top is cut short so it all fits, and tapping shows the rest.
-- Which layout is still open (Layout 1 in the Details mockup, now with 1E, 1F and 1G).
+- Which layout is still open (Layout 1 in the Details mockup, now with 1E to 1H; see the next section).
+
+## 2026-12-06: Group details, the top info (feedback)
+
+Nathan, on Layouts 1E, 1F and 1G:
+
+> "we can really condense a lot of info. the social links can be the platform icons instead of full names next to the website (which should be near the top of the detail card, either next to their acronym, location, or between the two)
+> the about should definitely be the first thing beneath the basic info at the top... it should be in that basic info section, but be truncated at 3 lines with a see more button. experiment with ways of showing some of the topics and coalition info without adding clutter. this could be condensed/collapsed sections, one line of pills with a +x more button, or other ideas.
+> the ideas for those on 1F cut off too much and display too little info. the 1G layout makes it so you can't click into the coalitions or topics, which is bad UX"
+
+- Social media links show as platform icons, next to the website, not as full names.
+- The website sits near the top: next to the acronym, next to the location, or between the two (Links 1 in the Details mockup, still open).
+- The About is the first thing in the basic info section, cut to 3 lines with a "See more" button.
+- Topics and coalitions show without clutter, and every one stays clickable (Pills 1 in the Details mockup, still open).
+- Don't cut info so short that it shows too little (Layout 1F).
+- Never show topics or coalitions in a way you can't click into (Layout 1G).
+
+## 2026-12-06: Event details (feedback)
+
+Nathan, on an event's details:
+
+> "the event website button should be smaller.  the register on zoom link should take precedence in visual hierarchy, and is currently a pretty good size (you can experiment with making it a pill button or some slightly more prominent design).  for repeating events, let's brainstorm other ways of communicating repeating events, from no repeating indicator (it's implied by the timing wording), to the event icon being the repeating event icon (looks like we need to work on this on the map-- it shows the repeating event icon in addition to the circle, so it obscures the icon), to just a subtle grey word saying repeating event"
+
+- An event's website button is smaller than the "Register on Zoom" link, which comes first in the visual hierarchy.
+- How a repeating event shows is still open (ideas in the Itemview mockup).
+- On the map, the repeating event icon shows on top of the event circle and hides the event icon: to be fixed.
 
 ## 2026-12-06: Hover card, volunteer roles (Hover 3B)
 
