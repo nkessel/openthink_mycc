@@ -1,0 +1,63 @@
+/* MOCKUP ONLY (Dec 6, "Details" mockup): the options the review panel switches. Never merged. */
+.drawer .mk-loc-wrap { margin-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.drawer .mk-loc { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; font-size: 13px; color: var(--text-dim, #9ca3af); min-height: 28px; }
+.drawer .mk-loc-wrap .mk-loc { margin-top: 0; }
+.mk-area { display: inline-flex; align-items: center; gap: 6px; color: var(--text, #e5e7eb); }
+.sub .mk-area, .desc .mk-area { color: inherit; }
+.mk-pin { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--text-dim, #9ca3af); }
+.mk-state { flex: none; overflow: visible; }
+.mk-state path { fill: rgba(148, 163, 184, 0.14); stroke: rgba(148, 163, 184, 0.55); stroke-width: 2.4; stroke-linejoin: round; }
+.mk-state.whole path { fill: rgba(52, 211, 153, 0.55); stroke: #34d399; }
+.mk-state circle { fill: #38bdf8; stroke: var(--bg-elev, #15151c); stroke-width: 3; }
+.mk-dot-sep { color: var(--text-faint, #6b7280); }
+.mk-maplink { appearance: none; border: none; background: none; padding: 0; min-height: 28px; font: inherit; font-size: 13px; color: var(--accent, #38bdf8); cursor: pointer; }
+.mk-maplink:hover { text-decoration: underline; }
+.mk-mapicon { appearance: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border, #2a2a36); background: none; color: var(--accent, #38bdf8); cursor: pointer; }
+.mk-mapicon .mk-pin { color: var(--accent, #38bdf8); }
+.mk-mapicon:hover { border-color: var(--accent, #38bdf8); }
+.locate-btn.mk-quiet { border-color: transparent; background: none; color: var(--accent, #38bdf8); padding-left: 0; font-size: 12px; }
+.locate-btn.mk-quiet:hover { text-decoration: underline; }
+.mk-updated-inline { color: var(--text-faint, #6b7280); }
+.drawer .mk-updfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: 18px 0 4px; padding-top: 12px; border-top: 1px solid var(--border, #2a2a36); font-size: 12px; color: var(--text-faint, #6b7280); }
+.drawer .mk-updfoot .edit-link { margin: 0; }
+/* Layout 1B */
+.drawer .mk-preview { margin: 0 0 14px; }
+.drawer .mk-preview .section-label { margin-top: 0; }
+.mk-seeall { appearance: none; border: none; background: none; padding: 0; min-height: 36px; font: inherit; font-size: 13px; font-weight: 600; color: var(--accent, #38bdf8); cursor: pointer; }
+/* Layout 1A / 1C */
+.drawer .mk-sec { scroll-margin-top: 56px; }
+.drawer .mk-sec + .mk-sec, .drawer .mk-onepage .about-summary + .mk-sec { margin-top: 6px; }
+.drawer .mk-jumps { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 8px 16px; background: var(--bg-elev, #15151c); border-bottom: 1px solid var(--border, #2a2a36); }
+.drawer .mk-jumps::-webkit-scrollbar { display: none; }
+.mk-jump { flex: none; appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border, #2a2a36); background: none; color: var(--text-dim, #9ca3af); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease; }
+.mk-jump .n, .mk-tchip .n { font-weight: 600; font-size: 11px; color: var(--text-faint, #6b7280); }
+.mk-jump.on { color: var(--text, #e5e7eb); border-color: var(--accent, #38bdf8); background: rgba(56, 189, 248, 0.1); }
+.mk-jump.on .n { color: var(--accent, #38bdf8); }
+/* Topics 1A-1C */
+.mk-topic-line { margin: 0 0 10px; font-size: 14px; color: var(--text, #e5e7eb); }
+.mk-topic-group { margin: 12px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint, #6b7280); }
+.mk-topic-group:first-child { margin-top: 0; }
+.mk-tchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mk-tchip { appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border, #2a2a36); background: var(--bg-elev-2, #1f1f29); color: var(--text, #e5e7eb); font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.mk-tchip:hover { border-color: var(--accent, #38bdf8); }
+.mk-tchip[aria-pressed="true"] { border-color: var(--accent, #38bdf8); background: rgba(56, 189, 248, 0.12); }
+.mk-tchip[aria-pressed="true"] .n { color: var(--accent, #38bdf8); }
+.mk-topic-items { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 4px; padding: 6px 10px; border-left: 2px solid var(--accent, #38bdf8); animation: mkTopIn .22s ease; }
+.mk-topic-items[hidden] { display: none; }
+.mk-topic-mission { font-size: 13px; color: var(--text-dim, #9ca3af); padding: 6px 0; }
+.drawer .mk-topic-hint { margin: 10px 0 0; }
+@keyframes mkTopIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+/* Hover 1B */
+.tooltip.mk-rich { max-width: 300px; }
+.tooltip .swatch.mk-logo { background: #fff; overflow: hidden; border-width: 2px; }
+.tooltip .swatch.mk-logo img { width: 100%; height: 100%; object-fit: contain; }
+.tooltip.mk-rich .swatch { width: 32px; height: 32px; }
+.mk-tt-desc { font-size: 12px; line-height: 1.45; color: var(--text-dim, #9ca3af); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 8px; }
+.mk-tt-line { display: flex; gap: 8px; font-size: 12px; line-height: 1.4; margin: 0 0 6px; }
+.mk-tt-k { flex: none; font-weight: 700; color: #2dd4bf; }
+.mk-tt-vol { display: inline-block; font-size: 11px; font-weight: 700; color: #fbbf24; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 999px; padding: 2px 9px; margin: 0 0 8px; }
+.mk-tt-topics { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; }
+.mk-tt-chip { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--bg-elev-2, #1f1f29); border: 1px solid var(--border, #2a2a36); color: var(--text, #e5e7eb); }
+.mk-tt-count { font-size: 11px; color: var(--text-faint, #6b7280); margin-top: 2px; }
+.tooltip .stats.mk-tt-stats { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); }
+@media (prefers-reduced-motion: reduce) { .mk-topic-items { animation: none; } .mk-jump, .mk-tchip { transition: none; } }

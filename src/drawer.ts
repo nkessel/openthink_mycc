@@ -25,6 +25,8 @@ import { topicsUrl, topicListInfo, onTopicListChange, topicList } from "./topicl
 import { withLiveTags } from "./topiclive";
 import { currentMap, timeZoneFor } from "./maps";
 import type { TopicsFile as FullTopics } from "./topics";
+import { mk, stateIcon, areaWords, nearestTown, niceDate, pinIcon } from "./mock";
+import "./mock.css";
 
 type DrawerTab = "activity" | "projects" | "events" | "actions" | "coalitions" | "suggested" | "about" | "topics";
 /** The kinds of item in the Activity tab, each with its own filter pill. */
@@ -94,6 +96,55 @@ export function createDrawer(
     return row.childElementCount ? row : null;
   }
 
+  // MOCKUP (Where 1, Statewide 1, Updated 1): the group's area as its own line, with a quieter way to the map.
+  function areaOf(node: GraphNode): string {
+    if (node.kind === "coalition") return (node as Coalition).geographic_scope || "";
+    const o = node as Organization;
+    return o.geographic_focus || nearestTown(o.lat, o.lng, () => api.refresh());
+  }
+  function areaSpan(node: GraphNode): HTMLElement | null {
+    const area = areaOf(node);
+    if (!area) return null;
+    const sw = mk("statewide1");
+    const o = node as Organization;
+    const icon = sw === "B" || sw === "C" ? stateIcon(area, o.lat, o.lng, 28) : mk("where1") !== "D" ? pinIcon(15) : null;
+    return h("span", { class: "mk-area" }, icon, h("span", {}, areaWords(area, sw)));
+  }
+  function locLine(node: GraphNode): HTMLElement | null {
+    const where = mk("where1");
+    if (where === "D") return null;
+    const line = h("div", { class: `mk-loc mk-where-${where}` });
+    const area = areaSpan(node);
+    if (area) line.appendChild(area);
+    if (mk("updated1") === "C" && node.kind !== "coalition") {
+      line.appendChild(h("span", { class: "mk-dot-sep" }, "·"));
+      line.appendChild(h("span", { class: "mk-updated-inline" }, `Updated ${relTime((node as Organization).last_activity)}`));
+    }
+    const here = cb.currentView?.();
+    const target: "map" | "geo" | null = here !== "geo" && (cb.canLocateGeo?.(node) ?? true) ? "geo" : here !== "map" ? "map" : null;
+    if (target && cb.onLocate) {
+      const label = target === "geo" ? "Show on geographic map" : "Show on network map";
+      const go = () => cb.onLocate!(target, node);
+      if (where === "A") {
+        if (line.childElementCount) line.appendChild(h("span", { class: "mk-dot-sep" }, "·"));
+        const b = h("button", { type: "button", class: "mk-maplink" }, label);
+        b.addEventListener("click", go);
+        line.appendChild(b);
+      } else if (where === "B") {
+        const b = h("button", { type: "button", class: "mk-mapicon", "aria-label": label, title: label }, pinIcon(18));
+        b.addEventListener("click", go);
+        line.appendChild(b);
+      } else if (where === "C") {
+        const wrap = h("div", { class: "mk-loc-wrap" }, line);
+        const b = h("button", { type: "button", class: "locate-btn mk-quiet" }, label);
+        b.addEventListener("click", go);
+        wrap.appendChild(b);
+        return wrap;
+      }
+    }
+    return line.childElementCount ? line : null;
+  }
+
   function renderHead(node: GraphNode): HTMLElement {
     const head = h("div", { class: "head" });
     const closeBtn = h("button", { class: "close", "aria-label": "Close" }, "×");
@@ -117,7 +168,9 @@ export function createDrawer(
             "div",
             {},
             h("h2", {}, c.name),
-            h("div", { class: "sub" }, `${c.geographic_scope} coalition`),
+            mk("where1") !== "D" ? h("div", { class: "sub" }, "Coalition")
+              : mk("statewide1") === "D" ? h("div", { class: "sub" }, `${c.geographic_scope} coalition`)
+              : h("div", { class: "sub" }, areaSpan(node), " coalition"),
           ),
         ),
       );
@@ -143,9 +196,17 @@ export function createDrawer(
       const badge = o.logo
         ? h("div", { class: "badge logo" }, h("img", { src: o.logo, alt: "" }))
         : h("div", { class: "badge", style: "background:#3a3a4a;color:#e5e7eb" }, initials(o.name));
-      const sub = [o.abbrev, shownType(o.type), o.geographic_focus].filter(Boolean).join(" · ");
+      // MOCKUP: with Where 1A-1C the area moves to its own line; with Statewide 1A-1C it reads differently.
+      const subParts: (string | Node)[] = [o.abbrev, shownType(o.type)].filter(Boolean) as string[];
+      if (mk("where1") === "D") {
+        const a = mk("statewide1") === "D" ? o.geographic_focus : areaSpan(node);
+        if (a) subParts.push(a);
+        if (mk("updated1") === "C") subParts.push(`Updated ${relTime(o.last_activity)}`);
+      }
+      const sub = h("div", { class: "sub" });
+      subParts.forEach((x, i) => { if (i) sub.append(" · "); sub.append(x); });
       head.appendChild(
-        h("div", { class: "title-row" }, badge, h("div", {}, h("h2", {}, o.name), h("div", { class: "sub" }, sub))),
+        h("div", { class: "title-row" }, badge, h("div", {}, h("h2", {}, o.name), sub)),
       );
       head.appendChild(
         o.description
@@ -163,14 +224,14 @@ export function createDrawer(
       if (tags.childNodes.length) head.appendChild(tags);
       // Dec 6: the map's own form, not the Google Form ("take out the google form links"). Sector layers aren't in the
       // sheet, so there's nothing to edit; maps without their own sheet open the note to the map team instead.
-      if (!(node as { sector?: string }).sector) {
+      if (!(node as { sector?: string }).sector && mk("updated1") !== "B") {
         const btn = h("button", { type: "button", class: "edit-link" }, "✎ Update this organization's info");
         btn.addEventListener("click", () => {
           if (!currentMap.editable || !openQuickForm("org", node)) writeToTeam("Update this organization's info");
         });
         head.appendChild(btn);
       }
-      head.appendChild(
+      if (mk("updated1") === "A") head.appendChild(
         h(
           "div",
           { class: "meta" },
@@ -193,6 +254,14 @@ export function createDrawer(
 
   function prettifyTag(t: string): string {
     return t.replace(/_/g, " ");
+  }
+
+  function liveCounts(node: GraphNode) {
+    return {
+      projects: (node.kind === "coalition" ? node.projects : orgProjects(data, node)).filter((x) => !isPastProject(x)).length,
+      events: (node.kind === "coalition" ? node.events : orgEvents(data, node)).filter((x) => !isPastEvent(x)).length,
+      actions: (node.kind === "coalition" ? node.actions || [] : orgActions(data, node)).filter((x) => !isPastAction(x)).length,
+    };
   }
 
   function renderTabs(node: GraphNode): HTMLElement {
@@ -484,14 +553,14 @@ export function createDrawer(
     renderOrgLinks(body, org);
   }
 
-  function renderCoalitionAbout(body: HTMLElement, c: Coalition): void {
+  function renderCoalitionAbout(body: HTMLElement, c: Coalition, skipDesc = false): void {
     const row = (name: string, value: string | Node | undefined | null) => {
       if (value === undefined || value === null || value === "") return;
       body.appendChild(h("div", { class: "item" }, h("div", { class: "name" }, name), h("div", { class: "desc" }, value)));
     };
     row("Type", "Coalition");
-    row("Geographic scope", c.geographic_scope ? c.geographic_scope[0].toUpperCase() + c.geographic_scope.slice(1) : "");
-    row("Description", c.description);
+    if (mk("where1") === "D") row("Geographic scope", c.geographic_scope ? (mk("statewide1") === "D" ? c.geographic_scope[0].toUpperCase() + c.geographic_scope.slice(1) : areaSpan(c as unknown as GraphNode)) : "");
+    if (!skipDesc) row("Description", c.description);
     row("Website", c.website ? h("a", { class: "org-website", href: c.website, target: "_blank", rel: "noopener noreferrer" }, c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : undefined);
     row("Social media", c.social_links ? socialLinks(c.social_links) : undefined);
     row("Focus", c.focus_tags.length ? c.focus_tags.map(prettifyTag).join(", ") : "");
@@ -506,15 +575,16 @@ export function createDrawer(
     }
   }
 
-  function renderOrgAbout(body: HTMLElement, org: Organization): void {
+  function renderOrgAbout(body: HTMLElement, org: Organization, skipDesc = false): void {
     const row = (name: string, value: string | Node | undefined | null) => {
       if (value === undefined || value === null || value === "") return;
       body.appendChild(h("div", { class: "item" }, h("div", { class: "name" }, name), h("div", { class: "desc" }, value)));
     };
     const p = org.profile || {};
     row("Type", shownType(org.type));
-    row("Geographic focus", org.geographic_focus);
-    row("Description", org.description);
+    // MOCKUP: with Where 1A-1C the area is already under the name, so it isn't repeated here.
+    if (mk("where1") === "D") row("Geographic focus", org.geographic_focus ? (mk("statewide1") === "D" ? org.geographic_focus : areaSpan(org as unknown as GraphNode)) : "");
+    if (!skipDesc) row("Description", org.description);
     row("Website", org.website ? h("a", { class: "org-website", href: org.website, target: "_blank", rel: "noopener noreferrer" }, org.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : undefined);
     row("Social media", org.social_links ? socialLinks(org.social_links) : undefined);
     row("Contact", org.public_contact ? contactLinks(org.public_contact) : undefined);
@@ -565,7 +635,7 @@ export function createDrawer(
   }
 
   /** The group's topics (from the topic list chosen in settings): each topic, and the group's items on it. */
-  function renderTopicsTab(body: HTMLElement, node: GraphNode): void {
+  function renderTopicsTab(body: HTMLElement, node: GraphNode, onCount?: (n: number) => void): void {
     const fill = () => {
       clear(body);
       if (!topicsData) { body.appendChild(h("div", { class: "empty" }, "Couldn't load the topics.")); return; }
@@ -596,8 +666,82 @@ export function createDrawer(
         body.appendChild(box);
       }
     };
-    if (topicsData) fill();
-    else { body.appendChild(h("div", { class: "empty" }, "Loading topics…")); loadTopics().then(() => { if (activeTab === "topics") fill(); }); }
+    const style = mk("topics1");
+    const go = () => {
+      if (style === "D") { fill(); onCount?.(topicCount(node)); return; }
+      clear(body);
+      const n = mockTopics(body, node, style);
+      onCount?.(n);
+    };
+    if (topicsData) go();
+    else { body.appendChild(h("div", { class: "empty" }, "Loading topics…")); loadTopics().then(() => { if (body.isConnected) go(); }); }
+  }
+
+  function topicCount(node: GraphNode): number {
+    if (!topicsData) return 0;
+    const set = new Set<string>();
+    for (const r of topicsData.records) if ((r as unknown as { host: string }).host === node.id) for (const t of r.topics) if (t !== "broad") set.add(t);
+    return set.size;
+  }
+
+  /** MOCKUP (Topics 1A-1C): the group's topics as chips with counts; a chip shows that topic's items. */
+  function mockTopics(body: HTMLElement, node: GraphNode, style: string): number {
+    if (!topicsData) { body.appendChild(h("div", { class: "empty" }, "Couldn't load the topics.")); return 0; }
+    const recs = topicsData.records.filter((r) => (r as unknown as { host: string }).host === node.id);
+    const parentOf = new Map<string, { label: string; child: string }>();
+    for (const p of topicsData.parents) for (const c of p.children) parentOf.set(c.id, { label: p.label, child: c.label });
+    const byTopic = new Map<string, typeof recs>();
+    for (const r of recs) for (const t of r.topics) if (t !== "broad") (byTopic.get(t) ?? byTopic.set(t, []).get(t)!).push(r);
+    if (!byTopic.size) { body.appendChild(h("div", { class: "empty" }, "No topics found for this group yet.")); return 0; }
+    const sorted = [...byTopic].sort((a, b) => b[1].length - a[1].length);
+    const label = (t: string) => parentOf.get(t)?.child ?? t;
+    const itemsFor = (rs: typeof recs, into: HTMLElement) => {
+      clear(into);
+      for (const r of rs) {
+        const rr = r as unknown as { id: string; kind: string; name: string };
+        const id = rr.id.slice(rr.id.indexOf(":") + 1);
+        const found = rr.kind === "event" ? (node.kind === "coalition" ? node.events : orgEvents(data, node)).find((x) => x.id === id)
+          : rr.kind === "project" ? (node.kind === "coalition" ? node.projects : orgProjects(data, node)).find((x) => x.id === id)
+          : rr.kind === "action" ? (node.kind === "coalition" ? node.actions || [] : orgActions(data, node)).find((x) => x.id === id) : undefined;
+        if (found) into.appendChild(openName(rr.kind as ItemKind, found, node));
+        else into.appendChild(h("div", { class: "mk-topic-mission" }, rr.kind.endsWith("mission") ? "From their mission statement" : rr.name));
+      }
+    };
+    const out = h("div", { class: "mk-topic-items" });
+    let openChip: HTMLElement | null = null;
+    const chip = (t: string, rs: typeof recs, home: HTMLElement) => {
+      const b = h("button", { type: "button", class: "mk-tchip", "aria-pressed": "false" }, label(t), h("span", { class: "n" }, String(rs.length)));
+      b.addEventListener("click", () => {
+        const on = openChip !== b;
+        if (openChip) openChip.setAttribute("aria-pressed", "false");
+        openChip = on ? b : null;
+        b.setAttribute("aria-pressed", String(on));
+        if (on) { home.after(out); itemsFor(rs, out); out.hidden = false; } else out.hidden = true;
+      });
+      return b;
+    };
+    if (style === "C") {
+      const top = sorted.slice(0, 3).map(([t]) => label(t));
+      const words = top.length > 1 ? `${top.slice(0, -1).join(", ")} and ${top[top.length - 1]}` : top[0];
+      body.appendChild(h("p", { class: "mk-topic-line" }, `Mostly works on ${words}.`));
+    }
+    if (style === "B") {
+      const groups = new Map<string, [string, typeof recs][]>();
+      for (const [t, rs] of sorted) { const g = parentOf.get(t)?.label ?? "Other"; (groups.get(g) ?? groups.set(g, []).get(g)!).push([t, rs]); }
+      for (const [g, list] of groups) {
+        body.appendChild(h("div", { class: "mk-topic-group" }, g));
+        const row = h("div", { class: "mk-tchips" });
+        for (const [t, rs] of list) row.appendChild(chip(t, rs, row));
+        body.appendChild(row);
+      }
+    } else {
+      const row = h("div", { class: "mk-tchips" });
+      for (const [t, rs] of sorted) row.appendChild(chip(t, rs, row));
+      body.appendChild(row);
+    }
+    body.appendChild(h("div", { class: "ctrl-hint mk-topic-hint" }, "Tap a topic to see what this group is doing on it. The number is how many of their events, projects and actions are on it."));
+    out.hidden = true;
+    return byTopic.size;
   }
 
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -739,12 +883,119 @@ export function createDrawer(
       if (c.classList?.contains("close") || c.classList?.contains("title-row")) head.appendChild(c);
       else summary.appendChild(c);
     }
-    const loc = locateRow(currentNode);
+    const loc = mk("where1") === "D" ? locateRow(currentNode) : locLine(currentNode);
     if (loc) head.appendChild(loc);
     el.appendChild(head);
+    const layout = mk("layout1");
+    if (layout === "A" || layout === "C") { onePage(currentNode, summary, layout === "C"); return; }
     el.appendChild(renderTabs(currentNode));
     const body = renderBody(currentNode);
-    if (activeTab === "about" && summary.childNodes.length) body.prepend(summary);
+    if (activeTab === "about") {
+      if (layout === "B") { const pv = preview(currentNode); if (pv) body.prepend(pv); }
+      if (summary.childNodes.length) body.prepend(summary);
+      const foot = updatedFoot(currentNode);
+      if (foot) body.appendChild(foot);
+    }
+    el.appendChild(body);
+  }
+
+  /** MOCKUP (Updated 1B): a quiet last line with the date and the edit link. */
+  function updatedFoot(node: GraphNode): HTMLElement | null {
+    if (mk("updated1") !== "B" || node.kind === "coalition") return null;
+    const o = node as Organization;
+    const foot = h("div", { class: "mk-updfoot" }, h("span", {}, `Last updated ${niceDate(o.last_activity)}`));
+    if (!(node as { sector?: string }).sector) {
+      const btn = h("button", { type: "button", class: "edit-link" }, "✎ Update this organization's info");
+      btn.addEventListener("click", () => { if (!currentMap.editable || !openQuickForm("org", node)) writeToTeam("Update this organization's info"); });
+      foot.appendChild(btn);
+    }
+    return foot;
+  }
+
+  /** MOCKUP (Layout 1B): the next three items on the About tab, with a way to see them all. */
+  function preview(node: GraphNode): HTMLElement | null {
+    const n = liveCounts(node);
+    const total = n.projects + n.events + n.actions;
+    if (!total) return null;
+    const evs = (node.kind === "coalition" ? node.events : orgEvents(data, node)).filter((x) => !isPastEvent(x)).sort((a, b) => a.date.localeCompare(b.date));
+    const prs = (node.kind === "coalition" ? node.projects : orgProjects(data, node)).filter((x) => !isPastProject(x));
+    const acs = (node.kind === "coalition" ? node.actions || [] : orgActions(data, node)).filter((x) => !isPastAction(x));
+    const box = h("div", { class: "mk-preview" }, h("div", { class: "section-label" }, "What they're doing"));
+    const list = h("div", { class: "act-list" });
+    const pickE = evs.slice(0, 3), pickP = prs.slice(0, 3 - pickE.length), pickA = acs.slice(0, 3 - pickE.length - pickP.length);
+    renderEvents(list, pickE, node); renderProjects(list, pickP, node); renderActions(list, pickA, node);
+    box.appendChild(list);
+    if (total > 3) {
+      const more = h("button", { type: "button", class: "mk-seeall" }, `See all ${total} in Activity ›`);
+      more.addEventListener("click", () => { api.setActiveTab("activity"); el.scrollTop = 0; });
+      box.appendChild(more);
+    }
+    return box;
+  }
+
+  /** MOCKUP (Layout 1A / 1C): everything on one page, items first; 1C adds a bar of jump links that stays at the top. */
+  function onePage(node: GraphNode, summary: HTMLElement, jumps: boolean): void {
+    const n = liveCounts(node);
+    const total = n.projects + n.events + n.actions;
+    const body = h("div", { class: "body mk-onepage" });
+    if (summary.childNodes.length) body.appendChild(summary);
+    const secs: { id: string; label: string; n?: number; box: HTMLElement }[] = [];
+    const section = (id: string, label: string, count?: number, heading = true) => {
+      const box = h("section", { class: "mk-sec", id: `mk-sec-${id}` });
+      if (heading) box.appendChild(h("div", { class: "section-label mk-sec-label" }, count === undefined ? label : `${label} (${count})`));
+      body.appendChild(box);
+      secs.push({ id, label, n: count, box });
+      return box;
+    };
+    const act = section("activity", "Activity", total);
+    if (node.kind === "coalition") renderActivity(act, node.events, node.projects, node.actions || [], node);
+    else renderActivity(act, orgEvents(data, node), orgProjects(data, node), orgActions(data, node), node);
+    const top = section("topics", "Topics");
+    const topInner = h("div", {});
+    top.appendChild(topInner);
+    const det = section("details", "Details");
+    if (node.kind === "coalition") renderCoalitionAbout(det, node as Coalition, true);
+    else {
+      renderOrgAbout(det, node as Organization, true);
+      const co = section("coalitions", "Coalitions", (node as Organization).coalition_ids.length, false);
+      renderCoalitionList(co, node as Organization);
+      body.appendChild(h("div", { class: "section-label" }, "Suggested connections"));
+      renderSuggestions(body, node as Organization);
+    }
+    const foot = updatedFoot(node);
+    if (foot) body.appendChild(foot);
+
+    let bar: HTMLElement | null = null;
+    const jumpBtns = new Map<string, HTMLElement>();
+    if (jumps) {
+      bar = h("nav", { class: "mk-jumps", "aria-label": "Jump to" });
+      for (const sct of secs) {
+        if (sct.id === "details" && node.kind === "coalition") sct.label = "Details";
+        const b = h("button", { type: "button", class: "mk-jump" }, sct.label, sct.n !== undefined ? h("span", { class: "n" }, String(sct.n)) : null);
+        b.addEventListener("click", () => {
+          const barH = bar!.getBoundingClientRect().height;
+          el.scrollTo({ top: sct.box.offsetTop - barH - 6, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        });
+        jumpBtns.set(sct.id, b);
+        bar.appendChild(b);
+      }
+      el.appendChild(bar);
+      const mark = () => {
+        if (!bar!.isConnected) { el.removeEventListener("scroll", mark); return; }
+        const line = bar!.getBoundingClientRect().bottom + 24;
+        let cur = "";
+        for (const sct of secs) if (sct.box.getBoundingClientRect().top <= line) cur = sct.id;
+        for (const [id, b] of jumpBtns) b.classList.toggle("on", id === cur);
+      };
+      el.addEventListener("scroll", mark, { passive: true });
+      requestAnimationFrame(mark);
+    }
+    renderTopicsTab(topInner, node, (count) => {
+      const lbl = top.querySelector(".mk-sec-label");
+      if (lbl) lbl.textContent = `Topics (${count})`;
+      const b = jumpBtns.get("topics");
+      if (b && !b.querySelector(".n")) b.appendChild(h("span", { class: "n" }, String(count)));
+    });
     el.appendChild(body);
   }
 

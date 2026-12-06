@@ -496,6 +496,21 @@ async function main() {
     const node: GraphNode | null = c ? { ...c, kind: "coalition" } : o ? { ...o, kind: "org" } : null;
     if (node) locateOnMap(node);
   }
+  // MOCKUP ONLY (Dec 6, "Details" mockup): hooks for the review panel. Never merged.
+  {
+    const w = window as unknown as Record<string, unknown>;
+    const find = (id: string): GraphNode | null => {
+      const c = data.coalitions.find((x) => x.id === id);
+      const o = data.organizations.find((x) => x.id === id);
+      return c ? { ...c, kind: "coalition" } : o ? { ...o, kind: "org" } : null;
+    };
+    w.__mkData = data;
+    w.__mkRefresh = () => drawerApi?.refresh();
+    w.__mkOpen = (id: string) => { const n = find(id); if (n) locateOnMap(n); };
+    w.__mkHover = (id: string, x: number, y: number) => { const n = find(id); if (n) tooltip.show(n, x, y); };
+    w.__mkUnhover = () => tooltip.hide();
+    window.dispatchEvent(new Event("mk-ready"));
+  }
   // Once the map is up and nobody is using the page for a moment, fetch the other pages in the background.
   preloadWhenQuiet([geoPage, eventsPage, orgsPage, projectsPage, actionsPage, topicsPage], 4000);
 
