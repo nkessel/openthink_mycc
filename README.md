@@ -12,7 +12,7 @@ Org list, org data, and logos come from the [MA Climate Organization Map](https:
 - **Geographic** — Leaflet map of coalitions and org headquarters (remote orgs aren't pinned). Checkboxes add **event** and **project** pins (off by default). Search a place, org, coalition (zooms to its members), event or project; **What's near me?** lists everything within 15 km.
 - **Organizations** — searchable, filterable list of every org, plus **Suggested connections**: pairs of similar orgs that haven't said they work together.
 - **Events** / **Projects** — searchable lists across coalitions and orgs.
-- **+ button** — opens the Google Forms to add or update an org, event, or project, or send feedback (pre-filled with whatever is open).
+- **+ button** — opens the map's own form to add or update an org, event, project or action, or a note to the map team (pre-filled with whatever is open).
 
 Hosted as a static site on GitHub Pages; data comes live from the Google Sheet (see [`apps-script/SETUP.md`](apps-script/SETUP.md)), with `public/data.json` as the fallback.
 

@@ -14,7 +14,6 @@ import { createDrawer } from "./drawer";
 import { findItem, showItemCard, setCardActions } from "./itemcard";
 import { createControls } from "./controls";
 import { h, clear } from "./dom";
-import { FORMS } from "./forms.config";
 import { applyKindStyle } from "./kinds.config";
 applyKindStyle(); // item-type colours from kinds.config.ts
 import { webLogo, tinyLogo } from "./weblogos";
@@ -223,7 +222,7 @@ async function main() {
   let noteHidden = false;
   try { noteHidden = sessionStorage.getItem("openthink.devnote") === "1"; } catch { /* ignore */ }
   if (!noteHidden) {
-    const link = h("a", { href: FORMS.feedback.url, target: "_blank", rel: "noopener" }, "please let us know");
+    const link = h("a", { href: "about#contact" }, "please let us know");
     link.addEventListener("click", (e) => { if (!(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey && openFeedback("note at the bottom")) e.preventDefault(); });
     const close = h("button", { type: "button", class: "dev-note-x", "aria-label": "Hide this note", title: "Hide this note" }, "\u00d7");
     const note = h("div", { class: "dev-note", role: "note", title: "Drag to move" },

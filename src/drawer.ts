@@ -1,5 +1,4 @@
 import { openQuickForm } from "./quickform";
-import { onPlain } from "./notice";
 import { REGION } from "./region.config";
 import { recurrenceLabel } from "./recurrence";
 import type {
@@ -15,7 +14,7 @@ import { initials, relTime, fmtEventTime, shownType } from "./util";
 import { contactLinks, itemButtons, joinLine, socialLinks, niceDay } from "./links";
 import { h, clear } from "./dom";
 import { staleNotice } from "./notice";
-import { formUrl } from "./fab";
+import { writeToTeam } from "./fab";
 import { sectorById } from "./sectors";
 import { moneyDetails } from "./money";
 import { orgProjects, orgEvents, orgActions } from "./owners";
@@ -162,14 +161,14 @@ export function createDrawer(
       if (o.profile?.geo_precision === "approx") tags.appendChild(h("span", { class: "tag" }, "Approximate location"));
       for (const t of o.topic_tags || []) tags.appendChild(h("span", { class: "tag" }, prettifyTag(t)));
       if (tags.childNodes.length) head.appendChild(tags);
-      const edit = formUrl("org", node);
-      if (edit) {
-        head.appendChild(
-          // Dec 6: the map's own form, not the Google Form ("take out the google form links").
-          currentMap.editable
-            ? onPlain(h("button", { type: "button", class: "edit-link" }, "✎ Update this organization's info"), () => openQuickForm("org", node))
-            : h("a", { class: "edit-link", href: edit, target: "_blank", rel: "noopener" }, "✎ Update this organization's info"),
-        );
+      // Dec 6: the map's own form, not the Google Form ("take out the google form links"). Sector layers aren't in the
+      // sheet, so there's nothing to edit; maps without their own sheet open the note to the map team instead.
+      if (!(node as { sector?: string }).sector) {
+        const btn = h("button", { type: "button", class: "edit-link" }, "✎ Update this organization's info");
+        btn.addEventListener("click", () => {
+          if (!currentMap.editable || !openQuickForm("org", node)) writeToTeam("Update this organization's info");
+        });
+        head.appendChild(btn);
       }
       head.appendChild(
         h(

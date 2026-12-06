@@ -6,8 +6,7 @@
 // ("take out the google form links"); drafts are kept in this browser; an × closes it.
 import FIELDS from "./forms.fields.json";
 import type { Action, Coalition, CoalitionEvent, DataFile, GraphNode, Organization, Project } from "./types";
-import { FORMS } from "./forms.config";
-import { coalitionLabel, formUrl, orgLabel } from "./fab";
+import { coalitionLabel, formAnswers, orgLabel } from "./fab";
 import { h } from "./dom";
 import { attachPlaceSuggest } from "./placeSuggest";
 import { emailBox, googleButton, googleEnabled, HEADS_UP, onSessionChange, session, signOut, submitSignedIn, waitBox, type Answers } from "./auth";
@@ -65,12 +64,11 @@ const NTH = ["", "1st", "2nd", "3rd", "4th", "5th"];
 /**
  * Opens the map's form. `item` edits that event/project/action (or, with `copy`, adds a new one like it); with no
  * item it adds a new one. For an organization with no group open, the group is picked first. Returns false when this
- * kind has no form fields (the caller then follows its link to the Google Form).
+ * kind has no form fields or the map data isn't loaded yet.
  */
 export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item | null = null, opts: { copy?: boolean } = {}): boolean {
   const fields = forms[kind];
-  const base = FORMS[kind]?.url;
-  if (!fields || !base || !data) return false;
+  if (!fields || !data) return false;
   const editing = !!item && !opts.copy;
   const orgs = data.organizations;
   // Dec 6 (Nathan): the Group field takes coalitions too (the sheet script files a coalition typed there as the
@@ -81,13 +79,13 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
   const groupByLabel = new Map(groups.map((g) => [groupLabel(g), g] as const));
   const asNode = (g: Group) => ({ ...g.o, kind: g.kind }) as unknown as GraphNode;
 
-  // Everything the map already knows, as the Google Form link would carry it: entry id -> values.
+  // Everything the map already knows (src/prefill.ts): question key -> values.
   const known = new Map<string, string[]>();
   const learn = (ctx: GraphNode | null) => {
     known.clear();
-    const url = formUrl(kind, ctx, item as never, opts);
-    if (!url) return;
-    for (const [k, v] of new URL(url).searchParams) if (k.startsWith("entry.")) known.set(k, [...(known.get(k) || []), v]);
+    const answers = formAnswers(kind, ctx, item as never, opts);
+    if (!answers) return;
+    for (const [k, v] of answers) if (k.startsWith("entry.")) known.set(k, [...(known.get(k) || []), v]);
   };
   learn(context);
 
@@ -117,7 +115,7 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
     : context?.kind === "coalition" ? { kind: "coalition", o: context as unknown as Coalition } : null;
   essentials.appendChild(groupBox);
   inputs.push({ title: groupTitle, f: fields[groupTitle], get: () => [groupInput.value.trim()], set: () => {} });
-  // Editing an item: its host group, as formUrl filled it in.
+  // Editing an item: its host group, as formAnswers filled it in.
   // (An item hosted by a member org shows that org; a coalition's own item shows the coalition.)
   const hostVal = known.get(fields[groupTitle]?.entry)?.[0];
   const hostGroup = hostVal ? groupByLabel.get(hostVal) ?? null : null;

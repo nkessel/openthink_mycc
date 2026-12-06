@@ -7,7 +7,6 @@
 // it is dragged, and hides while the + menu is open.
 import { h } from "./dom";
 import { api } from "./auth";
-import { FORMS } from "./forms.config";
 
 const STORE = "openthink.feedbackPos"; // { side: "left" | "right", y: fraction of the screen height }
 type Pos = { side: "left" | "right"; y: number };
@@ -205,13 +204,6 @@ export function createFeedbackButton(where: () => string): void {
       addSent(text, email.value.trim());
       msg.value = "";
       msg.focus();
-      return;
-    }
-    if (/reload the page/i.test(r.error || "") && FORMS.feedback.url) {
-      // the sheet script hasn't been updated with the Feedback button yet: use the feedback form, note copied
-      try { await navigator.clipboard.writeText(text); } catch { /* no clipboard */ }
-      status.textContent = "Opening the feedback form; your message is copied, so you can paste it there.";
-      window.open(FORMS.feedback.url, "_blank", "noopener");
       return;
     }
     status.textContent = r.error || "That didn't work. Please try again.";

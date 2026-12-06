@@ -1,7 +1,7 @@
-// Floating "+" button: opens the Google Forms for proposing edits and additions.
-// When an org or coalition is open in the drawer, the forms open pre-filled with it.
+// Floating "+" button: opens the map's own forms for proposing edits and additions (src/quickform.ts), and the note to
+// the map team. When an org or coalition is open in the drawer, the forms open pre-filled with it.
+// Dec 6 (Nathan, "are the forms needed at all?" ... "if we can do it safely?"): no Google Forms any more.
 import type { Coalition, GraphNode, Organization } from "./types";
-import { FORMS, type FormLink } from "./forms.config";
 import { h } from "./dom";
 import { currentMap } from "./maps";
 import { liveEntry, prefill } from "./prefill";
@@ -9,7 +9,8 @@ import { openQuickForm } from "./quickform";
 import { openFeedback } from "./feedbackbtn";
 import type { Action, CoalitionEvent, Project } from "./types";
 
-export type FormKind = keyof typeof FORMS;
+export type FormKind = "org" | "event" | "project" | "action" | "feedback";
+export type EditKind = Exclude<FormKind, "feedback">;
 
 // Must match the dropdown labels built by buildLabelIndex_ in apps-script/Code.gs:
 // plain names, with " [id]" added only when two orgs share a name.
@@ -56,28 +57,25 @@ export function itemLabel(kind: "event" | "project" | "action", it: Item): strin
 export const coalitionLabel = (c: Coalition) => (c.abbrev ? `${c.name} (${c.abbrev})` : c.name);
 
 /**
- * Form URL with everything the map knows already filled in (src/prefill.ts), so people only change what's
- * different. `copy` turns an existing event into a new one (same details, new date). null = forms not set up.
+ * Everything the map knows about what's being edited, as answers keyed by question (src/prefill.ts), so people only
+ * change what's different. `copy` turns an existing event into a new one (same details, new date). null = nothing
+ * to edit here (a sector layer, or a map without its own sheet).
  */
-export function formUrl(
-  kind: FormKind,
+export function formAnswers(
+  kind: EditKind,
   context: GraphNode | null = null,
   item: (Item & Partial<CoalitionEvent & Project & Action>) | null = null,
   opts: { copy?: boolean } = {},
-): string | null {
+): URLSearchParams | null {
   // Sector layers (src/sectors.ts) and the money & opposition layer aren't in the sheet, so there's nothing to edit.
-  if (kind !== "feedback" && (context as { sector?: string } | null)?.sector) return null;
-  // Only Massachusetts has its own forms + sheet; elsewhere every suggestion goes to the feedback form.
-  if (!currentMap.editable) return FORMS.feedback.url || null;
-  const f: FormLink = FORMS[kind];
-  if (!f.url) return null;
-  // The live forms' own question ids (forms.fields.json) win over the older ones saved in forms.config.ts.
+  if ((context as { sector?: string } | null)?.sector) return null;
+  // Only Massachusetts has its own sheet; elsewhere suggestions go to the note to the map team.
+  if (!currentMap.editable) return null;
   const which = { org: "Which organization is this about?", event: "Which event is this about?", project: "Which project is this about?", action: "Which action or volunteer opportunity is this about?" } as const;
-  const orgEntry = (kind === "org" ? liveEntry("org", which.org) ?? f.orgEntry : liveEntry(kind, "Organization") ?? f.hostOrgEntry);
-  const coalitionEntry = liveEntry(kind, "Coalition") ?? f.coalitionEntry;
-  const itemEntry = kind !== "org" && kind !== "feedback" ? liveEntry(kind, which[kind]) ?? f.itemEntry : undefined;
-  let params = new URLSearchParams();
-  if (kind !== "feedback") params = prefill(kind, f.url, context, item as CoalitionEvent | Project | Action | null, !!opts.copy) ?? params;
+  const orgEntry = kind === "org" ? liveEntry("org", which.org) : liveEntry(kind, "Organization");
+  const coalitionEntry = liveEntry(kind, "Coalition");
+  const itemEntry = kind !== "org" ? liveEntry(kind, which[kind]) : undefined;
+  const params = prefill(kind, context, item as CoalitionEvent | Project | Action | null, !!opts.copy) ?? new URLSearchParams();
   if (context?.kind === "org") {
     if (orgEntry) params.set(orgEntry, orgLabel(context));
   } else if (context?.kind === "coalition") {
@@ -87,9 +85,12 @@ export function formUrl(
     if (host && orgEntry && kind !== "org") params.set(orgEntry, orgLabel(host));
   }
   if (item && itemEntry && !opts.copy && (kind === "event" || kind === "project" || kind === "action")) params.set(itemEntry, itemLabel(kind, item));
-  if (![...params.keys()].length) return f.url;
-  params.set("usp", "pp_url");
-  return `${f.url}${f.url.includes("?") ? "&" : "?"}${params.toString()}`;
+  return params;
+}
+
+/** Opens the note to the map team; if it can't open here, the About page's Contact us form. */
+export function writeToTeam(from: string): void {
+  if (!openFeedback(from)) location.href = "about#contact";
 }
 
 export function createFab(parent: HTMLElement, getContext: () => GraphNode | null): void {
@@ -111,24 +112,17 @@ export function createFab(parent: HTMLElement, getContext: () => GraphNode | nul
   };
 
   function item(kind: FormKind, label: string, hint: string): HTMLElement {
-    const url = formUrl(kind, getContext());
-    // Dec 6 (Nathan): the map's own forms open here, never the old Google Form as well ("take out the google form
-    // links"), so these are buttons, not links.
-    const quick = currentMap.editable && (kind === "event" || kind === "project" || kind === "action" || kind === "org");
-    const el = !url
-      ? h("div", { class: "fab-item disabled", role: "menuitem", "aria-disabled": "true" })
-      : quick
-        ? h("button", { type: "button", class: "fab-item", role: "menuitem" })
-        : h("a", { class: "fab-item", href: url, target: "_blank", rel: "noopener", role: "menuitem" });
+    // Dec 6 (Nathan): the map's own forms open here ("take out the google form links"); on maps without their own
+    // sheet, both items open the note to the map team.
+    const quick = currentMap.editable && kind !== "feedback";
+    const el = h("button", { type: "button", class: "fab-item", role: "menuitem" });
     el.appendChild(h("span", { class: "fab-item-label" }, label));
-    el.appendChild(h("span", { class: "fab-item-hint" }, url ? hint : "Form not connected yet"));
-    el.addEventListener("click", (e) => {
+    el.appendChild(h("span", { class: "fab-item-hint" }, hint));
+    el.addEventListener("click", () => {
       setOpen(false);
       // Adding an event/project/action, or updating the open organization or coalition: the map's own form.
-      const ctx = getContext();
-      const me = e as MouseEvent;
-      if (kind === "feedback" && !me.metaKey && !me.ctrlKey && !me.shiftKey && openFeedback(label)) { e.preventDefault(); return; }
-      if (url && quick) openQuickForm(kind as "org" | "event" | "project" | "action", ctx);
+      if (quick) openQuickForm(kind as EditKind, getContext());
+      else writeToTeam(label);
     });
     return el;
   }
