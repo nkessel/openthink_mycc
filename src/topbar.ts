@@ -184,8 +184,20 @@ export function createTopbar(
     // Dec 6 (Nathan): "a contact us section to the right of the 'about us' section" (in place of the chat bubble);
     // it opens the About page's Contact us form.
     const cHint = "Questions, ideas, or help with your group's listing";
-    nav.appendChild(h("a", { class: "tab tab-contact", href: "about#contact", title: cHint },
-      h("span", { class: "tab-label" }, "Contact us"), h("span", { class: "tab-hint" }, cHint)));
+    const contact = h("a", { class: "tab tab-contact", href: "about#contact", title: cHint },
+      h("span", { class: "tab-label" }, "Contact us"), h("span", { class: "tab-hint" }, cHint));
+    // Dec 6 (Nathan): "clicking contact us button should scroll to the section, not jump". On the About page itself,
+    // glide down to the form (instantly with Reduce motion on); from other pages the About page glides there on arrival.
+    if (active === "about") contact.addEventListener("click", (e) => {
+      const target = document.getElementById("contact");
+      if (!target) return;
+      e.preventDefault();
+      setOpen(false);
+      const still = document.documentElement.classList.contains("low-power") || (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
+      target.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+      try { history.replaceState(null, "", "#contact"); } catch { /* ignore */ }
+    });
+    nav.appendChild(contact);
   }
   // In the folded menu, Accessibility is the last item; it opens the same panel as the button in the bar.
   const a11yItem = h("button", { class: "tab tab-a11y", type: "button", title: "Large print, reduce motion" },

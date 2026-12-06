@@ -1116,8 +1116,13 @@ html.about-page #contact,html.about-page section[id]{scroll-margin-top:calc(var(
   function openShot(im){var fc=im.parentNode&&im.parentNode.querySelector&&im.parentNode.querySelector('figcaption');var cap=fc&&fc.firstChild&&fc.firstChild.nodeType===3?fc.firstChild.nodeValue:'';var prev=document.activeElement;var ov=el('div','lb');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',cap||'Screenshot');var fg=el('figure');var big=el('img');big.src=im.src;big.alt=im.alt||'';fg.appendChild(big);if(cap)fg.appendChild(el('figcaption',null,cap));ov.appendChild(fg);var xb=el('button','lb-x','Close');xb.type='button';ov.appendChild(xb);
     function close(){document.removeEventListener('keydown',key);ov.remove();if(prev&&prev.focus)try{prev.focus();}catch(e){}}function key(e){if(e.key==='Escape')close();}ov.onclick=function(e){if(e.target!==big)close();};document.addEventListener('keydown',key);document.body.appendChild(ov);xb.focus();}
   window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var im=t.closest('.td-shot img');if(!im||t.closest('.editing'))return;e.preventDefault();openShot(im);});
-  function goHash(){var h=(location.hash||'').slice(1);if(!/^[A-Za-z0-9-]+$/.test(h))return;var m=/^td-(0|1|2|3|5|6|7)$/.exec(h);if(m){var nv=Number(m[1]);if(tdView!==nv){tdView=nv;renderSection('story');}var s=document.getElementById('story');if(s)s.scrollIntoView({block:'start'});return;}var t=document.getElementById(h);if(t)t.scrollIntoView({block:'start'});}
-  goHash();window.addEventListener('hashchange',goHash);
+  function goHash(arrive){var h=(location.hash||'').slice(1);if(!/^[A-Za-z0-9-]+$/.test(h))return;var m=/^td-(0|1|2|3|5|6|7)$/.exec(h);if(m){var nv=Number(m[1]);if(tdView!==nv){tdView=nv;renderSection('story');}var s=document.getElementById('story');if(s)s.scrollIntoView({block:'start'});return;}var t=document.getElementById(h);if(!t)return;
+    /* Dec 6 (Nathan): "clicking contact us button should scroll to the section, not jump": arriving at #contact (the top bar's Contact us), or any in-page link, glides there */
+    var still=reduce||document.documentElement.classList.contains('low-power');
+    if(still||(arrive&&h!=='contact')){t.scrollIntoView({block:'start'});return;}
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+    if(arrive)setTimeout(function(){var off=t.getBoundingClientRect().top-(parseFloat(getComputedStyle(t).scrollMarginTop)||0);if(Math.abs(off)>40)t.scrollIntoView({behavior:'smooth',block:'start'});},1200);}
+  goHash(true);window.addEventListener('hashchange',function(){goHash(false);});
   var use=null;
   if(use){Promise.resolve(use('artifact')).then(function(a){if(!a)return;artifact=a;order.forEach(function(id){renderSection(id);});}).catch(function(){});}
 })();
