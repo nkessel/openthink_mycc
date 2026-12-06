@@ -66,7 +66,11 @@
   },
   "bodhisara_dharma_community": {
     "name": "Bodhisara Dharma Community",
-    "skipped": "Google Sites page has no logo"
+    "how": "icon",
+    "url": "https://www.gstatic.com/images/branding/productlogos/sites_2026/v3/ico/sites_2026_64dp.ico",
+    "file": "logos/bodhisara_dharma_community.ico",
+    "bytes": 896,
+    "note": "Dec 6 (Nathan, Bubbles 3C): its own website icon in place of a logo"
   },
   "mass_divest_coalition": {
     "name": "Mass Divest Coalition",
@@ -89,8 +93,8 @@
     "logo": "logos/solstice_initiative.png"
   },
   "south_coast_neighbors_united": {
-    "name": "South Coast Neighbors United",
-    "skipped": "folder image is a crowd photo with a quote, not a logo — skipped"
+    "skipped": "already has a logo",
+    "logo": "logos/south_coast_neighbors_united.jpg"
   },
   "sunwealth": {
     "skipped": "already has a logo",
@@ -138,7 +142,12 @@
   },
   "21st_century_schools_fund": {
     "name": "21st Century Schools Fund",
-    "skipped": "folder image is a blurry banner crop, unreadable as a logo — skipped"
+    "error": "no usable image",
+    "tried": [
+      "favicon.ico: HTTP 404",
+      "google s2 icon: HTTP 404",
+      "duckduckgo icon: HTTP 404"
+    ]
   },
   "acadia_center": {
     "skipped": "already has a logo",
@@ -217,7 +226,7 @@
     "how": "icon",
     "url": "https://images.squarespace-cdn.com/content/v1/5faab8eb29e0595fb9fbd867/1610648930278-YZGBGIG9XD3PI8QO835N/favicon.ico?format=100w",
     "file": "logos/sustainable_business_network_of_massachusetts.png",
-    "bytes": 4477,
+    "bytes": 9731,
     "note": "header logo is white-on-transparent; uses the site icon"
   },
   "undauntedk12": {
@@ -327,5 +336,21 @@
     "file": "logos/coalition_mycc.png",
     "bytes": 17968,
     "note": "Nathan's Drive: MYCC profile.PNG"
+  },
+  "scjc": {
+    "name": "Springfield Climate Justice Coalition",
+    "how": "apple-touch-icon",
+    "url": "https://static.wixstatic.com/media/f79d29_42029a43e4cc4cf4973e508f075a1af6%7Emv2.jpg/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/f79d29_42029a43e4cc4cf4973e508f075a1af6%7Emv2.jpg",
+    "file": "logos/coalition_scjc.png",
+    "bytes": 73127,
+    "note": "Dec 6 (Nathan, Bubbles 3C): its own website icon in place of a logo"
+  },
+  "hero": {
+    "name": "HERO Coalition",
+    "how": "icon",
+    "url": "https://assets.squarespace.com/universal/default-favicon.ico",
+    "file": "logos/coalition_hero.ico",
+    "bytes": 6518,
+    "note": "Dec 6 (Nathan, Bubbles 3C): its own website icon in place of a logo"
   }
 }

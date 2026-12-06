@@ -424,7 +424,8 @@
       "events": [],
       "actions": [],
       "last_activity": "2026-09-25T13:38:29.000Z",
-      "website": "https://www.notoxicbiomass.org/"
+      "website": "https://www.notoxicbiomass.org/",
+      "logo": "logos/coalition_scjc.png"
     },
     {
       "id": "gjc",
@@ -521,7 +522,8 @@
       "events": [],
       "actions": [],
       "last_activity": "2026-05-24T19:42:02.323Z",
-      "website": "https://www.mahousingclimate.org/"
+      "website": "https://www.mahousingclimate.org/",
+      "logo": "logos/coalition_hero.ico"
     }
   ],
   "organizations": [
@@ -4343,7 +4345,8 @@
       },
       "coalition_weights": {
         "mpf": 3
-      }
+      },
+      "logo": "logos/bodhisara_dharma_community.ico"
     },
     {
       "id": "boston_catholic_climate_movement",
