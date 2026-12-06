@@ -1712,6 +1712,8 @@ export function createGraph(
    * open its card right under it (Nov 12). The card has the way back: to its group, or to the whole map.
    */
   let itemZoomToken = 0;
+  /** The zoom the last item click flew to, so clicking again (the same item or another) pans without zooming further in (Dec 6). */
+  let itemZoomK: number | null = null;
   function zoomToItem(b: Bubble, owner: GraphNode, circle: SVGCircleElement) {
     const token = ++itemZoomToken;
     focusCard.style.display = "none";
@@ -1736,7 +1738,10 @@ export function createGraph(
     const fly = (g: DOMPoint | null) => {
     if (!g) { showCard(b, undefined, owner, true); return; }
     const { h: vh } = dimensions();
-    const k = Math.max(currentTransform.k, Math.min(2.2, currentTransform.k * 1.5));
+    // Already at the zoom an earlier item click chose (the user hasn't zoomed since): stay there rather than going closer each click.
+    const kept = itemZoomK !== null && Math.abs(currentTransform.k - itemZoomK) < 0.02 ? itemZoomK : null;
+    const k = kept ?? Math.max(currentTransform.k, Math.min(2.2, currentTransform.k * 1.5));
+    itemZoomK = k;
     const oy = -vh * 0.22; // above the middle, so the card fits below
     const t = d3.zoomIdentity.translate(-g.x * k, oy - g.y * k).scale(k);
     const done = () => {

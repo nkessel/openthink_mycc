@@ -1,5 +1,5 @@
 // The action buttons shown on every event, project and action: a prominent "RSVP" button when there is a
-// sign-up page, and a link to the page about it, named for what it is ("Event page", "Sign the petition"…). Used by the drawer, the Events /
+// sign-up page, and a link to the page about it, named for what it is ("Event website", "Sign the petition"…). Used by the drawer, the Events /
 // Projects / Actions pages, the calendar detail and the card on the map, so they all look the same.
 import { h } from "./dom";
 
@@ -31,9 +31,9 @@ export function linkLabel(kind: "event" | "project" | "action", url: string, act
   if (/instagram\.com|facebook\.com|twitter\.com|x\.com\//i.test(url)) return "See the post";
   if (/docs\.google\.com\/forms|forms\.gle|\/(signup|sign-up|join|volunteer)\b/i.test(url)) return kind === "action" && actionKind === "role" ? "Sign up to volunteer" : "Sign up";
   if (path === "/" || path === "") return "Group's website";
-  if (kind === "event") return "Event page";
-  if (kind === "project") return "Project page";
-  return actionKind === "role" ? "Volunteer page" : "Take action";
+  if (kind === "event") return "Event website";
+  if (kind === "project") return "Project website";
+  return actionKind === "role" ? "Volunteer website" : "Take action";
 }
 
 /** RSVP (events only) + a link to the item's page, or null when there is nothing to link to. */
