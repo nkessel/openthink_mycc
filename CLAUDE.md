@@ -19,7 +19,7 @@ Project rules for the MA Climate Organization Map:
 - The Google Sheet is the source of truth after launch. Point-people edit through Google Forms (sign-in required); `apps-script/Code.gs` checks their email against the sheet's Editors tab, queues anything else in Needs Review, and logs every submission. See `apps-script/SETUP.md`.
 - The site is static (GitHub Pages, `.github/workflows/pages.yml`) and reads the sheet's public JSON via `LIVE_DATA_URL` in `src/data.config.ts`, falling back to `public/data.json` (nightly snapshot PRs from `.github/workflows/sync-data.yml`).
 - `npm run test:apps-script` and `npm run check:apps-script` test the Apps Script in Node; CI runs them on every PR.
-- The `+` button (`src/fab.ts`) links to those forms; form URLs live in `src/forms.config.ts`.
+- The `+` button (`src/fab.ts`) and every Edit button open the map's own form (`src/quickform.ts`), which sends straight to the sheet script (`apps-script/SignIn.gs`). Its questions live in `src/forms.fields.json` (titles must match `Q` in `apps-script/Code.gs`); since Dec 6 the site uses no Google Form links.
 
 ## Commands
 

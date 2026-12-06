@@ -85,7 +85,7 @@
     <tbody>
       <tr><td>The map</td><td>What people see. It shows your data but never changes it.</td><td>Your own copy (a fork) of the code on GitHub, published free with GitHub Pages</td></tr>
       <tr><td>The Google Sheet</td><td>Where everything is kept: every coalition, group, event, project and action, and who may edit each one.</td><td>Your Google Drive. Only your core team opens it.</td></tr>
-      <tr><td>The map’s forms</td><td>How point people add and update their group. They sign in right on the map, with a link sent to their email (or with Google, if you add it), and fill in the map’s own form, which goes straight to the sheet. Changes from anyone not on your Editors tab wait for you to approve them. Each group can also get a private review page to check its whole listing at once.</td><td>Built into the map. Behind the scenes, the sheet’s script makes five Google Forms, and the map’s forms use their questions. People never need to open them.</td></tr>
+      <tr><td>The map’s forms</td><td>How point people add and update their group. They sign in right on the map, with a link sent to their email (or with Google, if you add it), and fill in the map’s own form, which goes straight to the sheet. Changes from anyone not on your Editors tab wait for you to approve them. Each group can also get a private review page to check its whole listing at once.</td><td>Built into the map.</td></tr>
     </tbody>
   </table>
   <p>The sheet also shares a public data link that the map reads. It only ever shares public information, never the Editors, Needs Review, Feedback or Change Log tabs.</p>
@@ -110,7 +110,7 @@
   <p>Next, you’ll empty out the Massachusetts groups and put in your region’s name. Open your copy on your computer (<code>git clone</code>, then <code>npm install</code>) or in a Codespace (<strong>Code → Codespaces → Create</strong>). Make a new branch, then run:</p>
   <pre><code>node scripts/start-new-region.mjs        # shows what it will change
 node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
-  <p>It empties the map data, deletes the Massachusetts logos, research and extra maps, and clears the Massachusetts form links and Google sign-in ID. It also turns off the Vermont, Oregon and USA maps. The code, the topic lists and the geography files stay.</p>
+  <p>It empties the map data, deletes the Massachusetts logos, research and extra maps, and clears the Massachusetts Google sign-in ID. It also turns off the Vermont, Oregon and USA maps. The code, the topic lists and the geography files stay.</p>
   <p>Then change these files by hand:</p>
   <table>
     <thead><tr><th>File</th><th>What to change</th></tr></thead>
@@ -137,7 +137,7 @@ node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
         <li><code>CONFIRM_PAGE_URL</code>: your map’s address plus <code>confirm.html</code>. For now that’s <code>https://&lt;your-github-name&gt;.github.io/&lt;repo-name&gt;/confirm.html</code>. <span class="why">Why we ask: the sign-in links people get by email, and each group’s review page link, use this address. Without it, they open the Massachusetts map.</span></li>
       </ul>
     </li>
-    <li>Close Apps Script and reload the sheet. A menu with your map’s name appears. Choose <strong>Set up sheet + forms (run once)</strong> and allow the permissions Google asks for. It makes the tabs, builds the five forms, shares them with your admins and puts their links on the <strong>Start Here</strong> tab. The map’s own forms take their questions from these, so keep them even though people won’t open them.</li>
+    <li>Close Apps Script and reload the sheet. A menu with your map’s name appears. Choose <strong>Set up sheet + forms (run once)</strong> and allow the permissions Google asks for. It makes the tabs, builds the five forms, shares them with your admins and puts their links on the <strong>Start Here</strong> tab.</li>
     <li>Back in Apps Script, choose <strong>Deploy → New deployment</strong>, type <strong>Web app</strong>. Set <strong>Execute as</strong> to <strong>Me</strong> and <strong>Who has access</strong> to <strong>Anyone</strong>. Press <strong>Deploy</strong> and copy the web app URL. <span class="why">Why “Anyone”: the map reads its public data from this link. It never shares the private tabs.</span></li>
   </ol>
   <div class="note"><strong>When you change the script later:</strong> the web app keeps running the version it was deployed with. After you paste in a new version of any of the three files, go to <strong>Deploy → Manage deployments → ✏️ → Version: New version → Deploy</strong>. The link stays the same.</div>
@@ -147,8 +147,6 @@ node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
   <p>Now tell the map where your sheet is. In one more pull request into <code>development_branch</code>:</p>
   <ol>
     <li>Paste the web app URL into <code>LIVE_DATA_URL</code> in <code>src/data.config.ts</code>.</li>
-    <li>On the sheet’s <strong>Start Here</strong> tab, copy the row “For the site: paste into src/forms.config.ts” and paste it over <code>FORMS</code> in <code>src/forms.config.ts</code>.</li>
-    <li>Run <code>node scripts/form-fields.mjs</code>. It reads your forms’ questions and writes <code>src/forms.fields.json</code>, so the map’s own forms ask the right questions, already filled in when someone edits.</li>
   </ol>
   <p>Then turn on the nightly backup. On GitHub, go to <strong>Settings → Secrets and variables → Actions → Variables → New repository variable</strong> and add <code>OPENTHINK_DATA_URL</code> with the same web app URL. Each night, if anything changed, you’ll get a pull request with the latest data.</p>
   <p class="done"><strong>Done when:</strong> the pull request is merged and the variable is saved.</p>
@@ -168,7 +166,7 @@ node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
   <h2 id="domain">7. Get a climateorgmap.earth address</h2>
   <p>Maps can have their own address, like <code>ma.climateorgmap.earth</code>. This step is up to you: your map already works at its github.io address.</p>
   <ol>
-    <li><strong>Ask first.</strong> Send a request through the <a href="https://docs.google.com/forms/d/e/1FAIpQLScwazw1P9rbQT4KAoUn0DSuI6B9Lpdx-kcrZXdZV45-HlAVKw/viewform">MA map’s feedback form</a> with the address you’d like, your map’s GitHub link and who looks after it. The climateorgmap.earth team approves requests.</li>
+    <li><strong>Ask first.</strong> Send a request through the <a href="https://ma.climateorgmap.earth/about#contact">MA map’s Contact us form</a> with the address you’d like, your map’s GitHub link and who looks after it. The climateorgmap.earth team approves requests.</li>
     <li><strong>Once it’s approved, set the address in your copy first:</strong> <strong>Settings → Pages → Custom domain</strong>: <code>&lt;region&gt;.climateorgmap.earth</code>. <span class="why">Why first: GitHub advises it, so no one else can claim the address in between.</span></li>
     <li>The climateorgmap.earth team then adds a DNS record: <code>CNAME &lt;region&gt; → &lt;your-github-name&gt;.github.io</code>.</li>
     <li>When the address works, tick <strong>Enforce HTTPS</strong> in the same Pages settings. It can take up to a day to become available.</li>
@@ -203,7 +201,7 @@ node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
   </ol>
   <p class="done"><strong>Done when:</strong> the Google button shows when you sign in on your map.</p>
   </section><footer class="g-foot">
-    Stuck, or is something here unclear? <a href="https://docs.google.com/forms/d/e/1FAIpQLScwazw1P9rbQT4KAoUn0DSuI6B9Lpdx-kcrZXdZV45-HlAVKw/viewform">Tell us</a> and we’ll help.
+    Stuck, or is something here unclear? <a href="https://ma.climateorgmap.earth/about#contact">Tell us</a> and we’ll help.
     · <a href="./">Back to the map</a>
   </footer>
 </main>

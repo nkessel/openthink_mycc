@@ -1,7 +1,8 @@
-// Fills in every answer the map already knows when someone opens a form to edit an organization, event,
-// project or action, so they only change what's different. Question ids come from src/forms.fields.json
-// (scripts/form-fields.mjs reads them off the live forms). A blank answer keeps the current value in the sheet,
-// so anything we can't fill safely (unknown yes/no answers, private fields, text too long for a link) is left blank.
+// Fills in every answer the map already knows when someone opens the map's form to edit an organization, event,
+// project or action, so they only change what's different. The questions are the map's own, in src/forms.fields.json
+// (Dec 6: no longer read off the Google Forms; each question's "entry" is just its key here, and its title must match
+// the sheet script's Q in apps-script/Code.gs). A blank answer keeps the current value in the sheet, so anything we
+// can't fill safely (unknown yes/no answers, private fields, very long text) is left blank.
 import type { Action, Coalition, CoalitionEvent, DataFile, GraphNode, Organization, Project } from "./types";
 import FIELDS from "./forms.fields.json";
 
@@ -28,14 +29,17 @@ const ORG_TYPES: Record<string, string> = {
   union: "Union", media: "Media", regional_gov: "Government / regional body",
 };
 
-/** A whole form link stays well under the length browsers and Google accept. */
+/** Answers are budgeted as they were when they travelled in a Google Form link (a ~99-character form address plus the
+ *  answers, under 7000): very long text is left blank, which keeps the sheet's value. Kept as it was on purpose, so
+ *  dropping the Google Forms (Dec 6) changes nothing about what gets filled in or saved. */
 const URL_BUDGET = 7000;
+const FORM_LINK_LENGTH = 99;
 
 class Answers {
   params = new URLSearchParams();
-  constructor(private f: FormFields, private base: string) {}
+  constructor(private f: FormFields) {}
   private room(extra: string): boolean {
-    return this.base.length + this.params.toString().length + encodeURIComponent(extra).length + 40 < URL_BUDGET;
+    return FORM_LINK_LENGTH + this.params.toString().length + encodeURIComponent(extra).length + 40 < URL_BUDGET;
   }
   text(title: string, v: string | undefined | null) {
     const q = this.f[title];
@@ -79,19 +83,18 @@ const timePart = (iso?: string | null) => (iso && /T(\d{2}:\d{2})/.exec(iso)?.[1
 const coalitionLabelOf = (c: Coalition) => (c.abbrev ? `${c.name} (${c.abbrev})` : c.name);
 
 /**
- * Extra answers for a form link (the Organization / Coalition / "Which …" questions are filled by formUrl);
+ * Answers the map already knows (the Organization / Coalition / "Which …" questions are filled by formAnswers);
  * `copy` makes a new item from an existing one (an event that happens again): "Add a new …" and no date.
  */
 export function prefill(
   kind: "org" | "event" | "project" | "action",
-  base: string,
   node: GraphNode | null,
   item: CoalitionEvent | Project | Action | null,
   copy = false,
 ): URLSearchParams | null {
   const f = forms[kind];
   if (!f) return null;
-  const a = new Answers(f, base);
+  const a = new Answers(f);
   if (kind === "org" && node?.kind === "org") {
     const o = node as Organization;
     a.text("Organization name", o.name);
@@ -156,7 +159,7 @@ export function prefill(
   return a.params;
 }
 
-/** The form's own question ids, which replace the stale ones in forms.config.ts when the two differ. */
+/** A question's key (its "entry" in forms.fields.json). */
 export function liveEntry(kind: string, title: string): string | undefined {
   return forms[kind]?.[title]?.entry;
 }

@@ -10,7 +10,6 @@
 //     research notes and the MA team's work log are deleted
 //   - src/region.config.ts: extraMaps = false (only your map is shown)
 //   - src/data.config.ts: LIVE_DATA_URL = "" (until you publish your own sheet's web app)
-//   - src/forms.config.ts: the Massachusetts form links are cleared
 //   - src/signin.config.ts: GOOGLE_CLIENT_ID = "" (the Massachusetts map's Google sign-in; people sign in by email until you add yours)
 // Afterwards it lists the files you still edit by hand.
 import { existsSync, readdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
@@ -48,7 +47,6 @@ const edit = (file, from, to, what) => {
   act(`${file}: ${what}`, () => writeFileSync(file, s.replace(from, to)));
 };
 edit("src/region.config.ts", /extraMaps:\s*true/, "extraMaps: false", "extraMaps = false (only your map)");
-edit("src/forms.config.ts", /url: "https:\/\/docs\.google\.com\/forms\/[^"]*"/g, 'url: ""', "clear the Massachusetts form links (the + button says the forms aren't connected yet)");
 edit("src/signin.config.ts", /export const GOOGLE_CLIENT_ID =\s*"[^"]*";/, 'export const GOOGLE_CLIENT_ID = "";', 'GOOGLE_CLIENT_ID = "" (sign-in by email until you add your own Google sign-in)');
 edit("src/data.config.ts", /export const LIVE_DATA_URL =\s*"[^"]*";/, 'export const LIVE_DATA_URL = "";', 'LIVE_DATA_URL = "" (until your web app is published)');
 
@@ -62,6 +60,5 @@ Still to edit by hand (make-your-own.html → "Start a map for your region"):
   - about.html                your About page: your team, your story and how to reach you
   - privacy.html              your map's name and your team's contact email
   - src/data.config.ts        your web app URL, once it is published
-  - src/forms.config.ts       your forms' links (from the sheet's Start Here tab)
   - GitHub Settings → Pages    your custom domain, if you have one (otherwise <you>.github.io/<repo>)
   - README.md                 your map's name`);

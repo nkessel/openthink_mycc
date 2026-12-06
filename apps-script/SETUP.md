@@ -46,10 +46,9 @@ Running it again is safe: it skips forms that already exist (only updating their
 ## 4. Connect the website (one small PR)
 
 In `development_branch`, open a PR that:
-- pastes the web app URL into `LIVE_DATA_URL` in [`src/data.config.ts`](../src/data.config.ts), and
-- pastes the JSON from the Start Here row "For the site: paste into src/forms.config.ts" over `FORMS` in [`src/forms.config.ts`](../src/forms.config.ts).
+- pastes the web app URL into `LIVE_DATA_URL` in [`src/data.config.ts`](../src/data.config.ts).
 
-After that, approved edits show up on the site within a minute of a page reload, and the **+** button opens the forms pre-filled with whatever org or coalition is open.
+After that, approved edits show up on the site within a minute of a page reload, and the **+** button opens the map's form pre-filled with whatever org or coalition is open.
 
 ## 5. Turn on GitHub Pages (repo owner, once)
 
@@ -86,7 +85,7 @@ Run **MA Climate Organization Map → Update the forms** after pasting a new ver
 
 ## Edit links and emails to submitters
 
-- Every **Edit** button on the map opens the right form with everything already filled in. People only change what's different, and blank answers still keep the current value. **Copy as a new event** fills in an existing event as a new one, leaving the date blank. If you add, rename or remove questions on a form, run `node scripts/form-fields.mjs` in the repo so the site knows the new question ids.
+- Every **Edit** button on the map opens the right form with everything already filled in. People only change what's different, and blank answers still keep the current value. **Copy as a new event** fills in an existing event as a new one, leaving the date blank. The map's form asks the questions in `src/forms.fields.json`; if you add, rename or remove a question, change it there and in `Q` in `Code.gs` (the titles must match).
 - Whoever submits a form gets a short email. It says either that the change is on the map, or that it's waiting for the map team (and a second one when it goes live). To turn these off, add the Script property `NOTIFY_SUBMITTERS` = `off`.
 
 ## Topics on the forms (Wikipedia-based or group-based)
@@ -120,7 +119,7 @@ Use this when the repo has new events/projects/actions (from `node scripts/apply
 1. **Update the script.** Extensions → Apps Script → replace `Code.gs` with the repo's, **Save**. Then **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**.
 2. **Replace the data tabs.** For each of **Projects**, **Events** and **Actions**: open the tab, **File → Import → Upload** the matching CSV, choose **Replace current sheet**. (This wipes the old placeholders. New columns such as `recurrence`, `needs_info`, `host_org_id`, `description` and `link` come in with the CSV.) Edits people already made through the forms live in these tabs, so export first if you need them.
 3. **Build the new form.** Reload the sheet, then **MA Climate Organization Map → Set up sheet + forms**. It skips the forms that exist, adds the missing "action" form and the event form's repeat question, and refreshes every dropdown from the tabs.
-4. **Connect the site.** On **Start Here**, copy the JSON in the row "For the site: paste into src/forms.config.ts" and send it over (or paste it over `FORMS` in `src/forms.config.ts`). The `action` entry makes the "Update this action" link on the site open the new form.
+4. **Connect the site.** Nothing to paste: since Dec 6 the site opens its own form, not the Google Forms.
 
 Anything a point person edits through a form clears that item's "needs more information" notice.
 
