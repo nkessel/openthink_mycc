@@ -413,7 +413,7 @@ On Hover 1 in the Details mockup, Nathan wrote:
 - Hover 1A: the hover card keeps initials, name, type and place, then shows the group's description (two lines at most).
 - "Last updated" moves out of the boxes to a quiet line at the bottom, as on coalition cards.
 - The Projects, Events and Actions numbers are in their item type's colour, with the type's icon next to the word.
-- Groups no longer show a Coalitions count. What replaces it is still open (Hover 3 in the Details mockup). Coalition cards keep their Member groups count.
+- Groups no longer show a Coalitions count; volunteer roles take its place (Hover 3B, below). Coalition cards keep their Member groups count.
 
 ## 2026-12-06: Group details, no tabs (feedback)
 
@@ -425,3 +425,11 @@ Nathan, on the Details mockup layouts:
 - No tabs: they aren't self-explanatory.
 - Info at the top is cut short so it all fits, and tapping shows the rest.
 - Which layout is still open (Layout 1 in the Details mockup, now with 1E, 1F and 1G).
+
+## 2026-12-06: Hover card, volunteer roles (Hover 3B)
+
+On Hover 3 in the Details mockup (what replaces the Coalitions count on a group's hover card), Nathan wrote:
+
+> "hover 3b"
+
+- Hover 3B: a group's hover card shows how many volunteer roles they list, in the volunteer colour with its icon, where the Coalitions count was. It's left out when they list none.
