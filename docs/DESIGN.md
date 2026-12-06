@@ -448,8 +448,8 @@ Nathan, on an event's details:
 > "the event website button should be smaller.  the register on zoom link should take precedence in visual hierarchy, and is currently a pretty good size (you can experiment with making it a pill button or some slightly more prominent design).  for repeating events, let's brainstorm other ways of communicating repeating events, from no repeating indicator (it's implied by the timing wording), to the event icon being the repeating event icon (looks like we need to work on this on the map-- it shows the repeating event icon in addition to the circle, so it obscures the icon), to just a subtle grey word saying repeating event"
 
 - An event's website button is smaller than the "Register on Zoom" link, which comes first in the visual hierarchy.
-- How a repeating event shows is still open (ideas in the Itemview mockup).
-- On the map, the repeating event icon shows on top of the event circle and hides the event icon: to be fixed.
+- How a repeating event shows is still open (Repeat 1 in the Details mockup), and so is how the join link and website look (Event 1).
+- On the map, the repeating event arrow is drawn on top of the event bubble and hides the event icon: to be fixed with the Repeat 1 pick.
 
 ## 2026-12-06: Hover card, volunteer roles (Hover 3B)
 
