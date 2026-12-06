@@ -337,3 +337,13 @@ The legend's hide button is now "▾ Hide", matching the other folds.
 > (on the mockup) "no need to explain about the + button"
 
 Options are in the Doorway mockup. Load 2A, 3A and Sign 1A are picked; Load 1 and the acknowledgement are still open.
+
+## 2026-12-06: Item detail views
+
+> "let's mock up better detail views for items too-- hover over should show basic info, and clicking it should show detail view (in the pane?  elsewhere?).  clicking it repeatedly shouldn't keep zooming in"
+
+> "and in the item detail pane, when it's an external site, it should say "website" not page (which implies it's a page on the map"
+
+- Item links now say "Event website", "Project website" and "Volunteer website".
+- Clicking an item again (or another item) while the map is still at the zoom the last item click chose pans to it without zooming further in.
+- Hover info and where the detail view opens are in the Itemview mockup (pending).
