@@ -2426,8 +2426,11 @@ export function createGraph(
     // Zoom so the planet, its moons and its satellites all fit in the part of the map you can actually see:
     // below the group's bar and (when the details panel is open over the map) left of it. It used to fill the whole
     // map width, so satellites and moon names sat under the panel and the top satellite under the bar.
-    const outer = Math.max(ringR + (BUBBLE_R + LABEL_REACH) * moonScale + 20, memberRX + 70);
-    const outerY = Math.max(ringR + BUBBLE_R * moonScale + 50, memberRY + 90);
+    // Dec 6 (Nathan): "I'd love to be a bit more zoomed in when clicked, so the orgs items are easily viewed". A group
+    // with items is framed on its items and their names; its coalitions and partner groups may run past the edges.
+    // A group with no items still frames its partners, as before.
+    const outer = bubbles.length ? ringR + (BUBBLE_R + LABEL_REACH) * moonScale + 16 : Math.max(nodeR + 120, memberRX + 70);
+    const outerY = bubbles.length ? ringR + (BUBBLE_R + 46) * moonScale + 12 : Math.max(nodeR + 120, memberRY + 90);
     const frame = () => {
       const wr = wrap.getBoundingClientRect();
       const { w, h: vh } = dimensions();
