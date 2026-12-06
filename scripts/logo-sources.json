@@ -72,16 +72,20 @@
   {
     "id": "bodhisara_dharma_community",
     "website": "https://www.bodhisara.org/",
-    "skip_logo": true,
-    "note": "Google Sites page has no logo"
+    "note": "Dec 6 (Nathan, Bubbles 3C): its own website icon in place of a logo",
+    "prefer_icon": true
   },
   {
     "id": "mass_divest_coalition",
-    "website": "https://massdivest.org/"
+    "website": "https://massdivest.org/",
+    "prefer_icon": true,
+    "note": "Dec 6 (Nathan, Bubbles 3C): its own website icon in place of a logo"
   },
   {
     "id": "no_sharon_gas_pipeline_clean_energy_now",
-    "website": "https://nosharongaspipeline.org/"
+    "website": "https://nosharongaspipeline.org/",
+    "prefer_icon": true,
+    "note": "Dec 6 (Nathan, Bubbles 3C): its own website icon in place of a logo"
   },
   {
     "id": "solstice_initiative",
@@ -139,8 +143,8 @@
   {
     "id": "21st_century_schools_fund",
     "website": "https://www.21csf.org/",
-    "note": "folder image is a blurry banner crop, unreadable as a logo — skipped",
-    "skip_logo": true
+    "note": "Dec 6 (Nathan, Bubbles 3C): its own website icon in place of a logo",
+    "prefer_icon": true
   },
   {
     "id": "acadia_center",
@@ -311,5 +315,19 @@
     "id": "mycc",
     "logo_url": "https://drive.google.com/uc?export=download&id=1IwTYIKhhANUfj10M-QDQTrytCoHB5Zcm",
     "note": "Nathan's Drive: MYCC profile.PNG"
+  },
+  {
+    "id": "scjc",
+    "kind": "coalition",
+    "website": "https://www.notoxicbiomass.org/",
+    "prefer_icon": true,
+    "note": "Dec 6 (Nathan, Bubbles 3C): its own website icon in place of a logo"
+  },
+  {
+    "id": "hero",
+    "kind": "coalition",
+    "website": "https://www.mahousingclimate.org/",
+    "prefer_icon": true,
+    "note": "Dec 6 (Nathan, Bubbles 3C): its own website icon in place of a logo"
   }
 ]
