@@ -392,3 +392,12 @@ On the "⚠ Needs more information" warning in the Details mockup, Nathan wrote:
 > "keep these warnings orange"
 
 - "Needs more information" warnings were pinkish red. In the mockup they're now orange, like the "May be inaccurate or out of date" warnings.
+
+## 2026-12-06: "Website", never "page", for outside links (rule)
+
+On "✓ Listed on the group's own page." in the Details mockup, Nathan wrote:
+
+> "per my previous request, we should use the term website when referring to any external site or link"
+
+- Rule: any text about a site outside the map says "website", never "page", since "page" sounds like a page on the map. This covers labels, buttons, notes and warnings, in mockups and on the live map.
+- The mockups now say "✓ Listed on the group's own website." and "Gathered from public websites".
