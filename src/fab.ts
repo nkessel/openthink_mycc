@@ -112,20 +112,23 @@ export function createFab(parent: HTMLElement, getContext: () => GraphNode | nul
 
   function item(kind: FormKind, label: string, hint: string): HTMLElement {
     const url = formUrl(kind, getContext());
-    const el = url
-      ? h("a", { class: "fab-item", href: url, target: "_blank", rel: "noopener", role: "menuitem" })
-      : h("div", { class: "fab-item disabled", role: "menuitem", "aria-disabled": "true" });
+    // Dec 6 (Nathan): the map's own forms open here, never the old Google Form as well ("take out the google form
+    // links"), so these are buttons, not links.
+    const quick = currentMap.editable && (kind === "event" || kind === "project" || kind === "action" || kind === "org");
+    const el = !url
+      ? h("div", { class: "fab-item disabled", role: "menuitem", "aria-disabled": "true" })
+      : quick
+        ? h("button", { type: "button", class: "fab-item", role: "menuitem" })
+        : h("a", { class: "fab-item", href: url, target: "_blank", rel: "noopener", role: "menuitem" });
     el.appendChild(h("span", { class: "fab-item-label" }, label));
     el.appendChild(h("span", { class: "fab-item-hint" }, url ? hint : "Form not connected yet"));
     el.addEventListener("click", (e) => {
       setOpen(false);
-      // Adding an event/project/action, or updating the open organization: fill it in here first, then the
-      // Google Form opens with the answers in. (Ctrl/⌘-click still opens the plain form.)
+      // Adding an event/project/action, or updating the open organization or coalition: the map's own form.
       const ctx = getContext();
-      const quick = kind === "event" || kind === "project" || kind === "action" || kind === "org";
       const me = e as MouseEvent;
       if (kind === "feedback" && !me.metaKey && !me.ctrlKey && !me.shiftKey && openFeedback(label)) { e.preventDefault(); return; }
-      if (url && quick && !me.metaKey && !me.ctrlKey && !me.shiftKey && openQuickForm(kind as "org" | "event" | "project" | "action", ctx)) e.preventDefault();
+      if (url && quick) openQuickForm(kind as "org" | "event" | "project" | "action", ctx);
     });
     return el;
   }
@@ -142,7 +145,7 @@ export function createFab(parent: HTMLElement, getContext: () => GraphNode | nul
     const coalition = ctx?.kind === "coalition" ? ctx : null;
     const where = org ? ` · ${org.abbrev || org.name}` : coalition ? ` · ${coalition.abbrev}` : "";
     menu.appendChild(
-      item("org", org ? `Update ${org.abbrev || org.name}` : "Add or update an organization",
+      item("org", org ? `Update ${org.abbrev || org.name}` : coalition ? `Update ${coalition.abbrev || coalition.name}` : "Add or update an organization",
         "Fill in what's missing or out of date"),
     );
     menu.appendChild(item("event", "Add or edit an event", `Public events${where}`));

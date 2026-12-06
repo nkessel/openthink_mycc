@@ -2,12 +2,12 @@
 // instead of a Google Form. Essentials first, "＋ Add more details" for the rest; the review page's pieces (end-time
 // list, location suggestions, topic pills, toggles). Signed in (src/auth.ts), "Add to map" sends it straight to the
 // sheet script, which runs the same access checks and review queue as the Google Forms (apps-script/SignIn.gs). Not
-// signed in, "Send with email" emails a login link that sends it. The Google Form stays as a small backup link,
-// opened with every answer filled in.
+// signed in, "Send with email" emails a login link that sends it. Dec 6 (Nathan): no Google Form links any more
+// ("take out the google form links"); drafts are kept in this browser; an × closes it.
 import FIELDS from "./forms.fields.json";
-import type { Action, CoalitionEvent, DataFile, GraphNode, Organization, Project } from "./types";
+import type { Action, Coalition, CoalitionEvent, DataFile, GraphNode, Organization, Project } from "./types";
 import { FORMS } from "./forms.config";
-import { formUrl, orgLabel } from "./fab";
+import { coalitionLabel, formUrl, orgLabel } from "./fab";
 import { h } from "./dom";
 import { attachPlaceSuggest } from "./placeSuggest";
 import { emailBox, googleButton, googleEnabled, onSessionChange, session, signOut, submitSignedIn, type Answers } from "./auth";
@@ -19,7 +19,6 @@ type Item = CoalitionEvent | Project | Action;
 
 const NOUN: Record<Kind, string> = { org: "organization", event: "event", project: "project", action: "action or volunteer opportunity" };
 const SKIP = (t: string) => /^Remove from the map/.test(t);
-const URL_BUDGET = 7000;
 
 // Friendlier labels than the Google Form's question titles. Anything not listed keeps its title.
 const LABEL: Record<string, string> = {
@@ -32,6 +31,10 @@ const LABEL: Record<string, string> = {
   "About how many active members do you have?": "Active members", "Point person — phone (optional)": "Point person — phone",
 };
 const MORE_TOPICS = (t: string) => t.startsWith("More topics");
+// Choices shown with other words than the form's own (the form's value is still what's sent).
+// Dec 6 (Nathan): "instead of "take action" it should say "action"".
+const CHOICE_LABEL: Record<string, string> = { "Take action (sign, call, comment, show up)": "Action (sign, call, comment, show up)" };
+const shownChoice = (c: string) => CHOICE_LABEL[c] ?? c;
 // Shown before "＋ Add more details" (everything else goes under it).
 const ESSENTIAL: Record<Kind, RegExp> = {
   event: /^(Organization|Event name|Date|Start time|End time|Does it repeat|Location|Is this online)/,
@@ -70,7 +73,13 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
   if (!fields || !base || !data) return false;
   const editing = !!item && !opts.copy;
   const orgs = data.organizations;
-  const orgByLabel = new Map(orgs.map((o) => [orgLabel(o), o] as const));
+  // Dec 6 (Nathan): the Group field takes coalitions too (the sheet script files a coalition typed there as the
+  // coalition: normalizeTyped_ in apps-script/Code.gs).
+  type Group = { kind: "org"; o: Organization } | { kind: "coalition"; o: Coalition };
+  const groupLabel = (g: Group) => (g.kind === "org" ? orgLabel(g.o) : coalitionLabel(g.o));
+  const groups: Group[] = [...data.coalitions.map((o) => ({ kind: "coalition", o }) as Group), ...orgs.map((o) => ({ kind: "org", o }) as Group)];
+  const groupByLabel = new Map(groups.map((g) => [groupLabel(g), g] as const));
+  const asNode = (g: Group) => ({ ...g.o, kind: g.kind }) as unknown as GraphNode;
 
   // Everything the map already knows, as the Google Form link would carry it: entry id -> values.
   const known = new Map<string, string[]>();
@@ -82,35 +91,38 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
   };
   learn(context);
 
-  const inputs: { title: string; f: Field; get: () => string[]; set: (v: string[]) => void }[] = [];
+  const inputs: { title: string; f: Field; get: () => string[]; set: (v: string[], touch?: boolean) => void }[] = [];
   const essentials = h("div", { class: "qf-sec" });
   const extras = h("div", { class: "qf-sec qf-extras" });
   extras.hidden = true;
   const body = h("div", { class: "qf-body" }, essentials);
   const listId = `qf-orgs-${kind}`;
-  body.appendChild(h("datalist", { id: listId }, ...orgs.map((o) => h("option", { value: orgLabel(o) }))));
+  body.appendChild(h("datalist", { id: listId }, ...groups.map((g) => h("option", { value: groupLabel(g) }, g.kind === "coalition" ? "Coalition" : ""))));
   const titles = Object.keys(fields).filter((t) => !SKIP(t));
   const label = (t: string) => LABEL[t] ?? t;
 
   // ---- the group (org forms: "Which organization…"; others: "Organization")
   const groupTitle = kind === "org" ? titles.find((t) => /^Which /.test(t))! : "Organization";
-  const groupInput = h("input", { type: "text", list: listId, autocomplete: "off", placeholder: "Start typing a group's name" }) as HTMLInputElement;
+  const groupInput = h("input", { type: "text", list: listId, autocomplete: "off", placeholder: "Start typing a group or coalition" }) as HTMLInputElement;
   const groupChip = h("button", { type: "button", class: "qf-chip", title: "Change group" });
   const groupBox = h("div", { class: "qf-row" }, h("span", { class: "qf-label" }, kind === "org" ? "Which group?" : "Group"), groupChip, groupInput);
-  const showGroup = (o: Organization | null) => {
-    groupChip.hidden = !o;
-    groupInput.hidden = !!o;
-    groupInput.value = o ? orgLabel(o) : groupInput.value;
-    if (o) groupChip.replaceChildren(h("span", {}, o.name), h("span", { class: "qf-x", "aria-hidden": "true" }, "✕"));
+  const showGroup = (g: Group | null) => {
+    groupChip.hidden = !g;
+    groupInput.hidden = !!g;
+    groupInput.value = g ? groupLabel(g) : groupInput.value;
+    if (g) groupChip.replaceChildren(h("span", {}, g.o.name), ...(g.kind === "coalition" ? [h("small", { class: "qf-chip-kind" }, "Coalition")] : []), h("span", { class: "qf-x", "aria-hidden": "true" }, "✕"));
   };
   groupChip.addEventListener("click", () => { showGroup(null); groupInput.value = ""; groupInput.focus(); lock(); });
-  const startOrg = context?.kind === "org" ? (context as Organization) : null;
+  const startOrg: Group | null = context?.kind === "org" ? { kind: "org", o: context as Organization }
+    : context?.kind === "coalition" ? { kind: "coalition", o: context as unknown as Coalition } : null;
   essentials.appendChild(groupBox);
   inputs.push({ title: groupTitle, f: fields[groupTitle], get: () => [groupInput.value.trim()], set: () => {} });
   // Editing an item: its host group, as formUrl filled it in.
+  // (An item hosted by a member org shows that org; a coalition's own item shows the coalition.)
   const hostVal = known.get(fields[groupTitle]?.entry)?.[0];
-  showGroup(startOrg ?? (hostVal ? orgByLabel.get(hostVal) ?? null : null));
-  if (!startOrg && hostVal && !orgByLabel.get(hostVal)) groupInput.value = hostVal;
+  const hostGroup = hostVal ? groupByLabel.get(hostVal) ?? null : null;
+  showGroup(hostGroup ?? startOrg);
+  if (!startOrg && hostVal && !hostGroup) groupInput.value = hostVal;
 
   // "Which event/project/action…": the item being edited, or "➕ Add a new …".
   const whichTitle = kind !== "org" ? titles.find((t) => /^Which /.test(t)) : undefined;
@@ -133,14 +145,14 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
     const where = ESSENTIAL[kind].test(title) || (kind === "org" && MORE_TOPICS(title)) ? essentials : extras;
     let row: HTMLElement | null = h("label", { class: "qf-row" }, h("span", { class: "qf-label" }, label(title)));
     let get: () => string[];
-    let set: (v: string[]) => void;
+    let set: (v: string[], touch?: boolean) => void;
     if (TOGGLES[title]) {
       const [txt, on, off] = TOGGLES[title];
       const b = h("button", { type: "button", class: "qf-tog", "aria-pressed": "false" }, txt) as HTMLButtonElement;
       let touched = false;
       b.addEventListener("click", () => { touched = true; b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); });
       get = () => (touched ? [b.getAttribute("aria-pressed") === "true" ? on : off] : []);
-      set = (v) => { b.setAttribute("aria-pressed", String(v[0] === on)); };
+      set = (v, touch) => { b.setAttribute("aria-pressed", String(v[0] === on)); if (touch) touched = v.length > 0; };
       togglesRow(title === "Is this online or remote?" ? (rows.get("Location") ?? where) : where).appendChild(b);
       row = null;
     } else if (f.type === 1) {
@@ -171,14 +183,14 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
       // a few choices -> one-of pills (tap again to clear)
       const box = h("div", { class: "qf-pills" });
       const pills = f.choices.map((c) => {
-        const p = h("button", { type: "button", class: "qf-pill one", "aria-pressed": "false" }, c) as HTMLButtonElement;
+        const p = h("button", { type: "button", class: "qf-pill one", "aria-pressed": "false", "data-value": c }, shownChoice(c)) as HTMLButtonElement;
         p.addEventListener("click", () => { const was = p.getAttribute("aria-pressed") === "true"; pills.forEach((x) => x.setAttribute("aria-pressed", "false")); p.setAttribute("aria-pressed", String(!was)); });
         box.appendChild(p);
         return p;
       });
       row = h("div", { class: "qf-row" }, h("span", { class: "qf-label" }, label(title)), box);
-      get = () => pills.filter((p) => p.getAttribute("aria-pressed") === "true").map((p) => p.textContent || "");
-      set = (v) => pills.forEach((p) => p.setAttribute("aria-pressed", String(v[0] === p.textContent)));
+      get = () => pills.filter((p) => p.getAttribute("aria-pressed") === "true").map((p) => p.dataset.value || "");
+      set = (v) => pills.forEach((p) => p.setAttribute("aria-pressed", String(v[0] === p.dataset.value)));
     } else if ((f.type === 2 || f.type === 3) && f.choices?.length) {
       const sel = h("select", {}, h("option", { value: "" }, "—"), ...f.choices.map((c) => h("option", { value: c }, c))) as HTMLSelectElement;
       row.appendChild(sel);
@@ -279,10 +291,10 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
   }
   if (kind === "org" && !startOrg) lock();
   const pick = () => {
-    const o = orgByLabel.get(groupInput.value.trim());
-    if (!o) return;
-    showGroup(o);
-    if (kind === "org") { learn({ ...o, kind: "org" } as unknown as GraphNode); fill(); unlock(); (essentialRest()[0]?.querySelector("input, textarea") as HTMLElement | null)?.focus(); }
+    const g = groupByLabel.get(groupInput.value.trim());
+    if (!g) return;
+    showGroup(g);
+    if (kind === "org") { learn(asNode(g)); fill(); unlock(); (essentialRest()[0]?.querySelector("input, textarea") as HTMLElement | null)?.focus(); }
   };
   groupInput.addEventListener("change", pick);
   groupInput.addEventListener("input", pick); // picking from the list fires "input"
@@ -314,6 +326,48 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
     return true;
   };
 
+  // ---- drafts (Dec 6, Nathan: "there should be a way to save a draft of a partially-filled form"). Kept in this
+  // browser as you type and when you close; opening the same form again brings it back.
+  const draftKey = `openthink.draft.${kind}.${editing ? (item as { id: string }).id : opts.copy ? "copy" : "new"}.${context?.id ?? ""}`;
+  const snapshot = () => JSON.stringify({ g: groupInput.value.trim(), a: inputs.map((i) => i.get()) });
+  const pristine = snapshot();
+  const savedNote = h("span", { class: "qf-saved", role: "status" });
+  let discard = false;
+  function saveDraft(quiet = false) {
+    if (discard) return;
+    const now = snapshot();
+    try {
+      if (now === pristine) { localStorage.removeItem(draftKey); return; }
+      localStorage.setItem(draftKey, JSON.stringify({ at: Date.now(), v: now }));
+    } catch { return; /* private mode */ }
+    if (quiet) return;
+    savedNote.textContent = "Draft saved";
+    savedNote.classList.remove("show"); void savedNote.offsetWidth; savedNote.classList.add("show");
+  }
+  function clearDraft() { try { localStorage.removeItem(draftKey); } catch { /* private mode */ } }
+  let saveTimer = 0;
+  const soon = () => { clearTimeout(saveTimer); saveTimer = window.setTimeout(() => saveDraft(), 700); };
+  body.addEventListener("input", soon);
+  body.addEventListener("change", soon);
+  body.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("button")) soon(); });
+  const draftLine = h("div", { class: "qf-draft" });
+  try {
+    const raw = localStorage.getItem(draftKey);
+    const d = raw ? (JSON.parse(raw) as { at: number; v: string }) : null;
+    if (d) {
+      const v = JSON.parse(d.v) as { g: string; a: string[][] };
+      if (v.g && v.g !== groupInput.value.trim()) { groupInput.value = v.g; showGroup(null); pick(); if (!groupByLabel.get(v.g)) groupInput.value = v.g; }
+      inputs.forEach((i, n) => { if (n > 0 && v.a[n]) i.set(v.a[n], true); });
+      fillEnd();
+      if (inputs.some((i, n) => n > 0 && !ESSENTIAL[kind].test(i.title) && (v.a[n] || []).some(Boolean))) { moreBtn.remove(); extras.hidden = false; }
+      const mins = Math.round((Date.now() - d.at) / 60000);
+      const when = mins < 1 ? "just now" : mins < 60 ? `${mins} min ago` : mins < 60 * 24 ? `${Math.round(mins / 60)} h ago` : `${Math.round(mins / 1440)} days ago`;
+      const over = h("button", { type: "button", class: "qf-link" }, "Start over");
+      draftLine.append(h("span", {}, `Your draft from ${when} is back. `), over);
+      over.addEventListener("click", () => { discard = true; clearDraft(); stopWatching(); shade.remove(); openQuickForm(kind, context, item, opts); });
+    }
+  } catch { /* a broken draft: start fresh */ }
+
   const note = h("p", { class: "qf-note" });
   const extra = h("div", { class: "qf-email" });
   extra.hidden = true;
@@ -322,12 +376,10 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
   const send = h("button", { type: "button", class: "qf-go" }, "Send with email") as HTMLButtonElement;
   const submit = h("button", { type: "button", class: "qf-go" }, editing || kind === "org" ? "Save changes" : "Add to map") as HTMLButtonElement;
   const done = h("button", { type: "button", class: "qf-go" }, "Close") as HTMLButtonElement;
-  const toGoogle = h("button", { type: "button", class: "qf-gf" }, "Prefer Google Forms? Open it with your answers →");
-  const gfRow = h("div", { class: "qf-gfrow" }, toGoogle);
   let finished = false;
 
   function renderFoot() {
-    if (finished) { note.replaceChildren(); extra.hidden = true; gfRow.hidden = true; foot.replaceChildren(done); done.focus(); return; }
+    if (finished) { note.replaceChildren(); extra.hidden = true; foot.replaceChildren(done); done.focus(); clearDraft(); return; }
     const s = session();
     if (s) {
       const out = h("button", { type: "button", class: "qf-link" }, "Sign out");
@@ -343,11 +395,14 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
 
   const heading = editing ? `Edit ${kind === "action" ? "action" : NOUN[kind]}` : kind === "org" ? "Update an organization" : `Add ${kind === "event" ? "an" : "a"} ${kind === "action" ? "action" : NOUN[kind]}`;
   const sub = kind === "org" && !startOrg ? "Pick the group first; its current details fill in for you to change." : opts.copy ? "A new event with these details; pick its date." : "";
+  // Dec 6 (Nathan): "there should be an 'X' in the upper-right corner to exit the dialogue".
+  const xBtn = h("button", { type: "button", class: "detail-close qf-close", "aria-label": "Close", title: "Close (your draft is kept)" }, "×");
   const dialog = h("div", { class: "qf", role: "dialog", "aria-modal": "true", "aria-label": heading, tabindex: "-1" },
-    h("div", { class: "qf-head" }, h("h2", {}, heading), ...(sub ? [h("p", { class: "qf-subtitle" }, sub)] : [])), body, note, extra, status, foot, gfRow);
+    h("div", { class: "qf-head" }, h("h2", {}, heading), ...(sub ? [h("p", { class: "qf-subtitle" }, sub)] : []), savedNote, xBtn), draftLine, body, note, extra, status, foot);
   const shade = h("div", { class: "qf-shade" }, dialog);
   const stopWatching = onSessionChange(renderFoot);
   const close = () => {
+    if (!finished) saveDraft(true);
     stopWatching();
     if (shade.classList.contains("closing")) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { shade.remove(); return; }
@@ -355,6 +410,7 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
     setTimeout(() => shade.remove(), 190);
   };
   cancel.addEventListener("click", close);
+  xBtn.addEventListener("click", close);
   done.addEventListener("click", close);
   shade.addEventListener("click", (e) => { if (e.target === shade) close(); });
   shade.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") close(); });
@@ -384,34 +440,9 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
     if (r.ok) { finished = true; renderFoot(); }
   });
 
-  toGoogle.addEventListener("click", async () => {
-    const params = new URLSearchParams();
-    const tooLong: string[] = [];
-    for (const { title, f, get } of inputs) {
-      for (const v of get()) {
-        if (!v || !f) continue;
-        const next = `${base}?${params.toString()}&${f.entry}=${encodeURIComponent(v)}`;
-        if (next.length > URL_BUDGET) { tooLong.push(`${title}:\n${v}`); continue; }
-        params.append(f.entry, v);
-      }
-    }
-    params.set("usp", "pp_url");
-    if (tooLong.length) {
-      try { await navigator.clipboard.writeText(tooLong.join("\n\n")); } catch { /* no clipboard */ }
-      alertLong(tooLong.length);
-    }
-    window.open(`${base}${base.includes("?") ? "&" : "?"}${params.toString()}`, "_blank", "noopener");
-    close();
-  });
   renderFoot();
   document.body.appendChild(shade);
   const first = kind === "org" && !startOrg ? groupInput : (essentialRest()[0]?.querySelector("input, textarea, select") as HTMLElement | null);
   if (editing) dialog.focus(); else (groupChip.hidden && kind !== "org" ? groupInput : first)?.focus();
   return true;
-}
-
-function alertLong(n: number) {
-  const t = h("div", { class: "update-note", role: "status" }, h("span", {}, `${n === 1 ? "One answer was" : `${n} answers were`} too long for the link: copied, paste it into the form.`));
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 7000);
 }

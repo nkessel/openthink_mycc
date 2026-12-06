@@ -4,7 +4,7 @@ import { accountButton } from "./auth";
 import { currentMap, MAPS, switchMap, type MapId } from "./maps";
 
 /** The heading over About, Contact us and Accessibility in the folded menu (Dec 6: Nathan asked for a suggestion). */
-const INFO_HEAD = "Info";
+const INFO_HEAD = "Help & about";
 
 export type TopTab = "map" | "geo" | "orgs" | "events" | "projects" | "actions" | "topics";
 

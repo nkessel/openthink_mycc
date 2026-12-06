@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-06: Map view dropdown, Tutorial, Add event form
+
+Nathan: "can you also show me what it would be like to not have the explainers in the map view dropdown and to include the Tutorial after contact us?  I'd love to replace the static user guide with an interactive tutorial/walkthrough". Mocked up in the Improvements mockup, waiting on his picks.
+
+Nathan's action items from the 12/06 notes: "add event/etc — doesn't let you put in coalitions in the group field, and it also opens up the old google form in addition to the in-app form (take out the google form links)"; "there should be an 'X' in the upper-right corner to exit the dialogue"; "there should be a way to save a draft of a partially-filled form"; "instead of "take action" it should say "action"". Live: coalitions in the Group field, no Google form links, × in the top right, drafts kept on this device with a small "Draft saved", and "Action" in the form's type choices.
+
 ## 2026-12-06: Legend, Map settings, Reset view, top menu, About header
 
 Team picks in today's meeting notes: Turibius Login 1C, 2C, 3B, 4B, Legend 1B, 2C, Guide 2A; Aissata Login 1C, 2A, 3B, 4B, Legend 1B, 2A, Guide 2A; "Nathan tie-breaking votes: login legend 2C, 2A". Legend 1B is built (folded until opened). Legend 2 (left edge) is replaced by Nathan's newer ask below.
@@ -14,7 +20,7 @@ Nathan: "let's have the reset view appear only when not in default view (after i
 
 Nathan: "in mobile view, we can get rid of the map settings button, and have the user access this through the map legend. in desktop, the button can stay." Live: on phones, "More map settings ›" in the legend opens it.
 
-Nathan: "let's take out the chat bubble for now, in favor of a contact us section to the right of the "about us" section (it can be at the bottom of the dropdown menu in mobile. the dropdown should show when there's not enough horizontal space for all the menu items, and there should be section headers for the three sections in the dropdown menu: maps, directories, and you can suggest the section header for the about, contact, and accessibility options. the profile icon should be to the right of the dropdown menu". Live. Third header is "Info" for now; offered Menu 1A "Info", 1B "More", 1C "Help & about".
+Nathan: "let's take out the chat bubble for now, in favor of a contact us section to the right of the "about us" section (it can be at the bottom of the dropdown menu in mobile. the dropdown should show when there's not enough horizontal space for all the menu items, and there should be section headers for the three sections in the dropdown menu: maps, directories, and you can suggest the section header for the about, contact, and accessibility options. the profile icon should be to the right of the dropdown menu". Live. Offered Menu 1A "Info", 1B "More", 1C "Help & about"; Nathan: "1C." Third header is now "Help & about".
 
 Nathan (bug): "the about section header in the mobile dropdown menu is centered, when it should be left-aligned". Fixed.
 
