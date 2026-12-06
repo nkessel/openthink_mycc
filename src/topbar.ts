@@ -17,7 +17,7 @@ export interface TopbarCallbacks {
 export function createTopbar(
   parent: HTMLElement,
   cb: TopbarCallbacks,
-  active: TopTab = "map",
+  active: TopTab | "about" = "map",
 ): { setActive(tab: TopTab): void } {
   const bar = h("header", { class: "topbar" });
   parent.appendChild(bar);
@@ -90,7 +90,7 @@ export function createTopbar(
   const buttons = new Map<TopTab, HTMLElement>();
   // On a phone the tabs don't fit: they fold into a menu opened from a button showing the current tab.
   const nav = h("nav", { class: "tabs", id: "top-tabs", "aria-label": "Pages" });
-  const menuLabel = h("span", { class: "tab-menu-label" }, tabs.find((t) => t.id === active)?.label ?? "Menu");
+  const menuLabel = h("span", { class: "tab-menu-label" }, active === "about" ? "About" : tabs.find((t) => t.id === active)?.label ?? "Menu");
   const menuBtn = h("button", { class: "tab-menu-btn", type: "button", title: "Pages: map, topics and lists", "aria-label": "Menu of pages", "aria-haspopup": "true", "aria-expanded": "false", "aria-controls": "top-tabs" },
     menuLabel, h("span", { class: "tab-menu-icon", "aria-hidden": "true" }));
   // Nov 12: a down arrow instead of the three lines (next to a page name it reads as "switch page", where the three
@@ -178,7 +178,7 @@ export function createTopbar(
   if (currentMap.id === "ma") {
     nav.appendChild(h("div", { class: "tab-group-head", role: "presentation" }, INFO_HEAD));
     const hint = "Who makes the map, its story, and how to get involved";
-    nav.appendChild(h("a", { class: "tab tab-about", href: "about", title: hint },
+    nav.appendChild(h("a", { class: `tab tab-about ${active === "about" ? "active" : ""}`, href: "about", title: hint },
       h("span", { class: "tab-label" }, "About"), h("span", { class: "tab-hint" }, hint)));
     // Dec 6 (Nathan): "a contact us section to the right of the 'about us' section" (in place of the chat bubble);
     // it opens the About page's Contact us form.
