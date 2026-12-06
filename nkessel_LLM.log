@@ -995,3 +995,4 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 2026-12-04T21:30:05Z About: built Nathan's settled picks live (Hero 1B, Bios 1B, Headers 1D reversed, Timeline 1B, Involve 1D, Values 1C with solid green/blue/purple/pink side lines, Subtitles 1C). Timeline year text now in span.yr for its gradient.
 2026-12-04T21:30:21Z About: Aditya Prasad's line now says where the map was rebuilt (Nathan's wording).
 2026-12-04T21:31:06Z About: timeline year gradients now run top to bottom (Nathan's comment).
+2026-12-06T01:13:38Z Map: Bubbles 1G (no-logo coalitions: flat gradient of their own color) and 2C (no-logo groups: white circle, letters in coalition color) live in graph.ts. Bubbles 3C: fetch-logos run on branch claude/bubbles-live-* found no usable own-site icon for the 7 no-logo groups with websites (SCJC photo, HERO Squarespace default, Bodhisara Google Sites default, 4 none); not merged.

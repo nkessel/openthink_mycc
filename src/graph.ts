@@ -765,6 +765,43 @@ export function createGraph(
     }
   });
 
+  // Dec 6 (Nathan): groups with no logo. Bubbles 1G: a coalition gets a flat left-to-right gradient from a deeper to a
+  // lighter shade of its own color. Bubbles 2C: a group gets a white circle with its letters in its coalition's color.
+  // (Bubbles 3C, a group's own website icon: none of the groups with no logo has a usable one yet; see nkessel_LLM.log, Dec 6.)
+  {
+    const coalColor = new Map(data.coalitions.map((c) => [c.id, c.color || "#9ca3af"]));
+    const defs = svg.select<SVGDefsElement>("defs").empty() ? svg.insert("defs", ":first-child") : svg.select<SVGDefsElement>("defs");
+    const full = (hex: string) => (hex.length === 4 ? "#" + [...hex.slice(1)].map((c) => c + c).join("") : hex);
+    const toward = (hex: string, to: string, t: number) => {
+      const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+      const [a, b] = [rgb(full(hex)), rgb(to)];
+      return "#" + a.map((x, i) => Math.round(x + (b[i] - x) * t).toString(16).padStart(2, "0")).join("");
+    };
+    const shade = (hex: string, dl: number) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(full(hex).slice(i, i + 2), 16) / 255);
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dd = mx - mn;
+      let h = 0; const sat = dd ? dd / (1 - Math.abs(2 * l - 1)) : 0;
+      if (dd) h = mx === r ? ((g - b) / dd) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4;
+      return `hsl(${(h * 60 + 360) % 360} ${Math.round(sat * 100)}% ${Math.round(Math.min(90, Math.max(10, l * 100 + dl)))}%)`;
+    };
+    nodeSel.each(function (this: SVGGElement, d) {
+      if (d.logo || d.sector) return;
+      const sel = d3.select(this);
+      if (d.kind === "coalition") {
+        if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(d.color || "")) return;
+        const id = "nolog-" + String(d.id).replace(/[^a-z0-9_-]/gi, "_");
+        const g = defs.append("linearGradient").attr("id", id).attr("x1", "0").attr("y1", "0").attr("x2", "1").attr("y2", "0");
+        g.append("stop").attr("offset", "0%").attr("stop-color", shade(d.color!, -6));
+        g.append("stop").attr("offset", "100%").attr("stop-color", shade(d.color!, 10));
+        sel.select("circle.ring").attr("fill", `url(#${id})`);
+      } else {
+        const main = (d as OrgNode).coalition_ids.map((c) => coalColor.get(c)).find((c) => !!c && /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c)) || "#a78bfa";
+        sel.select("circle.ring").attr("fill", "#f8fafc").style("stroke", "none");
+        sel.select("text.node-label").style("fill", toward(main, "#0b0b12", 0.35));
+      }
+    });
+  }
+
   // ----- Always-on items: every group's events / projects / actions ring it on one orbit -----
   // The orbit never changes with zoom, so zooming never reshuffles the map. Far out the items are small dots; zoom
   // in and the same items, in the same places, turn into icons, and further in their names appear beside them.
