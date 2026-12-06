@@ -1,6 +1,6 @@
 // The region this copy of the map covers. To start a map for another region (say Wisconsin), change this file,
 // REGION at the top of apps-script/Code.gs, the title and land acknowledgement in index.html, and the two URLs in
-// src/data.config.ts. guide.html → "Start a map for your region" walks through it.
+// src/data.config.ts. make-your-own.html → "Start a map for your region" walks through it.
 
 export const REGION = {
   /** The map's full name: page title, loading screen, top bar. */

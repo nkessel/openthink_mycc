@@ -30,7 +30,7 @@ Access a new account needs (granted by Nathan; nothing was changed for this hand
 - Data: the Google Sheet "MA Climate Organization Map data" (core team only). The site reads it through the sheet's Apps Script web app (`LIVE_DATA_URL` in `src/data.config.ts`), falling back to `public/data.json` (nightly snapshot PRs).
 - Sheet script: `apps-script/Code.gs` + `apps-script/Confirm.gs` + `apps-script/SignIn.gs`, pasted into the sheet's Apps Script project (Extensions → Apps Script). After pasting: Deploy → Manage deployments → ✏️ → New version → Deploy (same URL). Setup notes: `apps-script/SETUP.md`.
 - Team notes, meeting notes and change log: the Google Doc "Running: Climate Network Map" (tab "Map V1 Change request log").
-- New-region guide: `public/guide.html`; region settings: `src/region.config.ts` and `REGION` in `Code.gs`.
+- New-region guide: `public/make-your-own.html` (live at /make-your-own; `public/guide.html` only redirects there); region settings: `src/region.config.ts` and `REGION` in `Code.gs`.
 
 ## How we work
 - Branch off `development_branch`, PR into it, CI must pass (`check`: typecheck, build, Apps Script tests), then merge. A release PR `development_branch` → `main` keeps `main` in step.

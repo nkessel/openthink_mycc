@@ -1,5 +1,5 @@
 // Turns a fork of the MA Climate Organization Map into an empty starting point for another region.
-// Run it once in your fork (see guide.html → "Start a map for your region"):
+// Run it once in your fork (see make-your-own.html → "Start a map for your region"):
 //
 //   node scripts/start-new-region.mjs            shows what it would change (nothing is touched)
 //   node scripts/start-new-region.mjs --yes      makes the changes
@@ -53,7 +53,7 @@ edit("src/data.config.ts", /export const LIVE_DATA_URL =\s*"[^"]*";/, 'export co
 console.log(go ? "Done:" : "Would do (run again with --yes to make these changes):");
 for (const d of done) console.log("  - " + d);
 console.log(`
-Still to edit by hand (guide.html → "Start a map for your region"):
+Still to edit by hand (make-your-own.html → "Start a map for your region"):
   - src/region.config.ts      your map's name, state, time zone, map bounds and main city
   - apps-script/Code.gs       REGION at the top, and SEED_URL = '' to start the sheet empty
   - index.html                the page title and the land acknowledgement
