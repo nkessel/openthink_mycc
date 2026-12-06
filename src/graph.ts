@@ -2397,7 +2397,7 @@ export function createGraph(
     while (focusBar.firstChild) focusBar.removeChild(focusBar.firstChild);
     const count = (k: BubbleKind | "volunteer") => k === "volunteer" ? allBubbles.filter(isRoleB).length
       : allBubbles.filter((b) => b.kind === k && !isRoleB(b)).length;
-    const back = h("button", { class: "focus-back", type: "button", "aria-label": "Back to the whole network" }, "← Back", h("span", { class: "focus-back-more" }, " to network"));
+    const back = h("button", { class: "focus-back", type: "button", "aria-label": "Back to full map" }, "← Back", h("span", { class: "focus-back-more" }, " to full map"));
     back.addEventListener("click", () => exitFocus());
     focusBar.appendChild(back);
     focusBar.appendChild(h("strong", { class: "focus-title" }, n.name));
@@ -2411,13 +2411,8 @@ export function createGraph(
       stat("volunteer", "Volunteer roles"),
     );
     focusBar.appendChild(legend);
-    const classicBtn = h("button", { class: "focus-back focus-classic", type: "button", title: "From now on, clicking a group only opens its details panel (turn back on in Map settings)" }, "Don't zoom in on click");
-    classicBtn.addEventListener("click", () => setViewMode(false));
-    focusBar.appendChild(classicBtn);
-    if (!count("thought")) {
-      focusBar.appendChild(h("div", { class: "focus-note" },
-        "Public thinking (what this group is discussing, decisions it made, open questions) will show here once it shares some. Point people can add it with the + button."));
-    }
+    // Dec 6 (Nathan): "no need to have a "don't zoom on click" button, and don't say that "public thinking will show
+    // here" line". (Zooming in on click can still be turned off in Map settings.)
     focusBar.appendChild(h("span", { class: "focus-more" }, "Details ›"));
     focusBar.classList.add("tappable");
     focusBar.onclick = (ev) => {
