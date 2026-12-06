@@ -95,6 +95,13 @@
         try { if (sessionStorage.getItem("openthink.quickboot")) { boot.classList.add("quick"); sessionStorage.removeItem("openthink.quickboot"); } } catch (e) {}
         var bar = boot.querySelector(".bar"), fill = bar.querySelector("b");
         var msg = boot.querySelector(".boot-msg");
+        // Dec 6: when the map reloads for newer data, say what's new from the first frame (Load 4B), instead of
+        // "Gathering the movement…" showing until the map's code has downloaded. main.ts reads the same line.
+        if (boot.classList.contains("quick")) {
+          var refresh = "";
+          try { refresh = sessionStorage.getItem("openthink.refreshline") || ""; } catch (e) {}
+          msg.textContent = refresh || "Updating the map with the latest groups and events\u2026";
+        }
         // One quiet tip per visit, for someone's first few visits only (then the screen is just the facts).
         (function () {
           var TIPS = [
