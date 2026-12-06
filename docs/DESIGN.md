@@ -8,6 +8,8 @@ Nathan: "it seems it's because the org bubble itself starts out small on the zoo
 
 Live: opening a group frames the group and its events, projects and actions with their names, so they're easy to read. Its coalitions and partner groups can run past the edges of the screen. A group with no items still frames its coalitions and partners.
 
+Nathan, on the opened group growing: "I mean it waits until it's zoomed in for the bubble to grow, where the items grow as the view zooms in", then "Yes, fix it". Live: the group grows in step with the zoom from the start of the move.
+
 ## 2026-12-06: No "Connections" header in a group's details
 
 Nathan: "you can take out the "connections" header in the org detail view-- it's unnecessary".

@@ -2453,11 +2453,14 @@ export function createGraph(
       const move = svg.transition().duration(600).call(zoom.transform, t);
       if (!regrow) return;
       // Dec 6 (Nathan): it "zooms in then zooms out". The group used to grow on its own (CSS, 0.4s) while the camera
-      // pulled back (0.6s). Now its size on screen goes smoothly from where it was to where it ends, frame by frame.
-      const k0 = currentTransform.k, end = fs * t.k;
+      // pulled back (0.6s). Now it grows frame by frame with the camera.
+      // Dec 6 (Nathan): "it waits until it's zoomed in for the bubble to grow, where the items grow as the view zooms
+      // in". Its extra size now keeps pace with the zoom itself (how far the camera has got), so it grows from the start.
+      const k0 = currentTransform.k, k1 = t.k;
       move.tween("grow", () => (u: number) => {
         const k = currentTransform.k || 1;
-        openEl.style("--fs", String((k0 * Math.pow(end / k0, u)) / k));
+        const p = Math.abs(k1 - k0) > 1e-6 ? Math.min(1, Math.max(0, (k - k0) / (k1 - k0))) : u;
+        openEl.style("--fs", String(1 + (fs - 1) * p));
       }).on("end.grow interrupt.grow", () => {
         if (focusId === id) openEl.classed("growing", false).style("--fs", String(fs));
       });
