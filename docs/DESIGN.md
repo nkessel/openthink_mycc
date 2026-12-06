@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-06: Opening a group zooms in on its items
+
+Nathan: "it seems it's because the org bubble itself starts out small on the zoomed in view, and then grows, so it zooms in more on the smaller bubble then zooms out as it grows.  I'd love to be a bit more zoomed in when clicked, so the orgs items are easily viewed".
+
+Live: opening a group frames the group and its events, projects and actions with their names, so they're easy to read. Its coalitions and partner groups can run past the edges of the screen. A group with no items still frames its coalitions and partners.
+
 ## 2026-12-06: No "Connections" header in a group's details
 
 Nathan: "you can take out the "connections" header in the org detail view-- it's unnecessary".
