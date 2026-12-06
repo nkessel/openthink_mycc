@@ -11,6 +11,18 @@ Nathan, after the Menu and Tutorial decisions replaced the open Labels 1-4 decis
 - Before publishing a new version of a mockup, check that every open decision's code and link from the last version is still there.
 - Labels 1-4 were put back in the Improvements mockup on 2026-12-06, with the same options, picks and links.
 
+## 2026-12-06: Contact us scrolls to its section
+
+Nathan: "clicking contact us button should scroll to the section, not jump"
+
+Built: the top bar's Contact us glides down to the About page's Contact us section (and closes the phone menu); arriving from the map, the About page glides there too. With Reduce motion on, it goes straight there.
+
+## 2026-12-06: Make your own guide (moved from /guide.html)
+
+Nathan: "can you update the guide page to be at /make-your-own and also update the content?" Then: "just bring it up to date, make it clearer, and slightly improve the tone towards what we have in the review page"
+
+Built: the guide is at /make-your-own, and the old /guide.html link forwards there. The new content waits on his picks in the Make mockup (Make 1 to 4).
+
 ## 2026-12-06: Sign-in panel
 
 Nathan: "when logging into the site via email link, it should say that it takes time (using the wording we chose from the mockups), and when logging in with google, there should be some smooth indicator between when I click the button in the popup and when it is confirmed logged in ... there should be a little animation while loading and a little animation to confirm that I am signed in. no need to have the two buttons after, since it's just a little popup. instead we can have an 'x' in the top right corner of the popup and some small close button for closing it as well." Also: "when I click on the profile icon, there's a visual glitch after it loads."
