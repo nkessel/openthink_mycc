@@ -27,6 +27,7 @@
   .g-page nav.toc ol { margin: 6px 0 0; padding-left: 1.3em; }
   .g-page code, .g-page kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--g-code); padding: 1px 5px; border-radius: 4px; }
   .g-page pre { background: var(--g-code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 0.85em; }
+  .g-page :not(pre) > code { overflow-wrap: anywhere; } /* long addresses wrap on phones instead of running off the page */
   .g-page pre code { background: none; padding: 0; }
   .g-page .note { background: var(--g-warn-soft); border-left: 4px solid var(--g-warn); padding: 10px 14px; border-radius: 6px; margin: 14px 0; }
   .g-page .tip { background: var(--g-accent-soft); border-left: 4px solid var(--g-accent); padding: 10px 14px; border-radius: 6px; margin: 14px 0; }
