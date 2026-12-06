@@ -36,8 +36,9 @@ export function staleNotice(kind: "project" | "event" | "action", owner: GraphNo
   // An event that happens again: same details, new date, as a new event.
   const copyUrl = kind === "event" && form === "event" && item ? formUrl("event", owner, item, { copy: true }) : null;
   const own = form !== "feedback" && currentMap.editable;
-  const edit = () => (own ? onPlain(editBtn(url!, kind), () => openQuickForm(kind, owner, item)) : editBtn(url!, kind));
-  const copyBtn = () => onPlain(h("a", { class: "edit-btn copy-btn", href: copyUrl!, target: "_blank", rel: "noopener noreferrer", title: "Opens the event form with these details filled in, as a new event" }, "Copy as a new event"), () => openQuickForm("event", owner, item, { copy: true }));
+  // Dec 6: the map's own form opens, not the Google Form ("take out the google form links").
+  const edit = () => (own ? onPlain(h("button", { type: "button", class: "edit-btn" }, `Edit this ${kind}`), () => openQuickForm(kind, owner, item)) : editBtn(url!, kind));
+  const copyBtn = () => onPlain(h("button", { type: "button", class: "edit-btn copy-btn", title: "Opens the event form with these details filled in, as a new event" }, "Copy as a new event"), () => openQuickForm("event", owner, item, { copy: true }));
   if (verified && !needsInfo) {
     // Confirmed on the group's own page: no warning, just a quiet note and the way to update it.
     const ok = h("div", { class: "stale-notice verified" });

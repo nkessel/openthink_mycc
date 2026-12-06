@@ -165,7 +165,10 @@ export function createDrawer(
       const edit = formUrl("org", node);
       if (edit) {
         head.appendChild(
-          onPlain(h("a", { class: "edit-link", href: edit, target: "_blank", rel: "noopener" }, "✎ Update this organization's info"), () => openQuickForm("org", node)),
+          // Dec 6: the map's own form, not the Google Form ("take out the google form links").
+          currentMap.editable
+            ? onPlain(h("button", { type: "button", class: "edit-link" }, "✎ Update this organization's info"), () => openQuickForm("org", node))
+            : h("a", { class: "edit-link", href: edit, target: "_blank", rel: "noopener" }, "✎ Update this organization's info"),
         );
       }
       head.appendChild(
