@@ -11,6 +11,14 @@ Nathan, after the Menu and Tutorial decisions replaced the open Labels 1-4 decis
 - Before publishing a new version of a mockup, check that every open decision's code and link from the last version is still there.
 - Labels 1-4 were put back in the Improvements mockup on 2026-12-06, with the same options, picks and links.
 
+## 2026-12-06: Sign-in panel
+
+Nathan: "when logging into the site via email link, it should say that it takes time (using the wording we chose from the mockups), and when logging in with google, there should be some smooth indicator between when I click the button in the popup and when it is confirmed logged in ... there should be a little animation while loading and a little animation to confirm that I am signed in. no need to have the two buttons after, since it's just a little popup. instead we can have an 'x' in the top right corner of the popup and some small close button for closing it as well." Also: "when I click on the profile icon, there's a visual glitch after it loads."
+
+Team picks in the 12/6 notes: Login 1C (heads-up line before, moving bar while it works), Login 2C ("Heads up: signing in can be slow, since the map runs on free tools."), Login 3B ("You'll stay signed in on this device for 30 more days."), Login 4B (30 days after last use; needs a sheet script change, not done yet).
+
+Built: the panel fades and slides open and shut; Google's button fades in over a same-sized placeholder instead of redrawing in stages; "Signing you in…" with a moving bar after picking a Google account; a ✓ pop and a ring on the account button when signed in; × at the top right, a small Close button, and Sign out as a small red link. The Edit my profile button waits on its mockup.
+
 ## 2026-12-06: Map view dropdown, Tutorial, Add event form
 
 Nathan: "can you also show me what it would be like to not have the explainers in the map view dropdown and to include the Tutorial after contact us?  I'd love to replace the static user guide with an interactive tutorial/walkthrough". Mocked up in the Improvements mockup, waiting on his picks.
