@@ -414,3 +414,14 @@ On Hover 1 in the Details mockup, Nathan wrote:
 - "Last updated" moves out of the boxes to a quiet line at the bottom, as on coalition cards.
 - The Projects, Events and Actions numbers are in their item type's colour, with the type's icon next to the word.
 - Groups no longer show a Coalitions count. What replaces it is still open (Hover 3 in the Details mockup). Coalition cards keep their Member groups count.
+
+## 2026-12-06: Group details, no tabs (feedback)
+
+Nathan, on the Details mockup layouts:
+
+> "we need more layout ideas.  clearly the group's website should show up higher in the view priority, as well as the description and even the topics.  I'm wondering if we can try condensing this info in the top part above the item list.  I really don't like breaking the info down into tabs, since the tabs are not at all self-explanatory.  so let's find other ways to display all the info in a way that is truncated enough so it all can fit, and the user can click to see more"
+
+- The website, description and topics go near the top of a group's details, above the item list.
+- No tabs: they aren't self-explanatory.
+- Info at the top is cut short so it all fits, and tapping shows the rest.
+- Which layout is still open (Layout 1 in the Details mockup, now with 1E, 1F and 1G).
