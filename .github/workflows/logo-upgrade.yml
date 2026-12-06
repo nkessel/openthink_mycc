@@ -1,12 +1,12 @@
 name: Look for sharper logos
 # One-off research (Dec 6): finds bigger copies of small logos on each group's own site and uploads them for review.
-# Commits nothing; runs only on the logo-upgrade branch.
+# Commits its findings to this branch only (never merged); runs only on the logo-upgrade branch.
 on:
   push:
     branches: [logo-upgrade]
     paths: [scripts/logo-upgrade.py, .github/workflows/logo-upgrade.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   look:
     runs-on: ubuntu-latest
@@ -17,7 +17,10 @@ jobs:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4 pillow cairosvg
       - run: python3 scripts/logo-upgrade.py public/data.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: logo-upgrade
-          path: research/logo-upgrade
+      - name: Commit the findings to this branch
+        run: |
+          git config user.name "openthink-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f research/logo-upgrade
+          git commit -m "Logo research findings" || exit 0
+          git push
