@@ -1,5 +1,5 @@
 import type { GraphNode } from "./types";
-import { initials, relTime, typeLabel } from "./util";
+import { initials, relTime, shownType } from "./util";
 import { h, clear } from "./dom";
 
 export interface ActivityCounts { projects: number; events: number; actions: number }
@@ -104,7 +104,7 @@ export function createTooltip(): Tooltip {
             h(
               "div",
               { class: "subtitle" },
-              [node.abbrev, typeLabel(node.type), node.geographic_focus].filter(Boolean).join(" · "),
+              [node.abbrev, shownType(node.type), node.geographic_focus].filter(Boolean).join(" · "),
             ),
           ),
         ),

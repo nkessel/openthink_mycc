@@ -511,7 +511,6 @@ export function createDrawer(
       if (value === undefined || value === null || value === "") return;
       body.appendChild(h("div", { class: "item" }, h("div", { class: "name" }, name), h("div", { class: "desc" }, value)));
     };
-    const score = (v?: number) => (v === undefined ? undefined : `${v} / 4`);
     const p = org.profile || {};
     row("Type", shownType(org.type));
     row("Geographic focus", org.geographic_focus);
@@ -520,10 +519,8 @@ export function createDrawer(
     row("Social media", org.social_links ? socialLinks(org.social_links) : undefined);
     row("Contact", org.public_contact ? contactLinks(org.public_contact) : undefined);
     row("Active membership", p.membership_size);
-    row("EJ / frontline focus", score(p.ej_focus));
-    row("Grassroots power", score(p.grassroots));
-    row("Policy writing", score(p.policy_expertise));
-    row("“In the building”", score(p.in_building));
+    // Dec 6 (Nathan): "let's not show these numbers" (the 1-4 scores for EJ / frontline focus, grassroots power,
+    // policy writing and "in the building"). The scores stay in the data; they're just not shown.
     const md = moneyDetails(org.id, (id) => orgsById.get(id)?.name ?? (id.endsWith("_hub_legislature") ? "the Oregon Legislature" : id), (id) => cb.onOrgClick?.(id));
     if (md) body.appendChild(md);
     if (!body.childNodes.length) body.appendChild(h("div", { class: "empty" }, "No details yet."));

@@ -8,6 +8,18 @@ Nathan: "you can take out the "connections" header in the org detail view-- it's
 
 Live: a group's About tab goes straight from its details to "Coalitions" and "Works with", with no "Connections" heading above them.
 
+## 2026-12-06: No 1-4 scores in a group's details
+
+Nathan, about the EJ / frontline focus, Grassroots power, Policy writing and "In the building" scores: "let's not show these numbers".
+
+Live: a group's About tab no longer shows the four scores. They are still in the data.
+
+## 2026-12-06: No "Unknown" type
+
+Nathan: "when hovering over a group, why does it say "unknown"?  this isn't very helpful information".
+
+Live: when a group's type isn't set, the hover card, the group's details and the directory show nothing for it instead of "Unknown". The Organizations page's type filter calls that choice "Type not set".
+
 ## 2026-12-06: Group view and menu wording
 
 Nathan: "no need to have a "don't zoom on click" button, and don't say that "public thinking will show here" line"; "it should say " back to full map" not "back to network""; "it should say "geographic map" on the menu".

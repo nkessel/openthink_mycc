@@ -87,8 +87,8 @@ export function typeList(t: string | undefined): string[] {
 
 /** The type label for display next to a name: "" when the type isn't known, so no "Unknown" shows. */
 export function shownType(t: string): string {
-  const l = typeLabel(t);
-  return /^unknown$/i.test(l) ? "" : l;
+  // Dec 6 (Nathan): "why does it say "unknown"? this isn't very helpful information". A type that isn't set shows nothing.
+  return typeList(t).filter((x) => !/^unknown$/i.test(x)).map(typeLabel).filter((l) => !/^unknown$/i.test(l)).join(" + ");
 }
 
 export function typeLabel(t: string): string {

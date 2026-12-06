@@ -69,7 +69,7 @@ export function createOrgsView(data: DataFile, cb: OrgsCallbacks): OrgsView {
   const typeSel = h("select", { class: "select", "aria-label": "Type" }) as HTMLSelectElement;
   typeSel.appendChild(h("option", { value: "" }, "All types"));
   for (const t of [...new Set(data.organizations.flatMap((o) => typeList(o.type)))].sort()) {
-    typeSel.appendChild(h("option", { value: t }, typeLabel(t)));
+    typeSel.appendChild(h("option", { value: t }, /^unknown$/i.test(t) ? "Type not set" : typeLabel(t)));
   }
   typeSel.addEventListener("change", () => { type = typeSel.value; render(); });
   const youthBox = h("input", { type: "checkbox" }) as HTMLInputElement;
