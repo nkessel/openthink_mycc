@@ -120,6 +120,7 @@ export function createTopbar(
       tip.appendChild(ok);
       const place = () => {
         const r = menuBtn.getBoundingClientRect();
+        tip.style.display = r.width ? "" : "none"; // wide screens show every page in the bar, so no hint
         tip.style.top = `${Math.round(r.bottom + 10)}px`;
         (tip.firstElementChild as HTMLElement).style.right = `${Math.max(14, Math.round(window.innerWidth - 8 - (r.left + r.width / 2) - 7))}px`;
       };

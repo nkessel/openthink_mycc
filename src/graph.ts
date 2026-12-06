@@ -316,6 +316,9 @@ export function createGraph(
   const zoom = d3
     .zoom<SVGSVGElement, unknown>()
     .scaleExtent([0.2, 12]) // items and names keep their on-screen size, so deep zoom stays tidy
+    // Dec 6 (Nathan): opening a group "zooms in then zooms out", closing it "zooms way out and then back in". d3's
+    // default camera path pulls back and swoops in on long moves; a straight path goes directly there.
+    .interpolate(d3.interpolateArray as unknown as typeof d3.interpolateZoom)
     .filter((event) => {
       // Allow wheel + drag on background, but not on nodes (so node drag works)
       if (event.type === "mousedown" || event.type === "touchstart") {
@@ -346,12 +349,18 @@ export function createGraph(
   /** The view the map fits to (Reset view shows only once the map has moved away from it). Declared here, before the
    *  first zoom event, which reads it. */
   let homeT: d3.ZoomTransform | null = null;
+  /** While a group is open, how much bigger each of its satellites is drawn (for sharper logos and real-size collisions). */
+  const satScale = new Map<GraphNode, number>();
   /** The view just before a group was opened, so closing it goes back there. */
   let beforeFocus: d3.ZoomTransform | null = null;
+  /** The group closed only to be opened again in place (a settings change), so it doesn't grow in from scratch. */
+  let refocusId: string | null = null;
+  let lastTextOpacity = -1;
   function applyTextFade() {
     // The threshold slider value 0..1 maps to a zoom scale 0.2..2.5.
     // Below that scale, node-name labels fade out.
     if (!settings.showText) {
+      lastTextOpacity = -1;
       nodeLayer.selectAll<SVGTextElement, GraphNode>("text.node-name").style("opacity", 0);
       return;
     }
@@ -368,6 +377,9 @@ export function createGraph(
     if (k >= threshold) opacity = 1;
     else if (k <= threshold - fadeWindow) opacity = 0;
     else opacity = (k - (threshold - fadeWindow)) / fadeWindow;
+    opacity = Math.round(opacity * 50) / 50;
+    if (opacity === lastTextOpacity) return; // unchanged: skip touching every name on every zoom frame
+    lastTextOpacity = opacity;
     nodeLayer.selectAll<SVGTextElement, GraphNode>("text.node-name")
       .style("opacity", opacity);
   }
@@ -661,7 +673,7 @@ export function createGraph(
     for (const [id, s] of sharper) {
       const n = nodeById.get(id);
       if (!n || !(id === openId || onScreen(n))) continue;
-      const need = id === openId ? FULL_LOGO : 2 * s.r * k * dpr; // the bubble's width in screen pixels
+      const need = id === openId ? FULL_LOGO : 2 * s.r * k * dpr * (satScale.get(n) ?? 1); // the bubble's width in screen pixels
       const want = need <= TINY_LOGO_PX * 1.15 ? TINY_LOGO_PX : need <= SMALL_LOGO_PX * 1.15 ? SMALL_LOGO_PX : FULL_LOGO;
       if (want <= s.have) continue;
       s.have = want;
@@ -685,6 +697,9 @@ export function createGraph(
       .attr("fill", "none")
       .attr("stroke", "none")
       .attr("stroke-width", 0);
+    // An opaque disc behind the bubble: a dimmed bubble (another one hovered) no longer shows the lines under it
+    // running to its centre (Dec 6 bug).
+    if (d.sector !== "money-hub") sel.append("circle").attr("class", "backdrop").attr("r", nodeRadiusOf(d));
     if (d.kind === "coalition") {
       const r = coalitionRadius(d);
       const ring = sel
@@ -1231,6 +1246,7 @@ export function createGraph(
       const sel = d3.select(this);
       const r = nodeRadiusOf(d);
       sel.select<SVGCircleElement>("circle.ring").attr("r", r);
+      sel.select<SVGCircleElement>("circle.backdrop").attr("r", r);
       sel.select<SVGGElement>("g.capitol-icon").attr("transform", capitolTransform(r));
       const s = r * LOGO_SCALE * (d.kind === "coalition" ? 0.82 : 1);
       sel.select<SVGImageElement>("image.node-logo")
@@ -2037,6 +2053,9 @@ export function createGraph(
     }
     if (!focusId) beforeFocus = currentTransform; // closing the group returns here
     if (focusId && focusId !== id) exitFocus(false);
+    // Opened fresh, the group grows in step with the camera; re-opened in place (a settings change), it just updates.
+    const regrow = refocusId !== id;
+    refocusId = null;
     for (const o of pinnedMembers) { o.fx = null; o.fy = null; }
     focusId = id;
     nodeSel.classed("sats-hidden", (d) => d.id === id); // its items are already bubbles around it
@@ -2050,7 +2069,9 @@ export function createGraph(
     const bubbles = settings.showBubbles ? allBubbles.filter(kindVisible) : [];
     // The opened group shows a little larger (CSS scales it; the ring makes room for it).
     const fs = Math.max(2.5 * settings.focusSize, Math.min(16 * settings.focusSize, (FOCUS_PLANET_R * settings.focusSize) / nodeRadiusOf(n)));
-    nodeSel.classed("focused", (d) => d.id === id).filter((d) => d.id === id).style("--fs", String(fs));
+    const openEl = nodeSel.classed("focused", (d) => d.id === id).filter((d) => d.id === id);
+    if (regrow) openEl.classed("growing", true).style("--fs", "1"); // frame() below grows it with the camera
+    else openEl.style("--fs", String(fs));
     const nodeR = nodeRadiusOf(n) * fs;
     moonScale = settings.focusMoonSize * Math.min(3, Math.max(1, (0.16 * nodeR) / BUBBLE_R));
     const MB = BUBBLE_R * moonScale; // a moon's radius as drawn
@@ -2065,6 +2086,7 @@ export function createGraph(
     // Bigger orgs take the inner rows.
     pinnedMembers = [];
     memberHome.clear();
+    satScale.clear();
     let memberRX = 0;
     let memberRY = 0;
     {
@@ -2095,6 +2117,7 @@ export function createGraph(
         const drawnR = (o: GraphNode) => nodeRadiusOf(o) * (n.kind === "org" ? linkScale(o) : ss);
         nodeSel.filter((d) => n.kind === "org" && d.kind === "coalition").style("--ls", (d) => String(Math.max(0.5, linkScale(d))));
         pinnedMembers.sort((a, b) => drawnR(b) - drawnR(a));
+        for (const o of pinnedMembers) satScale.set(o, drawnR(o) / nodeRadiusOf(o));
         const maxR = Math.max(...pinnedMembers.map((o) => drawnR(o)));
         // Spacing matches the collision size, so neighbours on a row never shove each other while their springs
         // pull them back (that tug-of-war made a crowded ring rock).
@@ -2275,7 +2298,8 @@ export function createGraph(
     const radius = new Map<GraphNode, number>();
     const rOf = (o: GraphNode) => {
       let r = radius.get(o);
-      if (r === undefined) radius.set(o, (r = o === n ? nodeR + 10 : collideRadius(o)));
+      // satellites push each other at the size they're drawn (4× by default), so dragging one moves the others aside
+      if (r === undefined) radius.set(o, (r = o === n ? nodeR + 10 : Math.max(collideRadius(o), nodeRadiusOf(o) * (satScale.get(o) ?? 0) + 2)));
       return r;
     };
     sim.force("memberPull", memberHome.size ? (alpha: number) => {
@@ -2422,7 +2446,17 @@ export function createGraph(
       const vcy = ((top + bottom) / 2 - (wr.top + wr.height / 2)) * sy;
       const t = d3.zoomIdentity.translate(vcx - cx * scale, vcy - cy * scale).scale(scale);
       focusHome = t; // an item card's "back to the group" returns here
-      svg.transition().duration(600).call(zoom.transform, t);
+      const move = svg.transition().duration(600).call(zoom.transform, t);
+      if (!regrow) return;
+      // Dec 6 (Nathan): it "zooms in then zooms out". The group used to grow on its own (CSS, 0.4s) while the camera
+      // pulled back (0.6s). Now its size on screen goes smoothly from where it was to where it ends, frame by frame.
+      const k0 = currentTransform.k, end = fs * t.k;
+      move.tween("grow", () => (u: number) => {
+        const k = currentTransform.k || 1;
+        openEl.style("--fs", String((k0 * Math.pow(end / k0, u)) / k));
+      }).on("end.grow interrupt.grow", () => {
+        if (focusId === id) openEl.classed("growing", false).style("--fs", String(fs));
+      });
     };
     // after this click has opened (or not) the details panel
     requestAnimationFrame(() => requestAnimationFrame(frame));
@@ -2431,6 +2465,8 @@ export function createGraph(
 
   function exitFocus(fit = true) {
     if (!focusId) return;
+    if (!fit) refocusId = focusId;
+    const closing = fit ? nodeSel.filter((d) => d.id === focusId) : null;
     moonById.clear();
     focusHome = null;
     const n = nodeById.get(focusId);
@@ -2452,6 +2488,7 @@ export function createGraph(
     sim.force("charge", chargeForce);
     sim.force("collide", collideForce);
     memberHome.clear();
+    satScale.clear();
     linkForce.strength(linkStrengthFor);
     xForce.strength(centerStrengthFor);
     yForce.strength(centerStrengthFor);
@@ -2473,13 +2510,29 @@ export function createGraph(
     focusBar.style.display = "none";
     wrap.classList.remove("focusing");
     focusCard.style.display = "none";
-    // back to the view from before the group was opened (or the whole network)
-    if (fit) setTimeout(() => {
-      if (focusId) return;
-      if (beforeFocus) svg.transition().duration(600).call(zoom.transform, beforeFocus);
-      else fitToView(true);
+    // Back to the view from before the group was opened (or the whole network), starting right away, while the
+    // group shrinks back in step with the camera (Dec 6: it used to shrink first, then the camera swooped back in).
+    if (fit) {
+      const target = beforeFocus ?? fitTransform();
+      if (!beforeFocus && target) homeT = target;
       beforeFocus = null;
-    }, 450);
+      const el = closing!;
+      const startFs = parseFloat(el.style("--fs")) || 1;
+      const done = () => {
+        el.classed("unfocusing", false);
+        if (!el.classed("focused")) el.classed("growing", false).style("--fs", null);
+      };
+      if (target) {
+        el.classed("growing", true).classed("unfocusing", true); // still drawn at its open size, shrunk below
+        const s0 = currentTransform.k * startFs;
+        svg.transition().duration(600).call(zoom.transform, target)
+          .tween("shrink", () => (u: number) => {
+            const k = currentTransform.k || 1;
+            el.style("--fs", String((s0 * Math.pow(target.k / s0, u)) / k));
+          })
+          .on("end.shrink interrupt.shrink", done);
+      } else done();
+    }
     sim.alpha(0.6).restart();
   }
 

@@ -336,8 +336,15 @@ a.tab { display: inline-flex; align-items: center; text-decoration: none; } /* A
 .node-org {
   cursor: pointer;
 }
-.node-coalition.dim,
-.node-org.dim {
+/* An opaque disc behind each bubble (graph.ts), so a dimmed one hides the lines under it instead of showing them
+   running to its centre (Dec 6 bug). Dimming fades what's on top of the disc. */
+.node-coalition > circle.backdrop,
+.node-org > circle.backdrop {
+  fill: #111118;
+  pointer-events: none;
+}
+.node-coalition.dim > :not(.backdrop),
+.node-org.dim > :not(.backdrop) {
   opacity: 0.18;
 }
 .node-coalition.selected .ring,
@@ -2076,12 +2083,14 @@ a.tab { display: inline-flex; align-items: center; text-decoration: none; } /* A
 .sat-tether.t-event { stroke: var(--k-event); }
 .sat-tether.t-project { stroke: var(--k-project); }
 .sat-tether.t-action { stroke: var(--k-action); }
-.node-org.dim .sat-tethers, .node-org.faded .sat-tethers { opacity: .4; }
+.node-org.faded .sat-tethers { opacity: .4; }
+.node-org.dim > .sat-tethers { opacity: .07; }
 .sat-event { fill: var(--k-event); }
 .sat-project { fill: var(--k-project); }
 .sat-action { fill: var(--k-action); }
 text.sat-more { font-size: 8px; font-weight: 700; text-anchor: middle; stroke: none; }
-.node-org.dim .sats, .node-org.faded .sats { opacity: .5; }
+.node-org.faded .sats { opacity: .5; }
+.node-org.dim > .sats { opacity: .09; }
 
 /* Always-on items: bubbles that appear around every group once you zoom in */
 .sat-bubble circle { fill: var(--bg-elev); stroke-width: 1.6; }
@@ -2258,6 +2267,21 @@ text.sat-more { fill: var(--text-dim); }
 .node-coalition.focused > :not(.sats),
 .node-org.focused > :not(.sats) {
   transform: scale(var(--fs, 1.35));
+}
+/* Dec 6: while it opens or closes, graph.ts sizes it frame by frame in step with the camera (no CSS easing). */
+.node-coalition.unfocusing > :not(.sats),
+.node-org.unfocusing > :not(.sats) {
+  transform: scale(var(--fs, 1));
+}
+.node-coalition.growing > *,
+.node-org.growing > * {
+  transition: none;
+}
+/* Dec 6 (Nathan): in another group's view, its satellites show no items ("no need to show the items at all in a
+   detail view that's not their own"); they sat on top of the bigger logos. */
+.node-org.member-ring > g.sats, .node-org.member-ring > g.sat-tethers,
+.node-org.linked > g.sats, .node-org.linked > g.sat-tethers {
+  display: none;
 }
 
 /* "Hide / Show event & project previews": one clear button on the map */

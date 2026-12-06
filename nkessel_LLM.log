@@ -1000,3 +1000,4 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 2026-12-06: about.html: Aditya Prasad contributor note shortened to "Helped rebuild the map in 2026 using Claude Code." per Nathan.
 2026-12-06T14:40:07Z Sign in: removed the example email providers from "Or get a login link by email" (Nathan, Dec 6).
 2026-12-06 Claude: PR #210 map chrome (legend, Map settings animation, Reset view top right, menu fold + headers + Contact us, chat bubble off). PR #211 fixed a startup error from it (homeT read before declared). About page now has the site top bar (src/aboutbar.ts). Logged in docs/DESIGN.md.
+2026-12-06 Claude: map bugs from Nathan's Dec 6 list: open/close zoom jank (straight camera path, group size synced to camera), hover lines through dimmed bubbles (backdrop disc), coalition view (satellites repel at drawn size, sharper logos, no items). Phone org-tap crash not reproduced yet.
