@@ -346,4 +346,8 @@ Options are in the Doorway mockup. Load 2A, 3A and Sign 1A are picked; Load 1 an
 
 - Item links now say "Event website", "Project website" and "Volunteer website".
 - Clicking an item again (or another item) while the map is still at the zoom the last item click chose pans to it without zooming further in.
-- Hover info and where the detail view opens are in the Itemview mockup (pending).
+> "and let's make sure we have more animated transitions when clicking buttons-- esp within the detail pane"
+
+> "esp navigation buttons"
+
+- Hover info, where the detail view opens, and transitions for navigation buttons are in the Itemview mockup (pending).
