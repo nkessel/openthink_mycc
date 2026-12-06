@@ -1,0 +1,23 @@
+name: Look for sharper logos
+# One-off research (Dec 6): finds bigger copies of small logos on each group's own site and uploads them for review.
+# Commits nothing; runs only on the logo-upgrade branch.
+on:
+  push:
+    branches: [logo-upgrade]
+    paths: [scripts/logo-upgrade.py, .github/workflows/logo-upgrade.yml]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 pillow cairosvg
+      - run: python3 scripts/logo-upgrade.py public/data.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: logo-upgrade
+          path: research/logo-upgrade
