@@ -26,6 +26,9 @@ export function openFeedback(from = "", topic?: Topic): boolean {
 export function createFeedbackButton(where: () => string): void {
   const btn = h("button", { type: "button", class: "fbk", "aria-haspopup": "dialog", "aria-expanded": "false", title: "Write to the map team", "aria-label": "Write to the map team" }) as HTMLButtonElement;
   btn.innerHTML = ICON;
+  // Dec 6 (Nathan): "let's take out the chat bubble for now, in favor of a contact us section" (Contact us in the top
+  // bar). The note to the team still opens from the + menu, the note at the bottom and the Accessibility panel.
+  btn.hidden = true;
   document.body.appendChild(btn);
 
   let pos: Pos | null = null;
@@ -145,6 +148,13 @@ export function createFeedbackButton(where: () => string): void {
   function aim() {
     const r = btn.getBoundingClientRect(), W = innerWidth, H = innerHeight, m = 12;
     const pw = Math.min(360, W - 2 * m), ph = panel.offsetHeight || 420;
+    if (!r.width) {
+      // No bubble on the map (Dec 6): opened from the + menu, the note or Accessibility, it sits in the middle.
+      panel.style.left = `${Math.round((W - pw) / 2)}px`;
+      panel.style.top = `${Math.round(Math.max(m, (H - ph) / 2))}px`;
+      panel.style.transformOrigin = "50% 50%";
+      return;
+    }
     const left = Math.min(Math.max(r.left + r.width / 2 < W / 2 ? r.left : r.right - pw, m), W - pw - m);
     const above = r.top - ph - 10 > m;
     panel.style.left = `${left}px`;

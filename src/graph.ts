@@ -226,8 +226,9 @@ export function createGraph(
   // (Hiding the events / actions / projects around each group is a switch at the top of the settings panel.)
   const resetBtn = document.createElement("button");
   resetBtn.type = "button";
-  // "Reset view", at the bottom middle of the map next to the legend (Oct 29)
-  resetBtn.className = "reset-map-btn reset-bottom";
+  // "Reset view" (Dec 6, Nathan): "let's have the reset view appear only when not in default view (after it's been
+  // clicked, the button should disappear), and have it appear in the upper right (instead of bottom middle)".
+  resetBtn.className = "reset-map-btn reset-top";
   resetBtn.textContent = "⟲ Reset view";
   resetBtn.title = "Zoom out to show the whole network again";
   resetBtn.addEventListener("click", () => {
@@ -333,6 +334,7 @@ export function createGraph(
       // Hide tooltip while zooming; a card anchored to a bubble would drift, so close it on manual pan/zoom
       tooltip.hide();
       if (event.sourceEvent) focusCard.style.display = "none";
+      syncReset();
     })
     .on("end", () => { if (!oneFingerZoom) zoomEnded(); });
   /** True during a double-tap-and-drag zoom, which reports an "end" on every move: the after-zoom work waits for the real end. */
@@ -1501,9 +1503,20 @@ export function createGraph(
   setInterval(ensureInView, 3000);
   window.addEventListener("resize", () => setTimeout(ensureInView, 200));
 
+  /** The whole-map view that "Reset view" goes back to; the button shows only while the map is somewhere else. */
+  let homeT: d3.ZoomTransform | null = null;
+  function syncReset() {
+    let moved = !!focusId;
+    if (!moved && homeT) {
+      const t = currentTransform, { w, h } = dimensions();
+      moved = Math.abs(t.k / homeT.k - 1) > 0.04 || Math.abs(t.x - homeT.x) > w * 0.04 || Math.abs(t.y - homeT.y) > h * 0.04;
+    }
+    resetBtn.classList.toggle("shown", moved);
+  }
   function fitToView(animate = true) {
     const t = fitTransform();
     if (!t) return;
+    homeT = t;
     const target = animate ? svg.transition().duration(600) : svg;
     target.call(zoom.transform, t);
   }
