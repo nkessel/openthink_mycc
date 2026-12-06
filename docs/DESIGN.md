@@ -2,6 +2,24 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-06: Legend, Map settings, Reset view, top menu, About header
+
+Team picks in today's meeting notes: Turibius Login 1C, 2C, 3B, 4B, Legend 1B, 2C, Guide 2A; Aissata Login 1C, 2A, 3B, 4B, Legend 1B, 2A, Guide 2A; "Nathan tie-breaking votes: login legend 2C, 2A". Legend 1B is built (folded until opened). Legend 2 (left edge) is replaced by Nathan's newer ask below.
+
+Nathan: "I like the blue legend button, that can turn grey when opened (since the open full settings is in blue there). let's have it hide downward and be draggable along the bottom, and have it say "map legend"". Live.
+
+Nathan: "there should be smooth animations for opening/closing both the legend as well as the map settings". Live (off with Reduce motion).
+
+Nathan: "let's have the reset view appear only when not in default view (after it's been clicked, the button should disappear), and have it appear in the upper right (instead of bottom middle)". Live. While a group is open, the group's own bar has the way back, so Reset view stays hidden then.
+
+Nathan: "in mobile view, we can get rid of the map settings button, and have the user access this through the map legend. in desktop, the button can stay." Live: on phones, "More map settings ›" in the legend opens it.
+
+Nathan: "let's take out the chat bubble for now, in favor of a contact us section to the right of the "about us" section (it can be at the bottom of the dropdown menu in mobile. the dropdown should show when there's not enough horizontal space for all the menu items, and there should be section headers for the three sections in the dropdown menu: maps, directories, and you can suggest the section header for the about, contact, and accessibility options. the profile icon should be to the right of the dropdown menu". Live. Third header is "Info" for now; offered Menu 1A "Info", 1B "More", 1C "Help & about".
+
+Nathan (bug): "the about section header in the mobile dropdown menu is centered, when it should be left-aligned". Fixed.
+
+Nathan: "let's also make the about page have the same header as the rest of the site." The About page now uses the map's top bar, with About as the current page.
+
 ## 2026-12-06: Sign in: no example email providers
 
 On the Sign in panel's line "Or get a login link by email (Yahoo, Hotmail, …)", Nathan: "don't give these outdated examples.  no need for example email providers". Live now: "Or get a login link by email".
