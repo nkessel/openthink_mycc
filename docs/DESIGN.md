@@ -401,3 +401,16 @@ On "✓ Listed on the group's own page." in the Details mockup, Nathan wrote:
 
 - Rule: any text about a site outside the map says "website", never "page", since "page" sounds like a page on the map. This covers labels, buttons, notes and warnings, in mockups and on the live map.
 - The mockups now say "✓ Listed on the group's own website." and "Gathered from public websites".
+
+## 2026-12-06: Hover card (Hover 1A)
+
+On Hover 1 in the Details mockup, Nathan wrote:
+
+> "I prefer 1a, but want the last updated to be more subtle like in the coalition hover-over.  we can make the numbers colored according to their type, and also include the item type icon next to the item type.  we should replace the coalition count for reg groups with a more relevant piece of info"
+
+> "let's also include the description"
+
+- Hover 1A: the hover card keeps initials, name, type and place, then shows the group's description (two lines at most).
+- "Last updated" moves out of the boxes to a quiet line at the bottom, as on coalition cards.
+- The Projects, Events and Actions numbers are in their item type's colour, with the type's icon next to the word.
+- Groups no longer show a Coalitions count. What replaces it is still open (Hover 3 in the Details mockup). Coalition cards keep their Member groups count.
