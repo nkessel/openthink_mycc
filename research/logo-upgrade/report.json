@@ -1,0 +1,1236 @@
+{
+ "belmont_high_school_climate_club": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.belmont.k12.ma.us/o/bhs/page/activities-and-clubs/",
+  "candidates": []
+ },
+ "northfield_mount_hermon_ecoleaders": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.nmhschool.org/purpose/sustainability",
+  "candidates": []
+ },
+ "salem_high_school_sustainability_club": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "boston_university_environmental_student_organization": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.bu.edu/earth/community/student-organizations/environmental-student-organization-eso/",
+  "candidates": []
+ },
+ "alternatives_for_community_and_environment": {
+  "ours": [
+   160,
+   80
+  ],
+  "site": "https://ace-ej.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://ace-ej.org/wp-content/uploads/2026/05/ace-logo-color.svg",
+    "size": [
+     400,
+     200
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "og-image",
+    "url": "https://ace-ej.org/wp-content/uploads/2020/04/20170426_174036_edited.jpg",
+    "size": [
+     1406,
+     2500
+    ]
+   }
+  ]
+ },
+ "greenroots_eco": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.greenrootsej.org/our-work/youth-leadership",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://www.greenrootsej.org/themes/custom/greenroots/images/greenroots-logo.svg",
+    "size": [
+     400,
+     400
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://www.greenrootsej.org/sites/default/files/styles/square_small/public/2022-11/youth-marching-with-gr-banner-joe-prezioso-photo.jpg?h=af64fd07&itok=MK90aDq7",
+    "size": [
+     400,
+     400
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "icon-0",
+    "url": "https://www.greenrootsej.org/safari-pinned-tab.svg",
+    "size": [
+     400,
+     400
+    ]
+   }
+  ]
+ },
+ "tree_boston": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "clean_water_action": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://cleanwater.org/states/massachusetts",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://cleanwater.org/themes/custom/clean_water_theme/logo.png",
+    "size": [
+     3300,
+     675
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://cleanwater.org/sites/default/files/2025-01/Logos%20-%20Coalition%20-%20Massachusetts%20Rivers%20Alliance%20Badge.png",
+    "size": [
+     300,
+     300
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "logo-img",
+    "url": "https://cleanwater.org/themes/custom/clean_water_theme/footer-logo.svg",
+    "size": [
+     400,
+     213
+    ]
+   }
+  ]
+ },
+ "masspirg": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "vietaid": {
+  "ours": [
+   160,
+   49
+  ],
+  "site": "https://vietaid.org/",
+  "candidates": []
+ },
+ "mothers_out_front": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://mothersoutfront.org/",
+  "candidates": []
+ },
+ "massachusetts_interfaith_power_and_light": {
+  "ours": [
+   160,
+   43
+  ],
+  "site": "https://www.massipl.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://cdn.prod.website-files.com/69036055d5c79f6f32b5ee68/699f70dd895f1e511fa81ead_01MainLogo-1Color-White-MassIPL.svg",
+    "size": [
+     400,
+     99
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://cdn.prod.website-files.com/69036055d5c79f6f32b5ee68/699f740f8455b52c7c21404d_01MainLogo-2Color-MassIPL-NEWCOLORS.svg",
+    "size": [
+     400,
+     99
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "logo-img",
+    "url": "https://cdn.prod.website-files.com/69036055d5c79f6f32b5ee68/6a63a0d380d2691903fddbdd_MVIT%20Logo%20Grid.svg",
+    "size": [
+     400,
+     160
+    ]
+   }
+  ]
+ },
+ "the_enviro_show_on_wxoj_lp_103_3_fm": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "http://envirosho.blogspot.com/",
+  "candidates": []
+ },
+ "xr_youth": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "act_on_mass": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://actonmass.org/",
+  "candidates": []
+ },
+ "climate_xchange": {
+  "ours": [
+   160,
+   30
+  ],
+  "status": "no website"
+ },
+ "sustainable_milton": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.sustainablemilton.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "og-image",
+    "url": "https://static.wixstatic.com/media/fbcb04_8720a9c2787249d28d8b41f0a873c751%7Emv2.png/v1/fit/w_2500,h_1330,al_c/fbcb04_8720a9c2787249d28d8b41f0a873c751%7Emv2.png",
+    "size": [
+     600,
+     329
+    ]
+   }
+  ]
+ },
+ "elders_climate_action_mass": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "mass_audubon_wma": {
+  "ours": [
+   160,
+   48
+  ],
+  "status": "no website"
+ },
+ "mass_audubon_wellfleet_bay_wildlife_sanctuary": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "sunrise_ipswich": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "sunrise_western_mass": {
+  "ours": [
+   160,
+   45
+  ],
+  "status": "no website"
+ },
+ "unitarian_universalist_mass_action": {
+  "ours": [
+   160,
+   111
+  ],
+  "status": "no website"
+ },
+ "environment_massachusetts": {
+  "ours": [
+   160,
+   35
+  ],
+  "status": "no website"
+ },
+ "massachusetts_climate_action_network": {
+  "ours": [
+   160,
+   108
+  ],
+  "site": "https://www.massclimateaction.org/",
+  "candidates": []
+ },
+ "pipeline_awareness_network_ne": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "sierra_club": {
+  "ours": [
+   160,
+   70
+  ],
+  "site": "https://www.sierraclub.org/massachusetts",
+  "candidates": []
+ },
+ "coalition_for_social_justice": {
+  "ours": [
+   160,
+   65
+  ],
+  "status": "no website"
+ },
+ "fore_river_residents_against_the_compressor_station": {
+  "ours": [
+   160,
+   54
+  ],
+  "status": "no website"
+ },
+ "north_american_indian_center_of_boston": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "slingshot": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "350ma": {
+  "ours": [
+   160,
+   140
+  ],
+  "status": "no website"
+ },
+ "350ma_cape_cod": {
+  "ours": [
+   142,
+   160
+  ],
+  "status": "no website"
+ },
+ "350ma_central_mass": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "350ma_berkshires": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "berkshire_environmental_action_team": {
+  "ours": [
+   160,
+   113
+  ],
+  "status": "no website"
+ },
+ "canton_residents_for_a_sustainable_equitable_future": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "climate_action_brookline": {
+  "ours": [
+   160,
+   107
+  ],
+  "status": "no website"
+ },
+ "climate_code_blue": {
+  "ours": [
+   160,
+   44
+  ],
+  "status": "no website"
+ },
+ "conservation_law_foundation": {
+  "ours": [
+   160,
+   52
+  ],
+  "status": "no website"
+ },
+ "food_and_water_watch": {
+  "ours": [
+   160,
+   86
+  ],
+  "status": "no website"
+ },
+ "jewish_alliance_for_law_and_social_action": {
+  "ours": [
+   160,
+   41
+  ],
+  "status": "no website"
+ },
+ "partnership_for_policy_integrity": {
+  "ours": [
+   160,
+   57
+  ],
+  "status": "no website"
+ },
+ "american_friends_service_committee_northeast_region": {
+  "ours": [
+   160,
+   83
+  ],
+  "status": "no website"
+ },
+ "arise_for_social_justice": {
+  "ours": [
+   160,
+   114
+  ],
+  "status": "no website"
+ },
+ "balanced_rock_investment_advisors": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "ben_hillman_and_company": {
+  "ours": [
+   160,
+   32
+  ],
+  "status": "no website"
+ },
+ "cape_downwinders": {
+  "ours": [
+   150,
+   160
+  ],
+  "site": "https://www.capedownwinders.net",
+  "candidates": []
+ },
+ "cero_cooperative": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.cero.coop/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://www.cero.coop/Images_Current/Home%20Page/Review%20Logos/DiSilva.png",
+    "size": [
+     512,
+     512
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://www.cero.coop/Images_Current/Home%20Page/Review%20Logos/Spaulding%20Hospital.jpg",
+    "size": [
+     620,
+     350
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "logo-img",
+    "url": "https://www.cero.coop/Images_Current/Home%20Page/Review%20Logos/democracy%20brewing.webp",
+    "size": [
+     523,
+     523
+    ]
+   }
+  ]
+ },
+ "charles_river_watershed_association": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.crwa.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://images.squarespace-cdn.com/content/v1/62f29bd77847013a6cd07cce/e613250e-d3cd-47f1-a9b0-bdb53f31c22e/Logo+for+website+%281%29.png?format=1500w",
+    "size": [
+     320,
+     100
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://images.squarespace-cdn.com/content/v1/62f29bd77847013a6cd07cce/81d4e7fd-40a0-4868-b722-d3ffdddcd1db/NAVY%2BWHITE_CRWA_60th+Anniversary+Logo-KO+%281%29.png",
+    "size": [
+     1040,
+     772
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "logo-img",
+    "url": "https://images.squarespace-cdn.com/content/v1/62f29bd77847013a6cd07cce/6e6aa92a-cc24-492d-8928-7e1a1e7ecb6c/MetroBoston+Partnership+Logo+White+edits.png",
+    "size": [
+     547,
+     493
+    ]
+   }
+  ]
+ },
+ "citizens_awareness_network": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.nukebusters.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://www.nukebusters.org/images/CCDSE Logo-500x121-1.jpg",
+    "size": [
+     500,
+     121
+    ]
+   }
+  ]
+ },
+ "the_climate_reality_project_massachusetts_southcoast": {
+  "ours": [
+   160,
+   73
+  ],
+  "status": "site error: SSLError"
+ },
+ "the_climate_reality_project_boston_metro_chapter": {
+  "ours": [
+   160,
+   52
+  ],
+  "site": "https://www.climaterealityboston.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "og-image",
+    "url": "https://user-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_630,w_1200,f_auto,q_auto/2090010/309373_567452.png",
+    "size": [
+     307,
+     307
+    ]
+   }
+  ]
+ },
+ "community_labor_united": {
+  "ours": [
+   160,
+   120
+  ],
+  "site": "https://www.massclu.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://www.massclu.org/wp-content/uploads/2017/01/tumblr_ngntwcbkow1qeoy8vo1_1280-1.png",
+    "size": [
+     1280,
+     960
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://www.massclu.org/wp-content/uploads/2017/01/tumblr_ngntwcbkow1qeoy8vo3_1280-white-copy.png",
+    "size": [
+     1280,
+     960
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "logo-img",
+    "url": "https://www.massclu.org/wp-content/uploads/2024/10/gjc_environmental-justice_logo-4a.png",
+    "size": [
+     1394,
+     683
+    ]
+   }
+  ]
+ },
+ "concerned_citizens_of_franklin_county": {
+  "ours": [
+   160,
+   103
+  ],
+  "status": "no website"
+ },
+ "environmental_league_of_ma": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.environmentalleague.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "og-image",
+    "url": "https://www.environmentalleague.org/wp-content/uploads/2021/09/og-elm.png",
+    "size": [
+     1200,
+     630
+    ]
+   }
+  ]
+ },
+ "faith_science_alliance": {
+  "ours": [
+   160,
+   72
+  ],
+  "status": "site error: ConnectTimeout"
+ },
+ "fccpr_climate_crisis_task_force": {
+  "ours": [
+   160,
+   96
+  ],
+  "site": "https://fccpr.us/task-force/climate-crisis-task-force/",
+  "candidates": []
+ },
+ "first_parish_in_concord_environmental_team": {
+  "ours": [
+   160,
+   36
+  ],
+  "site": "https://firstparish.org/wp/justice/a-green-sanctuary/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://firstparish.org/wp/wp-content/themes/uua-congregation/assets/images/uua_logo.png",
+    "size": [
+     467,
+     227
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://firstparish.org/wp/wp-content/themes/uua-congregation/assets/images/logo-welcoming-congregation.png",
+    "size": [
+     768,
+     606
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "logo-img",
+    "url": "https://firstparish.org/wp/wp-content/themes/uua-congregation/assets/images/logo-green-sanctuary.png",
+    "size": [
+     400,
+     534
+    ]
+   }
+  ]
+ },
+ "greater_boston_physicians_for_social_responsibility": {
+  "ours": [
+   160,
+   30
+  ],
+  "site": "https://gbpsr.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://gbpsr.org/wp-content/uploads/sites/3/2023/02/greater-boston-psr-logo.jpg",
+    "size": [
+     504,
+     97
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://gbpsr.org/wp-content/uploads/sites/3/2022/08/gbpsr-logo.jpg",
+    "size": [
+     600,
+     275
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "logo-img",
+    "url": "https://gbpsr.org/wp-content/uploads/sites/3/2023/01/GBSPR-globe_logo_detailed-1.jpg",
+    "size": [
+     600,
+     289
+    ]
+   }
+  ]
+ },
+ "green_cambridge": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.greencambridge.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://images.squarespace-cdn.com/content/v1/62c5ae3de7d57b59fec8a09e/a714ddf8-f805-4db8-a95d-e114cead389b/greencambridgelogo.png?format=1500w",
+    "size": [
+     281,
+     159
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://images.squarespace-cdn.com/content/v1/62c5ae3de7d57b59fec8a09e/c4e74431-2095-4ccc-a43d-cac616db7b9b/greencambridgelogo.png?format=1500w",
+    "size": [
+     281,
+     159
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "og-image",
+    "url": "http://static1.squarespace.com/static/62c5ae3de7d57b59fec8a09e/t/62c5aec56da93962390e9844/1657122501611/greencambridgelogo.png?format=1500w",
+    "size": [
+     281,
+     159
+    ]
+   }
+  ]
+ },
+ "green_energy_consumers_alliance": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.greenenergyconsumers.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "icon-0",
+    "url": "https://www.greenenergyconsumers.org/themes/ecane/favicon.ico",
+    "size": [
+     256,
+     256
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "og-image",
+    "url": "https://www.greenenergyconsumers.org/sites/default/files/images/wind_HolyNameWorcester_1.jpg",
+    "size": [
+     1192,
+     642
+    ]
+   }
+  ]
+ },
+ "green_newton": {
+  "ours": [
+   159,
+   132
+  ],
+  "site": "https://greennewton.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://greennewton.org/wp-content/uploads/2025/10/Green-Newton-Logo-Header.png",
+    "size": [
+     285,
+     70
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://greennewton.org/wp-content/uploads/2025/10/Green-Newton-Logo-Footer.png",
+    "size": [
+     305,
+     56
+    ]
+   }
+  ]
+ },
+ "islamic_society_of_boston_cultural_center": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://isbcc.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://isbcc.org/wp-content/uploads/2021/07/ISB-Logo-2021-v.2.png",
+    "size": [
+     2541,
+     493
+    ]
+   }
+  ]
+ },
+ "kearsarge_energy": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.kearsargeenergy.com/",
+  "candidates": []
+ },
+ "longmeadow_pipeline_awareness_group": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.facebook.com/LongmeadowPipelineAwarenessGroup/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "og-image",
+    "url": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.30808-1/352568222_1325730328290034_3209062362752963198_n.jpg?stp=dst-jpg_tt6&cstp=mx810x810&ctp=s720x720&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=3ab345&_nc_ohc=IDgNubyZPVQQ7kNvwE25P3F&_nc_oc=AdprHQkDqOOjKhDCwFwf7jEZBROT-TwVXiVaameuV9bsAmpMF4zVnq4O2zNKdPxUwww&_nc_zt=24&_nc_ht=scontent-iad6-1.xx&_nc_gid=ZqttkgpEpG2y-YBto_1-rQ&_nc_ss=7b30f&oh=00_AQXFZxU51IX0gak-vcCB2QDzX9ab6w1I68ADmDy0J2EJWg&oe=6B1BBD1F",
+    "size": [
+     720,
+     720
+    ]
+   }
+  ]
+ },
+ "massachusetts_peace_action": {
+  "ours": [
+   160,
+   30
+  ],
+  "site": "https://masspeaceaction.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://masspeaceaction.org/magazine-v2/wp-content/uploads/2026/07/email-header-blue-no-bg.png",
+    "size": [
+     1500,
+     401
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://masspeaceaction.org/wp-content/uploads/2013/08/B4ASimpleLogo.jpg",
+    "size": [
+     326,
+     53
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "logo-img",
+    "url": "https://masspeaceaction.org/wp-content/uploads/2013/07/cnwfw_logo-300x153.jpg",
+    "size": [
+     300,
+     153
+    ]
+   }
+  ]
+ },
+ "mount_grace_land_conservation_trust": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.mountgrace.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://www.mountgrace.org/_assets/90f0f17375ff54ccc7e56d67fc18213b/Images/logo-mountgrace.svg?1796577009",
+    "size": [
+     400,
+     89
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://www.mountgrace.org/fileadmin/files/Logos/logo-accredited-seal-white.png?a083044f11cf3b106ded52a9f8894544104fe493",
+    "size": [
+     300,
+     272
+    ]
+   }
+  ]
+ },
+ "no_fracked_gas_in_mass": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://nofrackedgasinmass.com/",
+  "candidates": []
+ },
+ "passive_house_massachusetts": {
+  "ours": [
+   160,
+   154
+  ],
+  "site": "https://phmass.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://phmass.org/wp-content/uploads/2026/09/website_logo.png",
+    "size": [
+     300,
+     66
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "og-image",
+    "url": "https://s0.wp.com/_si/?t=eyJpbWciOiJodHRwczpcL1wvaTAud3AuY29tXC9waG1hc3Mub3JnXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDI0XC8xMFwvcGhtYXNzX2xvZ28ucG5nP2ZpdD0xNzgyJTJDMzc3JnNzbD0xIiwidHh0IjoiUGFzc2l2ZSBIb3VzZSBNYXNzYWNodXNldHRzIiwidGVtcGxhdGUiOiJlZGdlIiwiZm9udCI6IiIsImJsb2dfaWQiOjIzNzM0NjQwNn0.iGWUjy9ee27Bfst5LShNa6SAFw1WEoyE3kgrjyILfPoMQ",
+    "size": [
+     1200,
+     630
+    ]
+   }
+  ]
+ },
+ "pilgrim_coalition": {
+  "ours": [
+   160,
+   160
+  ],
+  "status": "no website"
+ },
+ "pilgrim_watch": {
+  "ours": [
+   160,
+   21
+  ],
+  "site": "https://www.pilgrimwatch.org/",
+  "candidates": []
+ },
+ "quincy_climate_action_network": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://quincycan.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://quincycan.files.wordpress.com/2020/01/gecalogo.png",
+    "size": [
+     323,
+     119
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://quincycan.org/wp-content/uploads/2012/12/quincycan_logo_250px.jpg",
+    "size": [
+     250,
+     104
+    ]
+   }
+  ]
+ },
+ "resonant_energy": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.resonant.energy/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://images.squarespace-cdn.com/content/v1/56fbfd2d37013b142d331d72/1500927478729-Z0V8SX4DQTPDMRY2D0TX/RE_Logo_MdText_Yellow_crop-01.png?format=1500w",
+    "size": [
+     816,
+     276
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://images.squarespace-cdn.com/content/v1/56fbfd2d37013b142d331d72/0173284f-5eb4-4e47-9945-e873844ea9b2/B-Corp-Logo-Black-RGB.png",
+    "size": [
+     404,
+     680
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "logo-img",
+    "url": "https://images.squarespace-cdn.com/content/v1/56fbfd2d37013b142d331d72/1591992523833-OB85O6JKQ8LTD3TLRDF8/web+footer+logo+6.png",
+    "size": [
+     1851,
+     658
+    ]
+   }
+  ]
+ },
+ "restore_the_north_woods": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://www.restore.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://images.squarespace-cdn.com/content/v1/5a230104914e6b1c9b2dfddb/1533057900215-C1NCB4VSUECDGN1KR62T/R+logo+stacked+text+black+header+match+copy.jpg?format=1500w",
+    "size": [
+     1500,
+     306
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "og-image",
+    "url": "http://static1.squarespace.com/static/5a230104914e6b1c9b2dfddb/t/5af9aca41ae6cfd839f65996/1526312102121/RESTORE+logo+sq+color+notext+crop+2013+copy.jpg?format=1500w",
+    "size": [
+     530,
+     530
+    ]
+   }
+  ]
+ },
+ "solar_design_associates": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://solardesign.com/",
+  "candidates": []
+ },
+ "south_coast_neighbors_united": {
+  "ours": [
+   125,
+   126
+  ],
+  "site": "https://actionnetwork.org/groups/south-coast-neighbors-united",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "icon-0",
+    "url": "https://actionnetwork.org/images/favicon.png",
+    "size": [
+     1200,
+     1200
+    ]
+   }
+  ]
+ },
+ "citizens_climate_lobby": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://citizensclimatelobby.org/about-ccl/chapters/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "http://citizensclimatelobby.org/wp-content/themes/twentytwentyfive-child/assets/img/logo.png",
+    "size": [
+     1351,
+     175
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "http://citizensclimatelobby.org/wp-content/themes/twentytwentyfive-child/assets/brand/ccl-cce-horizontal-white.png",
+    "size": [
+     1086,
+     159
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "og-image",
+    "url": "https://citizensclimatelobby.org/wp-content/uploads/2026/09/o2dmdevwmf0.jpg",
+    "size": [
+     1280,
+     720
+    ]
+   }
+  ]
+ },
+ "citizens_climate_lobby_boston": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://citizensclimatelobby.org/chapters/MA_Boston/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://citizensclimatelobby.org/wp-content/themes/twentytwentyfive-child/assets/img/logo.png",
+    "size": [
+     1351,
+     175
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://citizensclimatelobby.org/wp-content/themes/twentytwentyfive-child/assets/brand/ccl-cce-horizontal-white.png",
+    "size": [
+     1086,
+     159
+    ]
+   }
+  ]
+ },
+ "citizens_climate_lobby_south_shore_cape_and_islands": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://citizensclimatelobby.org/chapters/MA_South_Shore/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://citizensclimatelobby.org/wp-content/themes/twentytwentyfive-child/assets/img/logo.png",
+    "size": [
+     1351,
+     175
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://citizensclimatelobby.org/wp-content/themes/twentytwentyfive-child/assets/brand/ccl-cce-horizontal-white.png",
+    "size": [
+     1086,
+     159
+    ]
+   }
+  ]
+ },
+ "citizens_climate_lobby_north_shore_chapter": {
+  "ours": [
+   160,
+   160
+  ],
+  "site": "https://citizensclimatelobby.org/chapters/MA_Northshore/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://citizensclimatelobby.org/wp-content/themes/twentytwentyfive-child/assets/img/logo.png",
+    "size": [
+     1351,
+     175
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "logo-img",
+    "url": "https://citizensclimatelobby.org/wp-content/themes/twentytwentyfive-child/assets/brand/ccl-cce-horizontal-white.png",
+    "size": [
+     1086,
+     159
+    ]
+   }
+  ]
+ },
+ "sustainable_business_network_of_massachusetts": {
+  "ours": [
+   100,
+   104
+  ],
+  "site": "https://www.sbnmass.org/",
+  "candidates": [
+   {
+    "n": 1,
+    "kind": "logo-img",
+    "url": "https://images.squarespace-cdn.com/content/v1/5faab8eb29e0595fb9fbd867/4dc6b828-c009-454b-bc10-688686c06d02/Vanguard+Renewables+NEW+logo.png",
+    "size": [
+     2500,
+     623
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "og-image",
+    "url": "http://static1.squarespace.com/static/5faab8eb29e0595fb9fbd867/t/60008e99f8fd0849449b9930/1610733802633/Social-Sharing.jpg?format=1500w",
+    "size": [
+     600,
+     263
+    ]
+   }
+  ]
+ }
+}
