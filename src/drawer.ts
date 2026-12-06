@@ -259,7 +259,8 @@ export function createDrawer(
       } else if (activeTab === "about") {
         renderOrgAbout(body, o);
         // Connections live at the end of About (they used to be a fifth tab that wrapped the tab row).
-        body.appendChild(h("div", { class: "section-label" }, "Connections"));
+        // Dec 6 (Nathan): "you can take out the "connections" header in the org detail view-- it's unnecessary".
+        // Its own lists (Coalitions, Works with) keep their headings.
         renderCoalitionList(body, o);
         body.appendChild(h("div", { class: "section-label" }, "Suggested connections"));
         renderSuggestions(body, o);

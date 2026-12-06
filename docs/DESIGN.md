@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-06: No "Connections" header in a group's details
+
+Nathan: "you can take out the "connections" header in the org detail view-- it's unnecessary".
+
+Live: a group's About tab goes straight from its details to "Coalitions" and "Works with", with no "Connections" heading above them.
+
 ## 2026-12-06: Group view and menu wording
 
 Nathan: "no need to have a "don't zoom on click" button, and don't say that "public thinking will show here" line"; "it should say " back to full map" not "back to network""; "it should say "geographic map" on the menu".
