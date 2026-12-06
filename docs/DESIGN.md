@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## Rule: every mockup has a submit button (2026-12-06)
+
+Nathan, after picking the Make mockup's defaults: "I didn't see a submit button to submit those options on the mockup". Then: "I don't care about that mockup, I just want it in future ones."
+
+- Every new mockup gets a send/submit panel, so he can send his picks from the mockup itself.
+
 ## Rule: never remove an open mockup decision (2026-12-06)
 
 Nathan, after the Menu and Tutorial decisions replaced the open Labels 1-4 decisions in the Improvements mockup: "why would you replace it when we hadn't resolved the decisions??  I need urgent universal instructions so this never happens again". Then: "please add back decisions that haven't been made yet (to my knowledge, just the label spacing".
@@ -21,7 +27,9 @@ Built: the top bar's Contact us glides down to the About page's Contact us secti
 
 Nathan: "can you update the guide page to be at /make-your-own and also update the content?" Then: "just bring it up to date, make it clearer, and slightly improve the tone towards what we have in the review page"
 
-Built: the guide is at /make-your-own, and the old /guide.html link forwards there. The new content waits on his picks in the Make mockup (Make 1 to 4).
+Built: the guide is at /make-your-own, and the old /guide.html link forwards there.
+
+Nathan picked the defaults in the Make mockup: "and I choose the default choices for the make your own map section". Built with Make 1C (the site's top bar and the map's dark colors, like the About page), Make 2B (title "Make your own map"), Make 3B (Sign in with Google as an optional last step) and Make 4B (a "Done when:" line at the end of each step).
 
 ## 2026-12-06: Sign-in panel
 
