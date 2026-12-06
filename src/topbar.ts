@@ -3,6 +3,9 @@ import { h } from "./dom";
 import { accountButton } from "./auth";
 import { currentMap, MAPS, switchMap, type MapId } from "./maps";
 
+/** The heading over About, Contact us and Accessibility in the folded menu (Dec 6: Nathan asked for a suggestion). */
+const INFO_HEAD = "Info";
+
 export type TopTab = "map" | "geo" | "orgs" | "events" | "projects" | "actions" | "topics";
 
 export interface TopbarCallbacks {
@@ -138,11 +141,14 @@ export function createTopbar(
   document.addEventListener("click", (e) => { if (!nav.contains(e.target as Node)) setOpen(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 
+  // Dec 6 (Nathan): the folded menu has a header for each of its three sections: "maps, directories", and one for
+  // About, Contact us and Accessibility. On wide screens each header is a thin divider.
+  nav.appendChild(h("div", { class: "tab-group-head tab-group-first", role: "presentation" }, "Maps"));
   let dirHead = false;
   for (const t of tabs) {
     if (t.group === "dir" && !dirHead) {
       dirHead = true;
-      nav.appendChild(h("div", { class: "tab-group-head", role: "presentation" }, "Directories: lists you can search"));
+      nav.appendChild(h("div", { class: "tab-group-head", role: "presentation" }, "Directories"));
     }
     const btn = h(
       "button",
@@ -168,17 +174,52 @@ export function createTopbar(
   }
   // Dec 2: the About page (about.html, linked as /about since Dec 3 so the address has no .html; the old link still works: who makes the map, its story, how to get involved, contact form). A plain link,
   // last in the bar and in the phone menu, styled like the other pages. Only the Massachusetts map has one.
+  const a11y = accessibilityButton();
   if (currentMap.id === "ma") {
+    nav.appendChild(h("div", { class: "tab-group-head", role: "presentation" }, INFO_HEAD));
     const hint = "Who makes the map, its story, and how to get involved";
     nav.appendChild(h("a", { class: "tab tab-about", href: "about", title: hint },
       h("span", { class: "tab-label" }, "About"), h("span", { class: "tab-hint" }, hint)));
+    // Dec 6 (Nathan): "a contact us section to the right of the 'about us' section" (in place of the chat bubble);
+    // it opens the About page's Contact us form.
+    const cHint = "Questions, ideas, or help with your group's listing";
+    nav.appendChild(h("a", { class: "tab tab-contact", href: "about#contact", title: cHint },
+      h("span", { class: "tab-label" }, "Contact us"), h("span", { class: "tab-hint" }, cHint)));
   }
+  // In the folded menu, Accessibility is the last item; it opens the same panel as the button in the bar.
+  const a11yItem = h("button", { class: "tab tab-a11y", type: "button", title: "Large print, reduce motion" },
+    h("span", { class: "tab-label" }, "Accessibility"), h("span", { class: "tab-hint" }, "Large print, reduce motion"));
+  a11yItem.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setOpen(false);
+    (a11y.querySelector(".a11y-btn") as HTMLElement | null)?.click();
+  });
+  nav.appendChild(a11yItem);
   // (No "Switch map…" item: the other maps stay a quiet extra, reached by long-pressing or right-clicking the title.)
   bar.appendChild(nav);
-  bar.appendChild(accessibilityButton());
+  bar.appendChild(a11y);
+  bar.appendChild(menuBtn);
+  // Dec 6 (Nathan): "the profile icon should be to the right of the dropdown menu".
   // Sign in (point people): only the map with its own sheet + forms takes submissions
   if (currentMap.editable) bar.appendChild(accountButton());
-  bar.appendChild(menuBtn);
+
+  // Dec 6 (Nathan): "the dropdown should show when there's not enough horizontal space for all the menu items".
+  // The bar folds its pages into the menu when they don't fit, and unfolds once there's room for all of them again.
+  let needed = 0;
+  const fit = () => {
+    if (!bar.classList.contains("fold")) {
+      if (bar.scrollWidth > bar.clientWidth + 1) { needed = bar.scrollWidth; bar.classList.add("fold"); }
+    } else if (bar.clientWidth >= needed) {
+      bar.classList.remove("fold");
+      setOpen(false);
+      if (bar.scrollWidth > bar.clientWidth + 1) { needed = bar.scrollWidth; bar.classList.add("fold"); }
+    }
+  };
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(bar);
+  window.addEventListener("resize", fit);
+  fit();
+  requestAnimationFrame(fit);
+  document.fonts?.ready.then(fit).catch(() => {});
 
   return {
     setActive(tab) {

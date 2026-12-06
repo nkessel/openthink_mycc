@@ -41,6 +41,8 @@ export function setupSidebarToggle(view: HTMLElement, aside: HTMLElement, graphA
     }
     // The graph re-centers on window resize; its width changed on desktop.
     requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+    // and once more when the slide has finished (Dec 6: the panel now slides open and shut)
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 320);
   };
   hideBtn.addEventListener("click", () => set(true, true));
   showBtn.addEventListener("click", () => set(false, true));
@@ -172,23 +174,80 @@ export function createMapLegend(
   orgLinks?: { box: HTMLInputElement; count: number },
   money = false,
 ): HTMLElement {
-  // Open on wide screens; folded on phones, where it would cover a third of the map.
-  const startOpen = !window.matchMedia("(max-width: 720px)").matches;
+  // Dec 6 (team picks in the meeting notes, Legend 1B): folded on every screen until someone opens it.
+  const startOpen = false;
   const legend = h("div", { class: startOpen ? "map-legend open" : "map-legend" });
-  // While open, the title row carries a visible "Hide" pill (Nov 12: the small arrow alone wasn't a clear way out).
-  const head = h("button", { class: "map-legend-head", type: "button", "aria-expanded": String(startOpen) },
-    h("span", { class: "map-legend-title" }, "Legend"),
-    // Dec 2: a caret like the other folds (Nathan: "should have a carat not an X"); Dec 3: it points left
-    // ("I think it makes more sense if the legend hide carat points to the left").
-    h("span", { class: "map-legend-close", "aria-hidden": "true" }, "\u25C2 Hide"));
-  const label = (open: boolean) => head.setAttribute("aria-label", open ? "Hide the legend" : "Show the legend");
+  // Dec 6 (Nathan): "I like the blue legend button, that can turn grey when opened (since the open full settings is in
+  // blue there). let's have it hide downward and be draggable along the bottom, and have it say 'map legend'".
+  const head = h("button", { class: "map-legend-head", type: "button", "aria-expanded": String(startOpen), title: "Tap to open or close · drag along the bottom to move it" },
+    h("span", { class: "map-legend-title" }, "Map legend"),
+    h("span", { class: "map-legend-close", "aria-hidden": "true" }, "\u25BE Hide"));
+  const label = (open: boolean) => head.setAttribute("aria-label", open ? "Hide the map legend" : "Show the map legend");
   label(startOpen);
-  head.addEventListener("click", () => {
-    const open = !legend.classList.contains("open");
+  const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("low-power");
+  /** Open or fold with a short grow / shrink, anchored at the bottom, so it rises from and sinks back into its spot. */
+  const setOpen = (open: boolean) => {
+    const before = legend.getBoundingClientRect();
     legend.classList.toggle("open", open);
     head.setAttribute("aria-expanded", String(open));
     label(open);
+    keepInside();
+    if (calm() || !legend.animate) return;
+    const after = legend.getBoundingClientRect();
+    legend.getAnimations().forEach((a) => a.cancel());
+    legend.animate(
+      [{ width: `${before.width}px`, height: `${before.height}px` }, { width: `${after.width}px`, height: `${after.height}px` }],
+      { duration: open ? 260 : 220, easing: "cubic-bezier(.2,.9,.3,1)" },
+    );
+  };
+  // Drag the legend left or right along the bottom of the map; it stays where it's put on this device.
+  const X_KEY = "openthink.legendX";
+  let fracX: number | null = null;
+  try { const v = localStorage.getItem(X_KEY); if (v !== null && isFinite(+v)) fracX = +v; } catch { /* private mode */ }
+  function keepInside() {
+    const box = legend.offsetParent as HTMLElement | null;
+    if (!box || fracX === null) { legend.style.left = ""; return; }
+    const room = box.clientWidth - legend.offsetWidth - 12;
+    legend.style.left = `${Math.round(Math.max(12, Math.min(room, fracX * box.clientWidth)))}px`;
+  }
+  let drag: { id: number; x0: number; left: number; moved: boolean } | null = null;
+  let justDragged = false;
+  head.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    drag = { id: e.pointerId, x0: e.clientX, left: legend.offsetLeft, moved: false };
   });
+  head.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return;
+      drag.moved = true;
+      try { head.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+      legend.classList.add("dragging");
+    }
+    const box = legend.offsetParent as HTMLElement | null;
+    if (!box) return;
+    const left = Math.max(12, Math.min(box.clientWidth - legend.offsetWidth - 12, drag.left + dx));
+    legend.style.left = `${left}px`;
+    fracX = left / box.clientWidth;
+  });
+  const endDrag = (e: PointerEvent) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) {
+      justDragged = true;
+      legend.classList.remove("dragging");
+      try { if (fracX !== null) localStorage.setItem(X_KEY, String(fracX)); } catch { /* ignore */ }
+    }
+    drag = null;
+  };
+  head.addEventListener("pointerup", endDrag);
+  head.addEventListener("pointercancel", endDrag);
+  head.addEventListener("click", () => {
+    if (justDragged) { justDragged = false; return; } // a drag isn't a tap
+    setOpen(!legend.classList.contains("open"));
+  });
+  window.addEventListener("resize", keepInside);
+  requestAnimationFrame(keepInside);
   const row = (mark: HTMLElement, text: string) => h("div", { class: "row" }, mark, h("span", {}, text));
   legend.append(
     head,
