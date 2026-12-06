@@ -1,19 +1,16 @@
 /**
- * Climate Organization Map — forms + spreadsheet backend (this copy: see REGION below)
+ * Climate Organization Map — spreadsheet backend (this copy: see REGION below)
  * ---------------------------------------
  * Paste this whole file into the map's data Google Sheet:
  *   Extensions → Apps Script → replace Code.gs → Save.
- * Then reload the sheet and run  <map name> → Set up sheet + forms  once.
+ * Then reload the sheet and run  <map name> → Set up sheet  once.
  *
  * What it does
  *  - Loads the current map data from GitHub into the tabs (only if they're empty).
- *  - Builds four Google Forms linked to this sheet and shares them with the admins:
- *      1. Update your organization (incl. which orgs you work with, and how often)
- *      2. Add or edit an event
- *      3. Add or edit a project
- *      4. Send feedback
- *  - The three data forms require Google sign-in and record the verified email.
- *    A change is applied only if that email may edit that org/coalition (Editors tab);
+ *  - People add and update groups with the map's own forms (they sign in on the map; see SignIn.gs and Confirm.gs).
+ *    New maps get no Google Forms (Dec 6, Nathan: drop them "unless there's a reason to keep them").
+ *    A sheet that already has Google Forms (the MA map's older ones) keeps them working, and their menu items stay.
+ *  - A change is applied only if the signed-in email may edit that org/coalition (Editors tab);
  *    otherwise it waits in "Needs Review" and the admins get an email.
  *  - Every submission is recorded in Change Log (old → new values, who, and any flag).
  *  - Every question is optional except "which one is this about?", so point-people only
@@ -266,7 +263,7 @@ var COLS = {
 var START_TEXT = [
   [REGION.title + ' data', ''],
   ['', ''],
-  ['This spreadsheet is the source of truth for the ' + REGION.title + '. The forms write into it; the site reads from it.', ''],
+  ['This spreadsheet is the source of truth for the ' + REGION.title + '. The map\'s forms write into it; the site reads from it.', ''],
   ['', ''],
   ['Tabs', ''],
   ['Coalitions / Organizations / Projects / Events / Actions', 'The map data. Safe to edit by hand. Lists are comma-separated ids or tags.'],
@@ -281,34 +278,39 @@ var START_TEXT = [
   ['hidden', 'Put TRUE to take something off the map without deleting it (the forms\' "remove" option does this).'],
   ['Scores', 'ej_focus, grassroots, policy_expertise, in_building and coalition_weights are set by the core team; no form changes them.'],
   ['Private info', 'Editors, Needs Review, Feedback and Change Log hold emails. They are never published.'],
-  ['', ''],
-  ['Form links', ''],
 ];
 
 // ---------------------------------------------------------------- menu
 function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu(REGION.title)
-    .addItem('Set up sheet + forms (run once)', 'setUp')
-    .addItem('Replace projects, events and actions from the repo', 'replaceActivityFromRepo')
-    .addItem('Refresh form dropdowns', 'refreshDropdowns')
-    .addItem('Switch forms to typed answers (orgs + topics)', 'typeAnswersOnForms')
-    .addItem('Show form + data links', 'showLinks')
-    .addItem('Fill in missing details (logos, websites, descriptions) from GitHub', 'fillLogosFromGitHub')
-    .addItem('Use Wikipedia-based topics on the forms (Turibius)', 'useWikiTopicsOnForms')
-    .addItem('Go back to group-based topics on the forms', 'useGroupTopicsOnForms')
-    .addItem('Add reviewed aliases from Unmatched Input (monthly topic review)', 'addReviewedAliases')
-    .addItem('Add connections from the Organization Info Form (reviewed list on GitHub)', 'importReviewedConnections')
-    .addItem('Fill in social media links found on groups\' websites (only where empty)', 'fillSocialLinksFromWebsiteCheck')
-    .addItem('Update the forms (feedback areas, mission statement, next-step links)', 'updateForms')
-    .addItem('Make key questions required (online?, free food, who can come, help wanted)', 'requireKeyQuestions')
-    .addItem('Re-check event and project pins (wrong town or outside ' + REGION.stateName + ')', 'fixPinsOutsideMa')
-    .addItem('Apply the source check (hide events, projects and actions with no page that names them)', 'applySourceCheck')
-    .addItem('Link the social justice spreadsheet', 'linkSocialJusticeSheet')
-    .addItem('Make confirmation links (one private link per group and coalition)', 'makeConfirmationLinks')
-    .addItem('Update confirmation link addresses (new page address, coalitions)', 'updateConfirmationLinkAddresses')
-    .addItem('Set each group\'s "last updated" date from the Change Log (run once)', 'backfillGroupDates')
-    .addToUi();
+  var forms = hasGoogleForms_();
+  // Menu items for Google Forms only show on a sheet that still has them (new maps don't build any, Dec 6).
+  var menu = SpreadsheetApp.getUi().createMenu(REGION.title);
+  var add = function (label, fn, formsOnly) { if (!formsOnly || forms) menu.addItem(label, fn); };
+  add('Set up sheet (run once)', 'setUp');
+  add('Replace projects, events and actions from the repo', 'replaceActivityFromRepo');
+  add('Refresh form dropdowns', 'refreshDropdowns', true);
+  add('Switch forms to typed answers (orgs + topics)', 'typeAnswersOnForms', true);
+  add(forms ? 'Show form + data links' : 'Show the live data link', 'showLinks');
+  add('Fill in missing details (logos, websites, descriptions) from GitHub', 'fillLogosFromGitHub');
+  add('Use Wikipedia-based topics on the forms (Turibius)', 'useWikiTopicsOnForms');
+  add('Go back to group-based topics on the forms', 'useGroupTopicsOnForms');
+  add('Add reviewed aliases from Unmatched Input (monthly topic review)', 'addReviewedAliases');
+  add('Add connections from the Organization Info Form (reviewed list on GitHub)', 'importReviewedConnections');
+  add('Fill in social media links found on groups\' websites (only where empty)', 'fillSocialLinksFromWebsiteCheck');
+  add('Update the forms (feedback areas, mission statement, next-step links)', 'updateForms', true);
+  add('Make key questions required (online?, free food, who can come, help wanted)', 'requireKeyQuestions', true);
+  add('Re-check event and project pins (wrong town or outside ' + REGION.stateName + ')', 'fixPinsOutsideMa');
+  add('Apply the source check (hide events, projects and actions with no page that names them)', 'applySourceCheck');
+  add('Link the social justice spreadsheet', 'linkSocialJusticeSheet');
+  add('Make confirmation links (one private link per group and coalition)', 'makeConfirmationLinks');
+  add('Update confirmation link addresses (new page address, coalitions)', 'updateConfirmationLinkAddresses');
+  add('Set each group\'s "last updated" date from the Change Log (run once)', 'backfillGroupDates');
+  menu.addToUi();
+}
+
+/** True when this sheet still has Google Forms from before Dec 6 (the MA map's older forms). New maps don't build any. */
+function hasGoogleForms_() {
+  try { return !!PropertiesService.getScriptProperties().getProperty('FORM_ORG'); } catch (e) { return false; }
 }
 
 // ---------------------------------------------------------------- social justice spreadsheet
@@ -836,7 +838,10 @@ function setUp() {
   PropertiesService.getScriptProperties().setProperty('SHEET_ID', ss.getId());
   var loaded = seedSheet_(ss);
   ensureTrigger_('onReviewEdit', function () { ScriptApp.newTrigger('onReviewEdit').forSpreadsheet(ss).onEdit().create(); });
-  buildForms(loaded);
+  // A sheet that already has Google Forms keeps them up to date; a new map builds none (Dec 6).
+  if (hasGoogleForms_()) { buildForms(loaded); return; }
+  SpreadsheetApp.getUi().alert((loaded === true ? 'Loaded the current map data into the tabs.\n\n' : '') +
+    'The sheet is set up. Next, deploy it as a web app (Deploy → New deployment → Web app) so the map can read it.');
 }
 
 function ensureTrigger_(handler, create) {
@@ -2816,10 +2821,10 @@ function siteFormConfig_() {
 }
 
 function showLinks() {
-  writeLinks_();
+  if (hasGoogleForms_()) writeLinks_();
   var url = '';
   try { url = ScriptApp.getService().getUrl() || ''; } catch (e) { /* not deployed yet */ }
-  SpreadsheetApp.getUi().alert('Form links (and the config for the site\'s + button) are on the Start Here tab.\n\n' +
+  SpreadsheetApp.getUi().alert((hasGoogleForms_() ? 'Form links are on the Start Here tab.\n\n' : '') +
     (url ? 'Live data URL: ' + url : 'Live data URL: not deployed yet (Deploy → New deployment → Web app).'));
 }
 

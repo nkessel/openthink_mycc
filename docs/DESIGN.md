@@ -351,3 +351,11 @@ Options are in the Doorway mockup. Load 2A, 3A and Sign 1A are picked; Load 1 an
 > "esp navigation buttons"
 
 - Hover info, where the detail view opens, and transitions for navigation buttons are in the Itemview mockup (pending).
+
+## 2026-12-06: No more Google Forms for new maps
+
+Asked whether form-building should come out of the sheet script and the forms out of the guide, Nathan said:
+
+> "unless there's a reason to keep them?"
+
+No reason turned up: the map no longer links any Google Form. So "Set up sheet (run once)" no longer builds Google Forms, and the guide doesn't mention them. A sheet that already has them (the MA sheet) keeps them working, and its form menu items stay.

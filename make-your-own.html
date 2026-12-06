@@ -65,7 +65,7 @@
 <header class="g-head">
   <div class="wrap">
     <h1 id="g-title">Start a Climate Organization Map for your region</h1>
-    <p class="lead">Want a map like the <a href="./">MA Climate Organization Map</a> for your state or region? We believe in moving forward together, that's why we made it 100% open-source and free to copy and improve. This guide takes you through it one step at a time, and you’ll end up with your own map, your own Google Sheet and forms, and your own point people.</p>
+    <p class="lead">Want a map like the <a href="./">MA Climate Organization Map</a> for your state or region? We believe in moving forward together, that's why we made it 100% open-source and free to copy and improve. This guide takes you through it one step at a time, and you’ll end up with your own map, your own Google Sheet, and your own point people.</p>
     <div class="tools" role="group" aria-label="Reading options">
       <button type="button" id="t-large" aria-pressed="false">Large print</button>
       <button type="button" id="t-space" aria-pressed="false">More spacing</button>
@@ -76,7 +76,7 @@
 <main class="wrap">
   <nav class="toc" aria-label="Steps">
     <strong>Steps</strong> <span class="toc-time">About an hour of work, plus some waiting at the end if you’d like a climateorgmap.earth address.</span>
-    <ol id="toc" start="0"><li><a href="#what">What you’ll be building</a></li><li><a href="#fork">Copy the code on GitHub</a></li><li><a href="#clean">Clear out Massachusetts and name your region</a></li><li><a href="#sheet">Set up the Google Sheet and forms</a></li><li><a href="#connect">Connect the map to your sheet</a></li><li><a href="#test">Try it out</a></li><li><a href="#domain">Get a climateorgmap.earth address</a></li><li><a href="#update">Get updates from the Massachusetts map</a></li><li><a href="#handover">Who owns what (plan a handover)</a></li><li><a href="#google">Optional: add Sign in with Google</a></li></ol>
+    <ol id="toc" start="0"><li><a href="#what">What you’ll be building</a></li><li><a href="#fork">Copy the code on GitHub</a></li><li><a href="#clean">Clear out Massachusetts and name your region</a></li><li><a href="#sheet">Set up the Google Sheet</a></li><li><a href="#connect">Connect the map to your sheet</a></li><li><a href="#test">Try it out</a></li><li><a href="#domain">Get a climateorgmap.earth address</a></li><li><a href="#update">Get updates from the Massachusetts map</a></li><li><a href="#handover">Who owns what (plan a handover)</a></li><li><a href="#google">Optional: add Sign in with Google</a></li></ol>
   </nav>
 
   <section>
@@ -128,8 +128,8 @@ node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
   <p>Run <code>npm run build</code> to check that nothing broke. Then open a pull request into <code>development_branch</code> on your copy and merge it.</p>
   <p class="done"><strong>Done when:</strong> <code>npm run build</code> finishes with no errors and your pull request is merged.</p>
   </section><section>
-  <h2 id="sheet">3. Set up the Google Sheet and forms</h2>
-  <p>The sheet is where your map’s information lives. Its script makes the forms and handles sign-in.</p>
+  <h2 id="sheet">3. Set up the Google Sheet</h2>
+  <p>The sheet is where your map’s information lives. Its script saves what people send through the map’s forms and handles sign-in.</p>
   <ol>
     <li>Make a new, blank Google Sheet and name it after your map (for example “WI Climate Organization Map data”).</li>
     <li>Open <strong>Extensions → Apps Script</strong>. Delete what’s in <code>Code.gs</code> and paste in your edited <code>apps-script/Code.gs</code>. Add two more files with <strong>+ → Script</strong>, named <code>SignIn</code> and <code>Confirm</code>, and paste in <code>apps-script/SignIn.gs</code> and <code>apps-script/Confirm.gs</code>. Press <strong>Save</strong>. You need all three: sign-in, the map’s forms and feedback all go through the last two.</li>
@@ -139,11 +139,11 @@ node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
         <li><code>CONFIRM_PAGE_URL</code>: your map’s address plus <code>confirm.html</code>. For now that’s <code>https://&lt;your-github-name&gt;.github.io/&lt;repo-name&gt;/confirm.html</code>. <span class="why">Why we ask: the sign-in links people get by email, and each group’s review page link, use this address. Without it, they open the Massachusetts map.</span></li>
       </ul>
     </li>
-    <li>Close Apps Script and reload the sheet. A menu with your map’s name appears. Choose <strong>Set up sheet + forms (run once)</strong> and allow the permissions Google asks for. It makes the tabs, builds the five forms, shares them with your admins and puts their links on the <strong>Start Here</strong> tab.</li>
+    <li>Close Apps Script and reload the sheet. A menu with your map’s name appears. Choose <strong>Set up sheet (run once)</strong> and allow the permissions Google asks for. It makes the tabs, starting with <strong>Start Here</strong>.</li>
     <li>Back in Apps Script, choose <strong>Deploy → New deployment</strong>, type <strong>Web app</strong>. Set <strong>Execute as</strong> to <strong>Me</strong> and <strong>Who has access</strong> to <strong>Anyone</strong>. Press <strong>Deploy</strong> and copy the web app URL. <span class="why">Why “Anyone”: the map reads its public data from this link. It never shares the private tabs.</span></li>
   </ol>
   <div class="note"><strong>When you change the script later:</strong> the web app keeps running the version it was deployed with. After you paste in a new version of any of the three files, go to <strong>Deploy → Manage deployments → ✏️ → Version: New version → Deploy</strong>. The link stays the same.</div>
-  <p class="done"><strong>Done when:</strong> the sheet has a Start Here tab with five form links, and you’ve copied the web app URL.</p>
+  <p class="done"><strong>Done when:</strong> the sheet has a Start Here tab, and you’ve copied the web app URL.</p>
   </section><section>
   <h2 id="connect">4. Connect the map to your sheet</h2>
   <p>Now tell the map where your sheet is. In one more pull request into <code>development_branch</code>:</p>
@@ -182,13 +182,12 @@ node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
   <ol>
     <li>On your copy’s GitHub page, press <strong>Sync fork → Update branch</strong> (for <code>development_branch</code>). Your own settings files may show conflicts: keep your values.</li>
     <li>If anything in <code>apps-script/</code> changed, paste the changed files into Apps Script again (keep your <code>REGION</code> block and <code>SEED_URL</code> in <code>Code.gs</code>), save, and deploy a new version (see the note in <a href="#sheet">step 3</a>).</li>
-    <li>In the sheet, run <strong>Update the forms</strong> from your map’s menu. It’s safe to run any time.</li>
   </ol>
   </section><section>
   <h2 id="handover">8. Who owns what (plan a handover)</h2>
   <p>A little planning now keeps your map running if someone moves on.</p>
   <ul>
-    <li>The sheet’s script and its web app <strong>run as the Google account that set them up</strong>. If that person leaves and their account is closed, the forms stop saving and the map stops updating. Use a shared team Google account if you can, or write down who will take over.</li>
+    <li>The sheet’s script and its web app <strong>run as the Google account that set them up</strong>. If that person leaves and their account is closed, the map’s forms stop saving and the map stops updating. Use a shared team Google account if you can, or write down who will take over.</li>
     <li>Your GitHub copy belongs to whoever made it. Please add a second person who can look after it (<strong>Settings → Collaborators</strong>).</li>
     <li>Keep the sheet shared only with your core team. Point people never need to open it: they sign in on the map.</li>
   </ul>
