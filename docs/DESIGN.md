@@ -2,6 +2,10 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-06: Sign in: no example email providers
+
+On the Sign in panel's line "Or get a login link by email (Yahoo, Hotmail, …)", Nathan: "don't give these outdated examples.  no need for example email providers". Live now: "Or get a login link by email".
+
 ## 2026-12-06: Aditya Prasad's contributor line shortened
 
 Nathan: "For Aditya in additional contributors, can you take the part out about teaching me, and just say that he helped rebuild the map in 2026 using Claude code". Live note now: "Helped rebuild the map in 2026 using Claude Code."
