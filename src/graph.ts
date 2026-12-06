@@ -343,6 +343,9 @@ export function createGraph(
 
   let currentZoomScale = 1;
   let currentTransform: d3.ZoomTransform = d3.zoomIdentity;
+  /** The view the map fits to (Reset view shows only once the map has moved away from it). Declared here, before the
+   *  first zoom event, which reads it. */
+  let homeT: d3.ZoomTransform | null = null;
   /** The view just before a group was opened, so closing it goes back there. */
   let beforeFocus: d3.ZoomTransform | null = null;
   function applyTextFade() {
@@ -1504,10 +1507,10 @@ export function createGraph(
   window.addEventListener("resize", () => setTimeout(ensureInView, 200));
 
   /** The whole-map view that "Reset view" goes back to; the button shows only while the map is somewhere else. */
-  let homeT: d3.ZoomTransform | null = null;
   function syncReset() {
+    if (!homeT) return; // before the map's first fit (zoom events can come while the map is still being built)
     let moved = !!focusId;
-    if (!moved && homeT) {
+    if (!moved) {
       const t = currentTransform, { w, h } = dimensions();
       moved = Math.abs(t.k / homeT.k - 1) > 0.04 || Math.abs(t.x - homeT.x) > w * 0.04 || Math.abs(t.y - homeT.y) > h * 0.04;
     }
