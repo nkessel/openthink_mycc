@@ -46,6 +46,7 @@ Access a new account needs (granted by Nathan; nothing was changed for this hand
 4. **Event descriptions**: 25 upcoming/recurring events rewritten from their own pages on Oct 29 (Change Log row). Broken link: passive_house_massachusetts_e3 (Green Building Showcase page is 404).
 
 ## Recent (newest first)
+- Dec 6: Sign in panel's email line reads "Or get a login link by email" (no example email providers), on Nathan's ask.
 - Dec 4: Nathan's project rules (meeting notes, outreach emails) added to `CLAUDE.md` under "Project rules", so every account reads them.
 - Dec 4: Open source popup uses Nathan's pick, Popup E ("Our code is free for anyone to see, use, and improve, so the map can grow with the people who use it."), plus the GitHub link.
 - Dec 4: About edits live: How we work wording (Nathan's words), "Free, public, and volunteer-run" with an open source popup and GitHub link, Contact us and How to get involved headers in the gradient, Send message centered, Our story header centered, coalitions before organizations in the numbers, Start a map line (Start 1A). "Open and transparent" keeps its title.

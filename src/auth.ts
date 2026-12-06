@@ -206,7 +206,8 @@ export function accountButton(): HTMLElement {
 
 /** Email field + Send button. With a form (`form()` returns its kind and answers), the form waits for the link. */
 export function emailBox(msg: HTMLElement, form: () => { kind: string; answers: Answers } | undefined, onSent?: () => void): HTMLElement {
-  const label = googleEnabled() ? "Or get a login link by email (Yahoo, Hotmail, …)" : "Get a login link by email";
+  // Dec 6 (Nathan): "don't give these outdated examples. no need for example email providers"
+  const label = googleEnabled() ? "Or get a login link by email" : "Get a login link by email";
   const input = h("input", { type: "email", class: "acct-input", placeholder: "you@example.org", autocomplete: "email", "aria-label": "Your email" }) as HTMLInputElement;
   const send = h("button", { type: "button", class: "acct-send" }, "Send") as HTMLButtonElement;
   const go = async () => {
