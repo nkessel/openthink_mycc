@@ -1,5 +1,8 @@
 import "./styles.css";
 import { displayControls, initDisplay, largePrint, onDisplayChange } from "./display";
+import { initCrashNotes } from "./crashnotes";
+
+initCrashNotes(); // Dec 6: only with ?debug=1, for the iPhone group-tap crash
 
 initDisplay();
 import type { Action, CoalitionEvent, DataFile, GraphNode, Project, Thought } from "./types";
