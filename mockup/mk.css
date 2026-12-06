@@ -1,0 +1,68 @@
+/* Mockup only: the review panel and the options it switches. Not part of the About page. */
+#mk{position:fixed;z-index:1100;right:12px;top:64px;bottom:96px;width:340px;display:flex;flex-direction:column;background:var(--bg-elev,#15151c);color:var(--text,#e5e7eb);border:1px solid #f59e0b;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);font:13px/1.5 var(--font,system-ui,sans-serif);transition:transform .32s cubic-bezier(.2,.9,.3,1),opacity .24s ease}
+#mk.shut{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}
+#mk-pill{position:fixed;z-index:1100;right:12px;top:64px;appearance:none;border:1px solid #f59e0b;background:var(--bg-elev,#15151c);color:#fbbf24;font:600 13px/1 var(--font,system-ui,sans-serif);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:opacity .2s ease}
+#mk-pill[hidden]{display:none}
+.mk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--border,#2a2a36)}
+.mk-title{font-weight:700;font-size:14px;color:#fbbf24}
+.mk-x{appearance:none;border:none;background:none;color:var(--text-dim,#9ca3af);font:inherit;font-weight:600;cursor:pointer;min-height:36px;padding:0 6px}
+.mk-scroll{overflow-y:auto;padding:4px 14px 16px;overscroll-behavior:contain}
+.mk-intro{margin:10px 0 4px;color:var(--text-dim,#9ca3af)}
+.mk-topic{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border,#2a2a36)}
+.mk-topic:first-of-type{border-top:none;padding-top:4px}
+.mk-topic h2{margin:0 0 4px;font-size:15px;font-weight:700}
+.mk-quote{margin:0 0 8px;color:var(--text-dim,#9ca3af);font-style:italic}
+.mk-dec{margin:10px 0 0;padding:10px 10px 8px;border-radius:10px;background:var(--bg,#0a0a0f);scroll-margin-top:12px;transition:box-shadow .4s ease}
+.mk-dec.flash{box-shadow:0 0 0 2px #f59e0b}
+.mk-dec h3{margin:0 0 6px;font-size:13px;font-weight:700}
+.mk-opt{display:grid;grid-template-columns:18px 1fr;gap:2px 8px;align-items:start;padding:7px 4px;border-radius:8px;cursor:pointer}
+.mk-opt:hover{background:rgba(255,255,255,.04)}
+.mk-opt input{margin:3px 0 0;accent-color:#f59e0b}
+.mk-opt code{font:700 12.5px/1.4 inherit;color:#fbbf24}
+.mk-opt span{grid-column:2;color:var(--text,#e5e7eb)}
+.mk-pick{margin:6px 4px 2px;color:var(--accent-green,#34d399);font-weight:600}
+.mk-try{appearance:none;margin:8px 4px 2px;border:1px solid var(--border,#2a2a36);background:var(--bg-elev,#15151c);color:var(--accent,#38bdf8);font:inherit;font-weight:600;border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer}
+.mk-seg{display:flex;gap:6px;margin:6px 4px 0;flex-wrap:wrap;align-items:center;color:var(--text-dim,#9ca3af)}
+.mk-seg button{appearance:none;border:1px solid var(--border,#2a2a36);background:none;color:var(--text,#e5e7eb);font:inherit;border-radius:999px;padding:0 12px;min-height:32px;cursor:pointer}
+.mk-seg button.on{border-color:#f59e0b;color:#fbbf24}
+.mk-seg[hidden]{display:none}
+.mk-list{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.mk-small{margin:6px 4px 0;color:var(--text-dim,#9ca3af)}
+.mk-scroll a{color:var(--accent,#38bdf8)}
+.mk-done{color:var(--accent-green,#34d399);font-weight:600}
+/* while the + menu is open, the notes step aside */
+body.mk-fab #mk{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}
+body.mk-fab #mk-pill{opacity:0;pointer-events:none}
+@media (min-width:721px){ body.mk-open .acct-panel{right:364px} }
+/* phones: a sheet from the bottom, and a small pill under the top bar when hidden */
+@media (max-width:720px){
+  #mk{left:0;right:0;top:auto;bottom:0;width:auto;max-height:62vh;border-radius:16px 16px 0 0;border-bottom:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+  #mk.shut{transform:translateY(calc(100% + 24px))}
+  body.mk-fab #mk{transform:translateY(calc(100% + 24px))}
+  #mk-pill{right:auto;left:50%;transform:translateX(-50%);top:calc(var(--topbar-h,56px) + 8px)}
+}
+.mk-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.mk-row .mk-try{margin:0}
+.mk-send{margin:22px 0 4px;padding:12px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,.06);scroll-margin-top:12px}
+.mk-send h2{margin:0 0 6px;font-size:15px}
+.mk-picks{box-sizing:border-box;width:100%;margin:6px 0 0;padding:8px 10px;border-radius:8px;border:1px solid var(--border,#2a2a36);background:var(--bg,#0a0a0f);color:var(--text,#e5e7eb);font:600 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;user-select:all}
+.mk-note-in{box-sizing:border-box;width:100%;margin:8px 0 0;min-height:64px;padding:8px 10px;border-radius:8px;border:1px solid var(--border,#2a2a36);background:var(--bg,#0a0a0f);color:var(--text,#e5e7eb);font:inherit;font-size:16px;resize:vertical}
+.mk-sendbtn{appearance:none;margin:10px 0 0;border:none;border-radius:999px;min-height:40px;padding:0 18px;background:#f59e0b;color:#1a1204;font:inherit;font-weight:700;cursor:pointer}
+.mk-sendbtn[hidden]{display:none}
+.mk-sent{margin:6px 0 0;color:var(--accent-green,#34d399);font-weight:600;min-height:1.2em}
+.mk-nav{display:flex;flex-wrap:wrap;gap:4px 10px;margin:8px 0 0}
+/* this mockup: the notes sit on the left on computers, so the group details on the right stay in view */
+
+/* this mockup: on wide screens the page moves over so the notes don't cover the sketch */
+@media (min-width:1000px){body.mk-open{padding-right:364px}body{transition:padding-right .32s cubic-bezier(.2,.9,.3,1)}}
+#mk{top:72px;bottom:16px}
+/* Add 1B: the chooser that opens under the button */
+.mk-choose{display:grid;gap:6px;margin:12px 0 0;overflow:hidden;max-height:0;opacity:0;transition:max-height .32s cubic-bezier(.2,.9,.3,1),opacity .2s ease}
+.mk-choose.on{max-height:320px;opacity:1}
+.mk-choose a{display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px;box-sizing:border-box;justify-content:center}
+.mk-choose a:hover,.mk-choose a:focus-visible{border-color:var(--accent)}
+.mk-choose small{color:var(--muted);font-size:12.5px}
+/* Mapart 2: smooth changes on the sketch */
+.net circle,.net line{transition:opacity .25s ease,stroke .25s ease,stroke-opacity .25s ease}
+.net.mk-tilt{transition:transform .2s ease-out;transform-origin:50% 50%}
+.net.mk-live{cursor:pointer;touch-action:pan-y}

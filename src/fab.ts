@@ -158,4 +158,24 @@ export function createFab(parent: HTMLElement, getContext: () => GraphNode | nul
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setOpen(false);
   });
+
+  // MOCKUP ONLY (Add 1, Dec 6): the About page's "Add to the map" button lands here with ?mkadd=…
+  const mk = new URLSearchParams(location.search).get("mkadd");
+  if (mk) {
+    const go = () => {
+      if (mk === "menu") setOpen(true);
+      else if (mk === "tip") {
+        wrap.classList.add("mk-tip");
+        const tip = h("div", { class: "mk-tip-box", role: "status" }, "Press + to add a group, event, project or action");
+        wrap.appendChild(tip);
+        btn.addEventListener("click", () => { wrap.classList.remove("mk-tip"); tip.remove(); }, { once: true });
+      } else if (/^(org|event|project|action)$/.test(mk)) openQuickForm(mk as EditKind, null);
+    };
+    const wait = () => {
+      const boot = document.getElementById("boot");
+      if (!boot || boot.classList.contains("done")) setTimeout(go, 600);
+      else setTimeout(wait, 250);
+    };
+    wait();
+  }
 }

@@ -3655,3 +3655,9 @@ html, body { overflow-x: clip; max-width: 100%; }
 .crash-notes { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 10001; max-height: 45vh; overflow: auto; background: rgba(8, 10, 16, 0.94); color: #e5e7eb; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px; font: 12px/1.4 system-ui, sans-serif; }
 .crash-notes pre { margin: 6px 0; white-space: pre-wrap; word-break: break-all; font: 10px/1.35 ui-monospace, Menlo, monospace; }
 .crash-notes button { appearance: none; border: 1px solid #f59e0b; background: none; color: inherit; border-radius: 999px; padding: 6px 14px; min-height: 36px; font: inherit; }
+
+/* MOCKUP ONLY (Add 1C, Dec 6): a pulse on + and a short tip, until it's pressed */
+.fab-wrap.mk-tip .fab { animation: mkPulse 1.6s ease-out infinite; }
+@keyframes mkPulse { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55), var(--shadow); } 100% { box-shadow: 0 0 0 18px rgba(52, 211, 153, 0), var(--shadow); } }
+.mk-tip-box { order: -1; max-width: 220px; padding: 10px 12px; border-radius: 10px; background: var(--panel, #111827); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 14px; line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) { .fab-wrap.mk-tip .fab { animation: none; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.6), var(--shadow); } }
