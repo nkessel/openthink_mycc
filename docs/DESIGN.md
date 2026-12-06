@@ -384,3 +384,11 @@ Nathan's picks in the Details mockup:
 - Where 1A: the group's place goes on its own line under the name, then a small "Show on geographic map" link at the end of the line. Only town groups or groups with a specific location get the link. Regional, statewide and coalition groups with no headquarters or address named get none.
 - The map has no address field yet, so in the mockup "a specific location" means the group's area names one town, one Boston neighborhood or one campus.
 - Statewide 1C: statewide groups show a tiny outline of Massachusetts with the words "All of Massachusetts".
+
+## 2026-12-06: Warning colour
+
+On the "⚠ Needs more information" warning in the Details mockup, Nathan wrote:
+
+> "keep these warnings orange"
+
+- "Needs more information" warnings were pinkish red. In the mockup they're now orange, like the "May be inaccurate or out of date" warnings.
