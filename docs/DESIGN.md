@@ -467,3 +467,9 @@ Nathan, on the hint by the pages (navigation) button:
 
 - The one-time hint by the pages button doesn't show by itself; it's part of the tutorial.
 - Ways to show the tutorial are for a later mockup. In the Details mockup the hint is off; the live map still shows it.
+
+## 2026-12-07: Legend opening animation (feedback)
+
+> "In the animation of the legend opening up, it's really good, but the subheader title dots around the groups. Starts off on 2 lines and then goes to 1 line when the box gets wide enough. It should always start on 1 line and just reveal more of itself when the box gets wider."
+
+- While the legend opens or folds, its text stays on one line and the box's edge reveals it.

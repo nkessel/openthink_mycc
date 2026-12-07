@@ -2345,6 +2345,7 @@ text.sat-more { fill: var(--text-dim); }
 .item-card-title { font-size: 12px; font-weight: 600; color: #f1f5f9; }
 .item-card-meta { font-size: 10.5px; color: var(--text-dim); margin-top: 2px; }
 .bubble:hover .item-card { border-color: rgba(226, 232, 240, 0.55); background: rgba(15, 18, 28, 0.8); }
+.map-legend.resizing .map-legend-body { white-space: nowrap; } /* one line while the box grows; its edge reveals the rest */
 .map-legend-sub { margin: 8px 0 2px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); }
 .map-legend .kdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 6px 0 6px; flex: none; }
 .map-legend .kdot.k-event { background: var(--k-event); }
