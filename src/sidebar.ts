@@ -195,10 +195,16 @@ export function createMapLegend(
     if (calm() || !legend.animate) return;
     const after = legend.getBoundingClientRect();
     legend.getAnimations().forEach((a) => a.cancel());
-    legend.animate(
+    // Dec 7 (Nathan): the subheader "should always start on 1 line and just reveal more of itself when the box gets wider".
+    // While it grows or shrinks, text keeps to one line and the box's edge uncovers it, instead of rewrapping.
+    legend.classList.add("resizing");
+    const anim = legend.animate(
       [{ width: `${before.width}px`, height: `${before.height}px` }, { width: `${after.width}px`, height: `${after.height}px` }],
       { duration: open ? 260 : 220, easing: "cubic-bezier(.2,.9,.3,1)" },
     );
+    const done = () => { if (!legend.getAnimations().length) legend.classList.remove("resizing"); };
+    anim.onfinish = done;
+    anim.oncancel = done;
   };
   // Drag the legend left or right along the bottom of the map; it stays where it's put on this device.
   const X_KEY = "openthink.legendX";
