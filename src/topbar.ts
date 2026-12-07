@@ -91,8 +91,9 @@ export function createTopbar(
   // On a phone the tabs don't fit: they fold into a menu opened from a button showing the current tab.
   const nav = h("nav", { class: "tabs", id: "top-tabs", "aria-label": "Pages" });
   const menuLabel = h("span", { class: "tab-menu-label" }, active === "about" ? "About" : tabs.find((t) => t.id === active)?.label ?? "Menu");
-  const menuBtn = h("button", { class: "tab-menu-btn", type: "button", title: "Pages: map, topics and lists", "aria-label": "Menu of pages", "aria-haspopup": "true", "aria-expanded": "false", "aria-controls": "top-tabs" },
-    menuLabel, h("span", { class: "tab-menu-icon", "aria-hidden": "true" }));
+  // Its accessible name starts with the page name it shows ("Map, menu of pages"), so voice control's "click Map" finds it.
+  const menuBtn = h("button", { class: "tab-menu-btn", type: "button", title: "Pages: map, topics and lists", "aria-haspopup": "true", "aria-expanded": "false", "aria-controls": "top-tabs" },
+    menuLabel, h("span", { class: "sr-only" }, ", menu of pages"), h("span", { class: "tab-menu-icon", "aria-hidden": "true" }));
   // Nov 12: a down arrow instead of the three lines (next to a page name it reads as "switch page", where the three
   // lines read as "settings"), and a one-time hint on a phone's first visit.
   (menuBtn.lastElementChild as HTMLElement).innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';

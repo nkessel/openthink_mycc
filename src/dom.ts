@@ -23,6 +23,8 @@ export function h(
     }
   }
   appendChildren(el, children);
+  // A heading with no words (a record with a blank name) is announced as an empty heading: say so instead.
+  if (/^h[1-6]$/i.test(tag) && !el.textContent?.trim() && !el.querySelector("img[alt]:not([alt=''])")) el.textContent = "(untitled)";
   return el;
 }
 

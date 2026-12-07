@@ -37,6 +37,8 @@ const STORAGE_KEY = "openthink.controls.v6";
 // Built-in group types (org types / coalition tags). All on by default.
 // Hidden for now: few orgs have a type yet. Set SHOW_GROUP_TYPES = true to bring the section back.
 const SHOW_GROUP_TYPES = false;
+/** Unique ids for the settings switches (each one is named by its label through aria-labelledby). */
+let toggleIds = 0;
 const DEFAULT_GROUPS: GroupSpec[] = [
   { id: "g_school_club", label: "School clubs", color: "#34d399", active: true, kind: "org_type", matchValue: "school_club" },
   { id: "g_youth_org", label: "Youth orgs", color: "#a3e635", active: true, kind: "org_type", matchValue: "youth_org" },
@@ -180,18 +182,31 @@ export function createControls(
     return el;
   }
 
+  // Other code turns these switches on and off by their "on" class, so aria-checked follows the class.
+  function syncChecked(sw: HTMLElement): void {
+    const set = () => sw.setAttribute("aria-checked", String(sw.classList.contains("on")));
+    set();
+    new MutationObserver(set).observe(sw, { attributes: true, attributeFilter: ["class"] });
+  }
+
   function makeToggle(
     label: string,
     initial: boolean,
     onChange: (v: boolean) => void,
   ): HTMLElement {
     const wrap = h("div", { class: "control toggle-row" });
-    wrap.appendChild(h("label", { class: "ctrl-label" }, label));
+    // Screen readers name the switch by its label and hear on/off (aria-checked); clicking the words switches it too.
+    const id = `tgl-${++toggleIds}`;
+    wrap.appendChild(h("label", { class: "ctrl-label", id: `${id}-l`, for: id }, label));
     const sw = h("button", {
       class: `switch ${initial ? "on" : ""}`,
       type: "button",
+      id,
+      role: "switch",
+      "aria-labelledby": `${id}-l`,
     });
     sw.appendChild(h("span", { class: "knob" }));
+    syncChecked(sw);
     sw.addEventListener("click", () => {
       const next = !sw.classList.contains("on");
       sw.classList.toggle("on", next);
@@ -416,9 +431,11 @@ export function createControls(
       const toggle = h("button", {
         class: `switch sm ${g.active ? "on" : ""}`,
         type: "button",
-        "aria-label": g.active ? "Disable group" : "Enable group",
+        role: "switch",
+        "aria-label": `Show group: ${g.label}`,
       });
       toggle.appendChild(h("span", { class: "knob" }));
+      syncChecked(toggle);
       toggle.addEventListener("click", () => {
         g.active = !g.active;
         row.classList.toggle("active", g.active);
