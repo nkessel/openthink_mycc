@@ -444,7 +444,7 @@ export function createDrawer(
         { class: "coalition-link" },
         h("div", { class: "dot", style: `background:#9ca3af;opacity:${0.4 + l.weight * 0.15}` }),
         h("div", {}, h("div", { class: "name", style: "font-size:13px" }, o.name),
-          h("div", { class: "sub", style: "font-size:11px;color:#6b7280" }, FREQ[l.frequency] || l.frequency)),
+          h("div", { class: "sub", style: "font-size:11px;color:var(--text-faint)" }, FREQ[l.frequency] || l.frequency)),
       );
       row.addEventListener("click", () => cb.onOrgClick?.(otherId));
       body.appendChild(row);
@@ -473,7 +473,7 @@ export function createDrawer(
           h("div", { class: "name", style: "font-size:13px" }, c.name),
           h(
             "div",
-            { class: "sub", style: "font-size:11px;color:#6b7280" },
+            { class: "sub", style: "font-size:11px;color:var(--text-faint)" },
             `${c.member_count} member ${c.member_count === 1 ? "group" : "groups"}`,
           ),
         ),

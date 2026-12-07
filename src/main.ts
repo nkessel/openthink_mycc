@@ -75,6 +75,9 @@ async function main() {
   // The map's name at the top of the loading screen, and the welcome line while the data is on its way
   const bootTitle = document.querySelector<HTMLElement>("#boot .boot-title");
   if (bootTitle) bootTitle.textContent = currentMap.fullTitle;
+  // the page's one level-one heading: for screen readers only (the visible name is the gradient title in the top bar)
+  const pageTitle = document.getElementById("page-title");
+  if (pageTitle) pageTitle.textContent = currentMap.fullTitle;
   // When the map reloads itself for newer data (applyLateUpdate), the small card says what's new instead of welcoming
   // again, and skips the counts you just saw (Nathan picked Load 4B, 2026-12-02).
   const quick = !!document.getElementById("boot")?.classList.contains("quick");
@@ -191,7 +194,11 @@ async function main() {
   );
 
   // ---- Shared content area (one of these is visible at a time) ----
-  const content = h("div", { class: "content" });
+  // <main>: the page's main landmark, so screen-reader users can jump past the top bar
+  const content = h("main", { class: "content" });
+  // the hidden level-one heading belongs inside <main> (index.html puts it outside until now)
+  const pageTitleEl = document.getElementById("page-title");
+  if (pageTitleEl) content.appendChild(pageTitleEl);
   // Make content fill the remaining space
   content.style.position = "relative";
   content.style.overflow = "hidden";
