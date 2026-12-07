@@ -458,3 +458,12 @@ On Hover 3 in the Details mockup (what replaces the Coalitions count on a group'
 > "hover 3b"
 
 - Hover 3B: a group's hover card shows how many volunteer roles they list, in the volunteer colour with its icon, where the Coalitions count was. It's left out when they list none.
+
+## 2026-12-07: Pages hint belongs to the tutorial (feedback)
+
+Nathan, on the hint by the pages (navigation) button:
+
+> "the tooltip by the navigation button should be part of the tutorial and not show up automatically. We can mock up simple ways to show the tutorial later."
+
+- The one-time hint by the pages button doesn't show by itself; it's part of the tutorial.
+- Ways to show the tutorial are for a later mockup. In the Details mockup the hint is off; the live map still shows it.
