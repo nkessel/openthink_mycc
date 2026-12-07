@@ -473,3 +473,9 @@ Nathan, on the hint by the pages (navigation) button:
 > "In the animation of the legend opening up, it's really good, but the subheader title dots around the groups. Starts off on 2 lines and then goes to 1 line when the box gets wide enough. It should always start on 1 line and just reveal more of itself when the box gets wider."
 
 - While the legend opens or folds, its text stays on one line and the box's edge reveals it.
+
+## 2026-12-07: Group details, topics only at the top (feedback)
+
+> "I don't think it's super relevant to see which coalitions the org is in via detail view, since users can easily see this by hovering over the group, so let's keep that info from the detail pane for now, and just have the topics showing with a topics header and a +n more pill at the end of one line, where the n show on additional lined when clicked"
+
+- Mocked up as Pills 1E in the Details mockup: a "Topics" header over one line of topic pills, ending in "+N more", which opens the rest on more lines. No coalitions in the group details for now.
