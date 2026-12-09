@@ -1003,3 +1003,4 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 2026-12-06 Claude: map bugs from Nathan's Dec 6 list: open/close zoom jank (straight camera path, group size synced to camera), hover lines through dimmed bubbles (backdrop disc), coalition view (satellites repel at drawn size, sharper logos, no items). Phone org-tap crash not reproduced yet.
 2026-12-06 Claude: Add/update form fixes from Nathan's 12/06 action items (coalitions in Group, no Google form links, × close, saved drafts, "Action"). Menu header "Help & about" (Menu 1C).
 2026-12-06 sign-in panel: animations, Login 1C/2C/3B, × and Close (claude/signin-dec6)
+2026-12-09 14:30 — Chat alerts: Reply-To = sender + whole team (chatReplyTo_), team addresses in script property FEEDBACK_ALERT_EMAIL, for Nathan ("we all get the same email thread ... for user inquiries").
