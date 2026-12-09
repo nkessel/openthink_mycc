@@ -305,9 +305,10 @@ function mapFeedback_(b) {
 function feedbackThanks_() { return 'Thank you! Your note went straight to the map team.'; }
 
 /**
- * Nov 29: an email the moment someone sends a message through the map's chat bubble. Reply-To is the sender (when
- * they left an email), so answering is just Reply. Who gets it: script property FEEDBACK_ALERT_EMAIL (comma-separated)
- * if set, otherwise the account that deployed the script. Never blocks the message being saved.
+ * Nov 29: an email the moment someone sends a message through the map's chat bubble. Who gets it: script property
+ * FEEDBACK_ALERT_EMAIL (comma-separated, the whole map team) if set, otherwise the account that deployed the script.
+ * Dec 9: everyone gets the same email, and Reply-To is the sender plus the whole team, so a plain Reply answers them
+ * and keeps the team on one thread, where everyone can see who has already replied. Never blocks the message being saved.
  */
 function chatAlertTo_() {
   var one = String(PropertiesService.getScriptProperties().getProperty('FEEDBACK_ALERT_EMAIL') || '').trim();
@@ -320,16 +321,25 @@ function chatAlertText_(msg, email, page) {
   var first = msg.replace(/\s+/g, ' ').slice(0, 60);
   return {
     subject: 'New chat message on the map: ' + first + (msg.length > 60 ? '…' : ''),
-    body: msg + '\n\n— ' + (email ? email + ' (hit Reply to answer them)' : 'No email left, so there is no way to reply.') +
+    body: msg + '\n\n— ' + (email ? email + ' (hit Reply to answer them; the team stays on the thread, so check here first in case someone already replied)' : 'No email left, so there is no way to reply.') +
       (page ? '\nSent from: ' + page : '') +
       '\n\nIt is saved on the Feedback tab: ' + ss_().getUrl(),
   };
+}
+/** Pure: Reply-To for an alert: the sender first (when they left an email), then every team address, no repeats. */
+function chatReplyTo_(email, team) {
+  var out = [];
+  [email].concat(team || []).forEach(function (e) {
+    e = String(e || '').trim();
+    if (/@/.test(e) && out.map(function (x) { return x.toLowerCase(); }).indexOf(e.toLowerCase()) === -1) out.push(e);
+  });
+  return out.join(',');
 }
 function chatAlert_(msg, email, page) {
   try {
     var to = chatAlertTo_();
     if (!to.length || !mailBudgetOk_(to.length)) return;
     var t = chatAlertText_(msg, email, page);
-    sendMail_(to.join(','), t.subject, t.body, email);
+    sendMail_(to.join(','), t.subject, t.body, chatReplyTo_(email, to));
   } catch (e) { /* email quota or no mail access: the Feedback tab still has it */ }
 }
