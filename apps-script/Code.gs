@@ -1988,7 +1988,9 @@ function isPending_(r) { return /^pending/i.test(str_(r.role)); }
 /** Email a point person a one-time link that confirms the address (doGet ?verify=token). */
 function sendVerification_(email, orgId, name, groupKind, labelOverride) {
   var token = '';
-  for (var i = 0; i < 4; i++) token += Math.floor(Math.random() * 0x100000000).toString(16);
+  // Each chunk padded to 8 hex characters, so the token is always 32 (unpadded chunks made some links too short
+  // for the confirmation page before Dec 10; the page now accepts those older links too).
+  for (var i = 0; i < 4; i++) token += ('0000000' + Math.floor(Math.random() * 0x100000000).toString(16)).slice(-8);
   var kind = groupKind === 'coalition' ? 'coalition' : groupKind === 'item' ? 'item' : 'org';
   PropertiesService.getScriptProperties().setProperty('VERIFY_' + token, JSON.stringify({ email: email, org: orgId, kind: kind, at: nowIso_() }));
   // The link opens the static confirmation page (it asks the web app to confirm); the old web app address also still works.
