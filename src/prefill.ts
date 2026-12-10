@@ -113,6 +113,17 @@ export function prefill(
     a.text("Public contact information", o.public_contact);
     return a.params;
   }
+  // Dec 10 (board I): a coalition's form fills in what the sheet keeps for it (saveCoalitionSubmission_ in Code.gs).
+  if (kind === "org" && node?.kind === "coalition") {
+    const c = node as unknown as Coalition;
+    a.text("Organization name", c.name);
+    a.text("Short name or abbreviation", c.abbrev);
+    a.text("Mission statement and description", c.description);
+    a.text("Town or region you focus on", c.geographic_scope);
+    a.text("Website", c.website);
+    if (c.logo && /^https?:/.test(c.logo)) a.text("Logo image link", c.logo);
+    return a.params;
+  }
   if (!item) return a.params;
   const which = Object.keys(f).find((t) => t.startsWith("Which "));
   if (copy && which) a.choice(which, f[which].choices?.[0]);

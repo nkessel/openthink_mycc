@@ -140,7 +140,7 @@ export function createFab(parent: HTMLElement, getContext: () => GraphNode | nul
     const where = org ? ` · ${org.abbrev || org.name}` : coalition ? ` · ${coalition.abbrev}` : "";
     menu.appendChild(
       item("org", org ? `Update ${org.abbrev || org.name}` : coalition ? `Update ${coalition.abbrev || coalition.name}` : "Add or update an organization",
-        "Fill in what's missing or out of date"),
+        org || coalition ? "Fill in what's missing or out of date" : "Pick a group to update, or add a new one"),
     );
     menu.appendChild(item("event", "Add or edit an event", `Public events${where}`));
     menu.appendChild(item("project", "Add or edit a project", `Projects that need help${where}`));
