@@ -1743,7 +1743,7 @@ function handleSubmit(e) {
  * Check access, then apply or queue for review. `approver` is set when an admin approves a
  * queued submission (access check skipped).
  */
-function processSubmission_(kind, a, email, approver) {
+function processSubmission_(kind, a, email, approver, typedEmail) {
   if (kind === 'feedback') return saveFeedback_(a, email);
   var t = readAll_();
   LABEL_INDEX_ = buildLabelIndex_(t); // match labels against the sheet as it is now
@@ -1762,10 +1762,13 @@ function processSubmission_(kind, a, email, approver) {
   }
   if (kind === 'org' && a[COALITION_EDIT]) return saveCoalitionSubmission_(a, email, approver, t);
   var target = describeTarget_(kind, a, t);
-  // A new organization always needs a verified (Google sign-in) email, even when an admin approves it.
-  if (kind === 'org' && target.isNew && !email) {
-    if (approver) return { ok: false, reason: 'New organizations need a verified email: this submission has none. Ask them to send the form again, signed in with Google.' };
-    queueForReview_(kind, a, email, target, 'NO EMAIL — a new organization needs a verified email');
+  // A new organization from someone without a verified email (the map's email link, from an address not on file)
+  // waits for the core team. Dec 10 (Nathan: "allow ppl to sign up with just email and no Google"): an admin can
+  // approve it when the person typed an email; that email then becomes a pending point person and gets a link to
+  // confirm it, so it can edit nothing until the link is opened. Without any email it still can't be approved.
+  if (kind === 'org' && target.isNew && !email && !(approver && typedEmail)) {
+    if (approver) return { ok: false, reason: 'New organizations need an email: this submission has none. Ask them to send the form again from the map.' };
+    queueForReview_(kind, a, email, target, (TYPED_EMAIL_ || typedEmail) ? 'NEW ORG — a new organization from an email not on file; approving adds it and emails them a link to confirm' : 'NO EMAIL — a new organization needs an email');
     return;
   }
   var access = approver ? { ok: true } : authorize_(email, kind, a, target, t);
@@ -1781,6 +1784,12 @@ function processSubmission_(kind, a, email, approver) {
   // An approved new org: its submitter becomes that org's point-person.
   if (approver && kind === 'org' && target.isNew && email) addEditorOrg_(email, result.id);
   if (kind === 'org' && result.id && result.action !== 'not found') savePointPerson_(result.id, a, email);
+  // Approved new org from a typed (unconfirmed) email: that email is asked to confirm before it can edit anything.
+  if (approver && kind === 'org' && target.isNew && !email && typedEmail && result.id && result.action !== 'not found' &&
+      String(a[Q.pointEmail] || '').trim().toLowerCase() !== typedEmail) {
+    var typedAsPoint = {}; typedAsPoint[Q.pointEmail] = typedEmail; typedAsPoint.via = 'their new-organization form (typed email)';
+    savePointPerson_(result.id, typedAsPoint, '');
+  }
   refreshDropdowns();
 }
 
@@ -2025,7 +2034,7 @@ function queueForReview_(kind, a, email, target, reason) {
   appendObject_(sheet, {
     submitted_at: nowIso_(), email: email, form: FORM_NAMES[kind] + (VIA_ ? ' (on the map, ' + VIA_ + ')' : ''), record_type: kind,
     record: target.label, reason: reason, summary: summary, status: 'waiting', reviewed_at: '',
-    payload: JSON.stringify({ kind: kind, answers: a, email: email }),
+    payload: JSON.stringify(TYPED_EMAIL_ ? { kind: kind, answers: a, email: email, typedEmail: TYPED_EMAIL_ } : { kind: kind, answers: a, email: email }),
   });
   var row = sheet.getLastRow();
   sheet.getRange(row, COLS[TAB.review].indexOf('approve') + 1).insertCheckboxes();
@@ -2073,6 +2082,8 @@ var RECHECK_ = null;
 var OUTCOME_ = null;
 var VIA_ = '';
 var NOTE_ = '';
+/** The address typed on the map's email step when it isn't on file (not confirmed); kept in Needs Review's payload. */
+var TYPED_EMAIL_ = '';
 
 /**
  * Someone was added to (or changed on) the Editors tab: every submission still "waiting" is checked again, and
@@ -2088,7 +2099,7 @@ function recheckWaiting_() {
     try { p = JSON.parse(r.payload); } catch (err) { return; }
     RECHECK_ = { queued: '' };
     try {
-      processSubmission_(p.kind, p.answers, p.email, null);
+      processSubmission_(p.kind, p.answers, p.email, null, p.typedEmail);
     } finally {
       var still = RECHECK_.queued;
       RECHECK_ = null;
@@ -2127,7 +2138,7 @@ function onReviewEdit(e) {
   lock.waitLock(30000);
   try {
     var p = JSON.parse(rec.payload);
-    var res = processSubmission_(p.kind, p.answers, p.email, reviewer || 'admin');
+    var res = processSubmission_(p.kind, p.answers, p.email, reviewer || 'admin', p.typedEmail ? String(p.typedEmail).toLowerCase() : '');
     if (res && res.ok === false) {
       e.range.setValue(false);
       SpreadsheetApp.getActive().toast(res.reason);

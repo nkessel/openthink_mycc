@@ -214,7 +214,8 @@ function sendLoginLink_(b) {
         cache.put('UNCONFIRMED_HOUR', String(held + 1), 3600);
         NOTE_ = 'typed email (not confirmed): ' + email;
         VIA_ = 'email not confirmed';
-        try { processSubmission_(form.kind, form.answers, '', null); } finally { NOTE_ = ''; VIA_ = ''; }
+        TYPED_EMAIL_ = email;
+        try { processSubmission_(form.kind, form.answers, '', null); } finally { NOTE_ = ''; VIA_ = ''; TYPED_EMAIL_ = ''; }
       }
     }
     return { ok: true, message: neutral };
