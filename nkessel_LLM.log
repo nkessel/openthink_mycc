@@ -1004,3 +1004,9 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 2026-12-06 Claude: Add/update form fixes from Nathan's 12/06 action items (coalitions in Group, no Google form links, × close, saved drafts, "Action"). Menu header "Help & about" (Menu 1C).
 2026-12-06 sign-in panel: animations, Login 1C/2C/3B, × and Close (claude/signin-dec6)
 2026-12-09 14:30 — Chat alerts: Reply-To = sender + whole team (chatReplyTo_), team addresses in script property FEEDBACK_ALERT_EMAIL, for Nathan ("we all get the same email thread ... for user inquiries").
+
+## 2026-12-10 — new groups by email only (branch claude/approve-new-groups-by-email)
+- Request (Nathan): "allow ppl to sign up with just email and no Google" for new groups (TP-2B), after #252 added "Add as a new organization".
+- Cause: SignIn.gs processed unconfirmed-email forms with email '', and Code.gs refused to approve a new org with no email.
+- Done: TYPED_EMAIL_ kept in the Needs Review payload; processSubmission_ takes it on approval, adds the org, and saves the typed address as a pending point person with a confirm link. Hold reason now "NEW ORG — a new organization from an email not on file…". New test covers hold → approve → pending editor + confirm email.
+- Needs a new sheet script version to go live.

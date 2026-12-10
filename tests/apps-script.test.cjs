@@ -216,7 +216,7 @@ assert.ok(!data().organizations.find((o) => o.name === "Sneaky Org"));
 
 // a new org with no verified email: held, and an admin can't approve it either
 submit("fo", "", { [Q.whichOrg]: NEW_ORG, [Q.orgName]: "Unverified Org" });
-assert.match(review().at(-1).reason, /^NO EMAIL — a new organization needs a verified email/);
+assert.match(review().at(-1).reason, /^NO EMAIL — a new organization needs an email/);
 {
   const r3 = book["Needs Review"].length;
   book["Needs Review"][r3 - 1][approveCol - 1] = true;
@@ -1277,4 +1277,29 @@ console.log("second round trip (org-owned items, locations, links) OK");
   assert.match(held.reason, /new organization/i);
   assert.equal(ctx.readAll_().orgs.length, orgsBefore, "nothing added before the team approves");
   console.log("new org from the map form OK");
+}
+
+// Dec 10 (Nathan: "allow ppl to sign up with just email and no Google"): a new org sent from the map with an email that
+// isn't on file waits in Needs Review; an admin can approve it, and that email becomes a pending point person with a link
+// to confirm (it can edit nothing until then).
+{
+  const post = (b) => JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify(b) } }).getContent());
+  const r = post({ action: "emailLink", email: "Founder@NewGroup.org", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Email Only Climate Group", [Q.website]: "https://emailonly.example.org" } });
+  assert.ok(r.ok);
+  const idx = book["Needs Review"].length - 1;
+  const held = review().at(-1);
+  assert.match(held.reason, /^NEW ORG — a new organization from an email not on file/);
+  assert.equal(JSON.parse(held.payload).typedEmail, "founder@newgroup.org");
+  assert.ok(!data().organizations.find((o) => o.name === "Email Only Climate Group"), "nothing added before approval");
+  const mailsBefore = mail.length;
+  book["Needs Review"][idx][approveCol - 1] = true;
+  ctx.onReviewEdit({ range: sheet("Needs Review").getRange(idx + 1, approveCol), user: { getEmail: () => "admin2@example.org" } });
+  const org = data().organizations.find((o) => o.name === "Email Only Climate Group");
+  assert.ok(org, "added once an admin approves");
+  assert.equal(review().at(-1).status, "approved");
+  const ed = book["Editors"].find((row) => row[0] === "founder@newgroup.org");
+  assert.ok(ed, "typed email is on the Editors tab");
+  assert.match(String(ed[1]), /^pending/, "as pending until they confirm");
+  assert.ok(mail.slice(mailsBefore).some((m) => m.to === "founder@newgroup.org" && /confirm your email/.test(m.subject)), "confirm link sent");
+  console.log("new org by email only, approved by the team OK");
 }
