@@ -1263,3 +1263,18 @@ console.log("second round trip (org-owned items, locations, links) OK");
   });
   console.log("group dates OK");
 }
+
+// The map's org form (src/quickform.ts, Dec 10): "＋ Add … as a new organization" sends NEW_ORG, which must match the
+// sheet script's; from an email that isn't on file it waits in Needs Review and nothing is added.
+{
+  const src = fs.readFileSync(path.join(ROOT, "src/quickform.ts"), "utf8");
+  assert.ok(src.includes(`export const NEW_ORG = ${JSON.stringify(G("NEW_ORG"))};`), "NEW_ORG in src/quickform.ts matches Code.gs");
+  const post = (b) => JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify(b) } }).getContent());
+  const orgsBefore = ctx.readAll_().orgs.length;
+  const r = post({ action: "emailLink", email: "new-group@example.com", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Brand New Climate Group", [Q.website]: "https://new.example.org" } });
+  assert.ok(r.ok);
+  const held = review().slice(-1)[0];
+  assert.match(held.reason, /new organization/i);
+  assert.equal(ctx.readAll_().orgs.length, orgsBefore, "nothing added before the team approves");
+  console.log("new org from the map form OK");
+}
