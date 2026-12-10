@@ -320,6 +320,7 @@ submit("fo", "point@bls.org", { [Q.whichOrg]: BLS, [Q.pointName]: "Rae Lin", [Q.
   const link = mail.filter((m) => m.to === "rae@bls.org" && /confirm your email/.test(m.subject)).pop();
   assert.ok(link, "verification email sent");
   const token = /\?verify=([0-9a-f]+)/.exec(link.body)[1];
+  assert.match(token, /^[0-9a-f]{32}$/, "confirm link token is always 32 hex characters (the page checks this)");
   submit("fo", "rae@bls.org", { [Q.whichOrg]: BLS, [Q.orgDesc]: "Edited by the new point person" });
   assert.notEqual(data().organizations.find((o) => o.id === "boston_latin_school_youthcan").description, "Edited by the new point person", "pending editor held");
   assert.match(G("confirmVerification_")(token), /confirmed/);

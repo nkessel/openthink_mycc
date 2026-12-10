@@ -1010,3 +1010,8 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 - Cause: SignIn.gs processed unconfirmed-email forms with email '', and Code.gs refused to approve a new org with no email.
 - Done: TYPED_EMAIL_ kept in the Needs Review payload; processSubmission_ takes it on approval, adds the org, and saves the typed address as a pending point person with a confirm link. Hold reason now "NEW ORG — a new organization from an email not on file…". New test covers hold → approve → pending editor + confirm email.
 - Needs a new sheet script version to go live.
+
+## 2026-12-10 — confirm-email links that said "This link doesn't work" (branch claude/confirm-link-short-token)
+- Report: Alex Hasha (Sustainable Milton) said the "please confirm your email" link gave an error.
+- Cause: sendVerification_ built the token from 4 unpadded random hex chunks, so ~23% of tokens are 29–31 characters; confirm.html only accepted exactly 32 and showed "This link doesn't work". The sheet script itself accepts 8–64. Of 7 links sent Dec 6–9, 2 were short (Sustainable Milton, Arise for Social Justice).
+- Fix: confirm page accepts 8–64 hex for ?verify= (old links work as soon as Pages deploys); Code.gs pads each chunk so new tokens are always 32 (needs the next sheet script version); test asserts 32.
