@@ -265,7 +265,9 @@ export function accountButton(): HTMLElement {
     panel.setAttribute("aria-label", "Sign in");
     panel.replaceChildren(
       h("div", { class: "acct-head" }, "Sign in"),
-      h("p", { class: "acct-note" }, "For point people: once you're signed in, the + forms are sent straight to the map."),
+      // Dec 10 (board L): say who sign-in is for, and that nobody else needs it.
+      h("p", { class: "acct-note" }, "For ", h("b", {}, "point people"), " (the people who keep a group’s info up to date): once signed in, your changes go straight onto the map."),
+      h("p", { class: "acct-note" }, h("b", {}, "Not a point person?"), " You don’t need to sign in. Use the ", h("b", {}, "+"), " button; the map team reviews what you send."),
       h("p", { class: "acct-heads" }, HEADS_UP),
       ...(googleEnabled() ? [gbox] : []),
       emailBox(msg, () => undefined),
@@ -292,11 +294,12 @@ export function accountButton(): HTMLElement {
 }
 
 /** Email field + Send button. With a form (`form()` returns its kind and answers), the form waits for the link. */
-export function emailBox(msg: HTMLElement, form: () => { kind: string; answers: Answers } | undefined, onSent?: () => void): HTMLElement {
+export function emailBox(msg: HTMLElement, form: () => { kind: string; answers: Answers } | undefined, onSent?: (email: string) => void,
+  words: { label?: string; button?: string } = {}): HTMLElement {
   // Dec 6 (Nathan): "don't give these outdated examples. no need for example email providers"
-  const label = googleEnabled() ? "Or get a login link by email" : "Get a login link by email";
+  const label = words.label ?? (googleEnabled() ? "Or get a login link by email" : "Get a login link by email");
   const input = h("input", { type: "email", class: "acct-input", placeholder: "you@example.org", autocomplete: "email", "aria-label": "Your email" }) as HTMLInputElement;
-  const send = h("button", { type: "button", class: "acct-send" }, "Send") as HTMLButtonElement;
+  const send = h("button", { type: "button", class: "acct-send" }, words.button ?? "Send") as HTMLButtonElement;
   const go = async () => {
     const email = input.value.trim();
     if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = "Please enter your email address."; input.focus(); return; }
@@ -306,7 +309,7 @@ export function emailBox(msg: HTMLElement, form: () => { kind: string; answers: 
     const r = await requestLoginLink(email, f?.kind, f?.answers);
     send.disabled = false;
     msg.textContent = r.ok ? r.message : r.error || "That didn't work. Please try again.";
-    if (r.ok) onSent?.();
+    if (r.ok) onSent?.(email);
   };
   send.addEventListener("click", go);
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } });
