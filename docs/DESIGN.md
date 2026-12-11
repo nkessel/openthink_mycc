@@ -479,3 +479,15 @@ Nathan, on the hint by the pages (navigation) button:
 > "I don't think it's super relevant to see which coalitions the org is in via detail view, since users can easily see this by hovering over the group, so let's keep that info from the detail pane for now, and just have the topics showing with a topics header and a +n more pill at the end of one line, where the n show on additional lined when clicked"
 
 - Mocked up as Pills 1E in the Details mockup: a "Topics" header over one line of topic pills, ending in "+N more", which opens the rest on more lines. No coalitions in the group details for now.
+
+## 2026-12-09: Faint gray text is #7f8796 (TP-3B)
+
+> "3. Ok" (Nathan, picking TP-3B for Turibius's accessibility fixes, #248)
+
+- `--text-faint` is #7f8796: softer than Turibius's #8b93a1, still 4.5:1 or better on the page, cards and panels (WCAG AA). The old #6b7280 was too faint (3.4–3.8:1).
+
+## 2026-12-09: New groups by email only (TP-2B)
+
+> "I want it to work the very best, so doesn't it make sense to allow ppl to sign up with just email and no Google?"
+
+- Someone not yet on file can add a new group with just a typed email. It waits in Needs Review, and once the team approves it, the group goes on the map and they get a link to confirm their email.

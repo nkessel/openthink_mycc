@@ -801,6 +801,21 @@ export function createGraph(
       const [a, b] = [rgb(full(hex)), rgb(to)];
       return "#" + a.map((x, i) => Math.round(x + (b[i] - x) * t).toString(16).padStart(2, "0")).join("");
     };
+    // WCAG contrast of two #rrggbb colors (1 to 21)
+    const contrast = (x: string, y: string) => {
+      const lum = (hex: string) => {
+        const [r, g, b] = [1, 3, 5].map((i) => parseInt(full(hex).slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const [a, b] = [lum(x), lum(y)].sort((m, n) => n - m);
+      return (a + 0.05) / (b + 0.05);
+    };
+    // The coalition's color, darkened (35% at least, as before) until the small letters read on the white circle at 4.5:1
+    const readableOnWhite = (hex: string) => {
+      let t = 0.35, c = toward(hex, "#0b0b12", t);
+      while (contrast(c, "#f8fafc") < 4.5 && t < 1) c = toward(hex, "#0b0b12", (t = Math.min(1, t + 0.05)));
+      return c;
+    };
     const shade = (hex: string, dl: number) => {
       const [r, g, b] = [1, 3, 5].map((i) => parseInt(full(hex).slice(i, i + 2), 16) / 255);
       const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dd = mx - mn;
@@ -821,7 +836,7 @@ export function createGraph(
       } else {
         const main = (d as OrgNode).coalition_ids.map((c) => coalColor.get(c)).find((c) => !!c && /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c)) || "#a78bfa";
         sel.select("circle.ring").attr("fill", "#f8fafc").style("stroke", "none");
-        sel.select("text.node-label").style("fill", toward(main, "#0b0b12", 0.35));
+        sel.select("text.node-label").style("fill", readableOnWhite(main));
       }
     });
   }
