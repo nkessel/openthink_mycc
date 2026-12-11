@@ -1003,3 +1003,15 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 2026-12-06 Claude: map bugs from Nathan's Dec 6 list: open/close zoom jank (straight camera path, group size synced to camera), hover lines through dimmed bubbles (backdrop disc), coalition view (satellites repel at drawn size, sharper logos, no items). Phone org-tap crash not reproduced yet.
 2026-12-06 Claude: Add/update form fixes from Nathan's 12/06 action items (coalitions in Group, no Google form links, × close, saved drafts, "Action"). Menu header "Help & about" (Menu 1C).
 2026-12-06 sign-in panel: animations, Login 1C/2C/3B, × and Close (claude/signin-dec6)
+2026-12-09 14:30 — Chat alerts: Reply-To = sender + whole team (chatReplyTo_), team addresses in script property FEEDBACK_ALERT_EMAIL, for Nathan ("we all get the same email thread ... for user inquiries").
+
+## 2026-12-10 — new groups by email only (branch claude/approve-new-groups-by-email)
+- Request (Nathan): "allow ppl to sign up with just email and no Google" for new groups (TP-2B), after #252 added "Add as a new organization".
+- Cause: SignIn.gs processed unconfirmed-email forms with email '', and Code.gs refused to approve a new org with no email.
+- Done: TYPED_EMAIL_ kept in the Needs Review payload; processSubmission_ takes it on approval, adds the org, and saves the typed address as a pending point person with a confirm link. Hold reason now "NEW ORG — a new organization from an email not on file…". New test covers hold → approve → pending editor + confirm email.
+- Needs a new sheet script version to go live.
+
+## 2026-12-10 — confirm-email links that said "This link doesn't work" (branch claude/confirm-link-short-token)
+- Report: Alex Hasha (Sustainable Milton) said the "please confirm your email" link gave an error.
+- Cause: sendVerification_ built the token from 4 unpadded random hex chunks, so ~23% of tokens are 29–31 characters; confirm.html only accepted exactly 32 and showed "This link doesn't work". The sheet script itself accepts 8–64. Of 7 links sent Dec 6–9, 2 were short (Sustainable Milton, Arise for Social Justice).
+- Fix: confirm page accepts 8–64 hex for ?verify= (old links work as soon as Pages deploys); Code.gs pads each chunk so new tokens are always 32 (needs the next sheet script version); test asserts 32.

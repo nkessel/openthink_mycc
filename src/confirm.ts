@@ -71,7 +71,10 @@ const params = new URLSearchParams(location.search);
 const T = params.get("t") || "";
 const V = params.get("verify") || "";
 const HEX = /^[0-9a-f]{32}$/;
-if (V && HEX.test(V)) void runVerify(V);
+// Email-confirmation tokens were 4 unpadded random hex chunks until Dec 10, so about 1 in 5 links has 29–31
+// characters (Alex at Sustainable Milton hit this). The sheet script accepts 8–64, so the page does too.
+const VERIFY_HEX = /^[0-9a-f]{8,64}$/;
+if (V && VERIFY_HEX.test(V)) void runVerify(V);
 else if (T && HEX.test(T)) void boot(T);
 else msgPage("This link doesn't work. Please ask the map's team for a new one.");
 

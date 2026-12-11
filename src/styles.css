@@ -3553,6 +3553,21 @@ html, body { overflow-x: clip; max-width: 100%; }
 @media (max-width: 520px) { .qf-when { grid-template-columns: 1fr 1fr; } .qf-when > :first-child { grid-column: 1 / -1; } }
 .qf-chip { appearance: none; display: inline-flex; align-items: center; gap: 8px; width: max-content; max-width: 100%; border: 1px solid #34d399; color: #34d399; background: rgba(52, 211, 153, 0.08); border-radius: 999px; padding: 7px 13px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.15s ease, transform 0.12s ease; }
 .qf-chip:hover { background: rgba(52, 211, 153, 0.16); }
+/* Dec 10 (boards A–K): the group list, the mode line under the org form's heading, coalition-only fields, the sent box. */
+.qf-sug { margin-top: 2px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elev-2); overflow: hidden auto; max-height: 300px; box-shadow: var(--shadow); }
+.qf-sug[hidden] { display: none; }
+.qf-sug-opt, .qf-sug-none { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px 12px; font-size: 14px; border-top: 1px solid var(--border); }
+.qf-sug > :first-child { border-top: 0; }
+.qf-sug-opt { cursor: pointer; }
+.qf-sug-opt.on, .qf-sug-opt:hover { background: rgba(56, 189, 248, 0.14); }
+.qf-sug-opt small { color: var(--text-dim); font-size: 12px; }
+.qf-sug-tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-dim); }
+.qf-sug-add { color: var(--accent); font-weight: 600; }
+.qf-sug-none { color: var(--text-dim); font-size: 13px; }
+.qf-callout { margin: 8px 0 2px; padding: 9px 12px; border-radius: 10px; background: rgba(52, 211, 153, 0.10); border: 1px solid rgba(52, 211, 153, 0.35); font-size: 13.5px; line-height: 1.45; }
+.qf-callout b { color: var(--accent-green); }
+.qf-row.qf-off { display: none !important; }
+.qf-sent { padding: 10px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.35); line-height: 1.45; }
 .qf-chip .qf-x { color: var(--text-dim); font-weight: 400; }
 .qf-chip[hidden], .qf input[hidden] { display: none; }
 .qf-pills, .qf-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
