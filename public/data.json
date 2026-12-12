@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-14T02:55:33.077Z",
+  "generated_at": "2026-12-12T00:33:43.273Z",
   "coalitions": [
     {
       "id": "mpf",
@@ -119,9 +119,10 @@
         "xr_boston",
         "league_of_women_voters_of_massachusetts",
         "neighbor_to_neighbor_massachusetts",
-        "community_action_works"
+        "community_action_works",
+        "fairmount_indigo_cdc_collaborative"
       ],
-      "member_count": 104,
+      "member_count": 105,
       "projects": [
         {
           "id": "mpf_p_dashboard",
@@ -160,7 +161,7 @@
         }
       ],
       "actions": [],
-      "last_activity": "2026-05-16T19:42:02.323Z",
+      "last_activity": "2026-09-26T19:53:33.041Z",
       "logo": "logos/coalition_mpf.png",
       "website": "https://www.mapowerforward.com/",
       "social_links": "https://www.facebook.com/mapowerforward, https://twitter.com/mapowerforward"
@@ -225,9 +226,11 @@
         "sunrise_amherst",
         "mit_sea",
         "boston_climate_action_network",
-        "citizens_climate_lobby_north_shore_chapter"
+        "citizens_climate_lobby_north_shore_chapter",
+        "wayland_high_school_green_team",
+        "brandeis_sea"
       ],
-      "member_count": 46,
+      "member_count": 48,
       "projects": [
         {
           "id": "mycc_p_map",
@@ -303,7 +306,7 @@
         }
       ],
       "actions": [],
-      "last_activity": "2026-05-14T19:42:02.320Z",
+      "last_activity": "2026-09-26T20:27:35.260Z",
       "logo": "logos/coalition_mycc.png",
       "website": "https://ourclimate.us/state-campaigns/"
     },
@@ -341,16 +344,18 @@
     },
     {
       "id": "cccc",
-      "name": "Cross Campus Climate Coalition",
-      "abbrev": "CCCC",
+      "name": "Massachusetts Cross-Campus Climate Coalition",
+      "abbrev": "MAC4",
       "description": "CCCC is a network of Massachusetts higher education individuals and their organizations working to share resources, events, and opportunities to maximize youth influence on climate and sustainability progress in our state.",
       "focus_tags": [],
       "geographic_scope": "Greater Boston",
       "color": "#7FB6D9",
       "lat": 42.3601,
       "lng": -71.0589,
-      "member_ids": [],
-      "member_count": 0,
+      "member_ids": [
+        "brandeis_sea"
+      ],
+      "member_count": 1,
       "projects": [
         {
           "id": "pr_cross_campus_mixer",
@@ -374,26 +379,31 @@
           "location": "George Sherman Hall, UMass Boston, Boston",
           "lat": 42.314248,
           "lng": -71.037496
-        },
+        }
+      ],
+      "events": [
         {
-          "id": "pr_some_other_project_to_see_if_this_ema",
-          "name": "Some other project to see if this email gets blocked",
-          "description": "",
-          "status": "active",
-          "skills_needed": [
-            "outreach"
-          ],
-          "topic_tags": [
-            "forests"
-          ],
+          "id": "ev_monthly_meeting",
+          "name": "Monthly Meeting",
+          "date": "2026-12-04T16:00:00",
+          "location": "https://mit.zoom.us/my/meganlim2024",
+          "end": "2026-12-04T17:00:00",
+          "description": "Hello! We are virtually bringing together students, professors, staff, and organizations interested in sustainability on Dec 4th at 4PM. This is MA Cross Campus Climate Collaboration’s first monthly meeting to build collective knowledge, share or ask for ideas/resources, work towards shared policy goals (the 2-year MA legislative cycle starts in January), support student empowerment and intergenerational collaboration, and prepare for the next semester. Please RSVP here: https://forms.gle/2i5i1qyqgiaP7qoA6",
           "verified": true,
+          "topic_tags": [
+            "climate_change",
+            "community_service",
+            "collaboration",
+            "social_action"
+          ],
+          "link": "https://forms.gle/2i5i1qyqgiaP7qoA6",
+          "public_contact": "meganlim@mit.edu",
           "online": true
         }
       ],
-      "events": [],
       "actions": [],
-      "last_activity": "2026-10-14T21:40:44.995Z",
-      "website": "https://docs.google.com/document/d/1g25oVfn83sybMl_cshifjvzzfedO_ci5ARZo3rLvxfY/edit?tab=t.w8srvc6y25a"
+      "last_activity": "2026-11-29T18:23:42.861Z",
+      "website": "https://crosscampusclimatecoalition.org"
     },
     {
       "id": "scjc",
@@ -423,7 +433,7 @@
       "projects": [],
       "events": [],
       "actions": [],
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:28.746Z",
       "website": "https://www.notoxicbiomass.org/"
     },
     {
@@ -481,7 +491,7 @@
       "projects": [],
       "events": [],
       "actions": [],
-      "last_activity": "2026-05-13T19:42:02.323Z",
+      "last_activity": "2026-09-26T19:53:33.509Z",
       "logo": "logos/coalition_crs.png",
       "website": "https://www.climateresilientschoolsma.org/"
     },
@@ -514,9 +524,10 @@
         "community_labor_united",
         "green_energy_consumers_alliance",
         "chinese_progressive_association",
-        "metropolitan_area_planning_council"
+        "metropolitan_area_planning_council",
+        "fairmount_indigo_cdc_collaborative"
       ],
-      "member_count": 14,
+      "member_count": 15,
       "projects": [],
       "events": [],
       "actions": [],
@@ -537,7 +548,7 @@
       ],
       "lat": 42.6584,
       "lng": -71.1376,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:29.458Z",
       "abbrev": "ACL",
       "logo": "logos/andover_climate_lobby.png",
       "profile": {
@@ -568,7 +579,7 @@
       ],
       "lat": 42.394469,
       "lng": -71.167221,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:29.929Z",
       "abbrev": "BHS CAC",
       "website": "https://www.belmont.k12.ma.us/o/bhs/page/activities-and-clubs/",
       "logo": "logos/belmont_high_school_climate_club.png",
@@ -607,7 +618,7 @@
       ],
       "lat": 42.666443,
       "lng": -72.485125,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:30.629Z",
       "abbrev": "NHM Ecoleaders",
       "website": "https://www.nmhschool.org/purpose/sustainability",
       "logo": "logos/northfield_mount_hermon_ecoleaders.png",
@@ -640,7 +651,7 @@
       ],
       "lat": 42.506298,
       "lng": -70.91156,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:31.022Z",
       "abbrev": "SHS Sustainability Club",
       "logo": "logos/salem_high_school_sustainability_club.png",
       "profile": {
@@ -661,7 +672,7 @@
       ],
       "lat": 42.338799,
       "lng": -71.303836,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:31.421Z",
       "abbrev": "SEA Weston",
       "website": "https://www.westonschools.org/high/student-activities-overview-handbook/students-for-environmental-action/",
       "logo": "logos/students_for_environmental_action_at_weston_high_school.png",
@@ -681,17 +692,43 @@
       "coalition_ids": [
         "mycc"
       ],
-      "lat": 42.313694,
-      "lng": -71.186223,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "lat": 42.314331,
+      "lng": -71.187458,
+      "last_activity": "2026-12-11T15:42:14.877Z",
       "abbrev": "NSHS Environmental Club",
       "logo": "logos/newton_south_high_school_environmental_club.png",
+      "topic_tags": [
+        "climate_change",
+        "environmental_issues",
+        "sustainability"
+      ],
+      "social_links": "https://nshs.sustainabilitysquad, https://@nshs.sustainabilitysqaud, https://@nshs.sustainabilitysquad",
       "profile": {
         "geo_precision": "exact"
       },
       "coalition_weights": {
         "mycc": 1
-      }
+      },
+      "projects": [
+        {
+          "id": "pr_food_recovery_program",
+          "name": "Food Recovery Program",
+          "description": "Recover unwanted/discarded fruit to be donated to local food banks",
+          "status": "active",
+          "skills_needed": [],
+          "host_org_id": "newton_south_high_school_environmental_club",
+          "verified": true
+        },
+        {
+          "id": "pr_thrift_swap",
+          "name": "Thrift Swap",
+          "description": "Organize a thrift swap event",
+          "status": "active",
+          "skills_needed": [],
+          "host_org_id": "newton_south_high_school_environmental_club",
+          "verified": true
+        }
+      ]
     },
     {
       "id": "andover_high_school_environmental_club",
@@ -704,7 +741,7 @@
       ],
       "lat": 42.657164,
       "lng": -71.155496,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:32.848Z",
       "logo": "logos/andover_high_school_environmental_club.png",
       "profile": {
         "geo_precision": "exact"
@@ -724,7 +761,7 @@
       ],
       "lat": 42.406969,
       "lng": -71.18172,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:33.309Z",
       "website": "https://www.belmonthill.org/academics/sustainability-at-belmont-hill/environmental-courses-groups-and-trips",
       "logo": "logos/belmont_hill_sustainability_club.png",
       "profile": {
@@ -766,7 +803,7 @@
       ],
       "lat": 42.256561,
       "lng": -71.069991,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:34.104Z",
       "website": "https://www.milton.edu/about/sustainability-at-milton/student-involvement/",
       "logo": "logos/lorax_at_milton_academy.png",
       "profile": {
@@ -802,7 +839,7 @@
       ],
       "lat": 42.337886,
       "lng": -71.101128,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:34.520Z",
       "abbrev": "BLS YouthCAN",
       "website": "https://www.bostonlatinschoolyouthcan.org/about.html",
       "logo": "logos/boston_latin_school_youthcan.png",
@@ -856,7 +893,7 @@
       ],
       "lat": 42.3505,
       "lng": -71.105399,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:34.953Z",
       "abbrev": "BU ESO",
       "website": "https://www.bu.edu/earth/community/student-organizations/environmental-student-organization-eso/",
       "logo": "logos/boston_university_environmental_student_organization.png",
@@ -878,7 +915,7 @@
       ],
       "lat": 42.596479,
       "lng": -72.620842,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:35.797Z",
       "website": "https://fourriverscharter.org/",
       "logo": "logos/four_rivers_climate_club.png",
       "social_links": "https://www.facebook.com/groups/fourriverscommunity, https://facebook.com/frcps, https://instagram.com/fourriverspubliccharter",
@@ -900,7 +937,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:36.200Z",
       "abbrev": "YCAN",
       "website": "https://climateactionnowma.org/building-the-movement/youth-climate-action-now/",
       "logo": "logos/youth_climate_action_now.png",
@@ -924,18 +961,6 @@
           "host_org_id": "youth_climate_action_now",
           "link": "https://sites.google.com/view/ycanupcomingevents/home"
         }
-      ],
-      "actions": [
-        {
-          "id": "youth_climate_action_now_a1",
-          "kind": "role",
-          "name": "Join Youth Climate Action Now",
-          "skills_needed": [],
-          "deadline": null,
-          "description": "Young people can fill out the YCAN interest form to get involved; adult allies can join the mailing list.",
-          "link": "https://sites.google.com/view/ycanupcomingevents/join-our-team",
-          "host_org_id": "youth_climate_action_now"
-        }
       ]
     },
     {
@@ -950,7 +975,7 @@
       ],
       "lat": 42.330968,
       "lng": -71.083436,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:36.625Z",
       "abbrev": "REEP by ACE",
       "website": "https://ace-ej.org/",
       "logo": "logos/roxbury_environmental_empowerment_project_by_alternatives_fo.svg",
@@ -980,7 +1005,7 @@
       ],
       "lat": 42.330968,
       "lng": -71.083436,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:37.023Z",
       "abbrev": "ACE",
       "website": "https://ace-ej.org/",
       "logo": "logos/alternatives_for_community_and_environment.png",
@@ -1010,7 +1035,7 @@
       ],
       "lat": 42.330153,
       "lng": -71.083854,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:37.764Z",
       "abbrev": "BSAC",
       "website": "https://www.bostonpublicschools.org/bps-departments/opportunity-youth/bsac",
       "logo": "logos/boston_student_advisory_council.png",
@@ -1051,7 +1076,7 @@
       ],
       "lat": 42.393689,
       "lng": -71.04128,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:38.192Z",
       "abbrev": "Greenroots ECO",
       "website": "https://www.greenrootsej.org/our-work/youth-leadership",
       "logo": "logos/greenroots_eco.png",
@@ -1091,7 +1116,7 @@
       ],
       "lat": 42.299943,
       "lng": -71.063429,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:38.727Z",
       "abbrev": "MassCOSH TLAW",
       "website": "https://masscosh.org/",
       "logo": "logos/masscosh_tlaw_climate_change_and_environmental_justice_team.png",
@@ -1183,8 +1208,14 @@
       ],
       "lat": 42.30213,
       "lng": -71.055953,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-12-06T17:16:20.237Z",
+      "website": "https://treeboston.org",
       "logo": "logos/tree_boston.png",
+      "topic_tags": [
+        "climate_change",
+        "green_infrastructure",
+        "climate_justice"
+      ],
       "social_links": "https://bsky.app/profile/treeboston.bsky.social, https://www.facebook.com/TreesBoston, https://www.instagram.com/trees_boston, https://www.linkedin.com/company/treeboston, https://www.youtube.com/@tree_boston",
       "profile": {
         "geo_precision": "exact"
@@ -1200,7 +1231,14 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "tree_boston",
-          "link": "https://treeboston.org/get-involved/neighborwoods/"
+          "topic_tags": [
+            "climate_change",
+            "green_infrastructure",
+            "climate_justice",
+            "air_pollution"
+          ],
+          "link": "https://treeboston.org/get-involved/neighborwoods/",
+          "verified": true
         },
         {
           "id": "tree_boston_p2",
@@ -1209,7 +1247,13 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "tree_boston",
-          "link": "https://treeboston.org/get-involved/tree-giveaway-program/"
+          "topic_tags": [
+            "climate_change",
+            "green_infrastructure",
+            "climate_justice"
+          ],
+          "link": "https://treeboston.org/get-involved/tree-giveaway-program/",
+          "verified": true
         },
         {
           "id": "tree_boston_p3",
@@ -1218,7 +1262,13 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "tree_boston",
-          "link": "https://treeboston.org/get-involved/tutc/"
+          "topic_tags": [
+            "climate_change",
+            "green_infrastructure",
+            "climate_justice"
+          ],
+          "link": "https://treeboston.org/get-involved/tutc/",
+          "verified": true
         }
       ],
       "events": [
@@ -1231,6 +1281,11 @@
           "description": "Volunteer tree planting event.",
           "verified": true,
           "host_org_id": "tree_boston",
+          "topic_tags": [
+            "climate_change",
+            "green_infrastructure",
+            "climate_justice"
+          ],
           "link": "https://treeboston.org/events/event/tree-planting-at-malcolm-x-park-roxbury/",
           "lat": 42.328638,
           "lng": -71.083454
@@ -1244,6 +1299,10 @@
           "description": "Food, drink and tree-themed activities to support Tree Equity in Boston.",
           "verified": true,
           "host_org_id": "tree_boston",
+          "topic_tags": [
+            "climate_change",
+            "climate_justice"
+          ],
           "link": "https://treeboston.org/events/event/branchingout2026/",
           "lat": 42.315918,
           "lng": -71.049347
@@ -1297,6 +1356,7 @@
           "deadline": null,
           "description": "Sign up to water and mulch street trees, collect tree data, engage tree recipients, or help with outreach and events.",
           "link": "https://treeboston.org/get-involved/voluntreers-program/",
+          "verified": true,
           "host_org_id": "tree_boston"
         }
       ]
@@ -1316,7 +1376,7 @@
       ],
       "lat": 42.35885,
       "lng": -71.059294,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:39.525Z",
       "abbrev": "CWA",
       "website": "https://cleanwater.org/states/massachusetts",
       "logo": "logos/clean_water_action.png",
@@ -1426,7 +1486,7 @@
       ],
       "lat": 42.35885,
       "lng": -71.059294,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:39.944Z",
       "abbrev": "YAC at CWA",
       "website": "https://cleanwater.org/",
       "logo": "logos/youth_action_collaborative_alumni_node_at_clean_water_action.png",
@@ -1448,7 +1508,7 @@
       ],
       "lat": 42.1235,
       "lng": -71.1786,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:40.361Z",
       "website": "https://www.sustainablesharon.org/",
       "logo": "logos/sustainable_sharon_coalition_youth.png",
       "profile": {
@@ -1463,15 +1523,16 @@
       "name": "Massachusetts Youth for Climate Justice",
       "type": "youth_org",
       "geographic_focus": "",
-      "description": "",
+      "description": "MA Youth for Climate Justice is a youth organization of young people fighting for intersectional climate justice in Massachusetts. A member of the Massachusetts Youth Climate Coalition (MYCC), it organizes town halls, meetings and events, lobbying for climate legislation, daily actions, and mutual aid, and shares resources and art with its community.",
       "coalition_ids": [
         "mpf",
         "mycc"
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-09-26T20:27:40.105Z",
       "abbrev": "MA YCJ",
+      "website": "https://www.instagram.com/mayouth4climatejustice/",
       "logo": "logos/ma_youth_for_climate_justice.png",
       "profile": {
         "youth_serving": true,
@@ -1495,7 +1556,7 @@
       ],
       "lat": 42.357347,
       "lng": -71.058236,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:40.791Z",
       "abbrev": "MASSPIRG",
       "logo": "logos/masspirg.png",
       "profile": {
@@ -1520,7 +1581,7 @@
       ],
       "lat": 42.386554,
       "lng": -72.531431,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:41.225Z",
       "abbrev": "MASSPIRG - Amherst",
       "website": "https://masspirg.org/",
       "logo": "logos/masspirg_amherst.png",
@@ -1546,7 +1607,7 @@
       ],
       "lat": 42.357347,
       "lng": -71.058236,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-09-26T00:15:26.767Z",
       "abbrev": "MASSPIRG - Boston",
       "website": "https://masspirg.org/",
       "logo": "logos/masspirg_boston.png",
@@ -1572,7 +1633,7 @@
       ],
       "lat": 42.299943,
       "lng": -71.063429,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:42.243Z",
       "abbrev": "VietAID",
       "website": "https://vietaid.org/",
       "logo": "logos/vietaid.png",
@@ -1602,7 +1663,7 @@
       ],
       "lat": 42.351173,
       "lng": -71.061126,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-29T15:00:00.000Z",
       "abbrev": "MOF",
       "website": "https://mothersoutfront.org/",
       "logo": "logos/mothers_out_front.png",
@@ -1631,7 +1692,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:42.987Z",
       "website": "http://www.citizensinaction.org/",
       "social_links": "https://www.facebook.com/pages/HealthLink/49335502985",
       "profile": {
@@ -1658,7 +1719,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:43.420Z",
       "abbrev": "JCAN",
       "website": "https://jewishclimate.org/",
       "logo": "logos/jewish_climate_action_network.png",
@@ -1801,7 +1862,7 @@
       ],
       "lat": 42.351173,
       "lng": -71.061126,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:43.882Z",
       "abbrev": "MassIPL",
       "website": "https://www.massipl.org/",
       "logo": "logos/massachusetts_interfaith_power_and_light.png",
@@ -1906,7 +1967,7 @@
       ],
       "lat": 42.331279,
       "lng": -72.675518,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:44.260Z",
       "website": "http://envirosho.blogspot.com/",
       "logo": "logos/the_enviro_show_on_wxoj_lp_103_3_fm.png",
       "social_links": "https://www.facebook.com/newmooninthevalley, https://www.instagram.com/enviroshow",
@@ -1947,7 +2008,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:44.647Z",
       "abbrev": "XRY",
       "logo": "logos/xr_youth.png",
       "profile": {
@@ -1973,7 +2034,7 @@
       ],
       "lat": 42.3265,
       "lng": -72.6412,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-09-26T00:15:27.150Z",
       "abbrev": "XR Western Mass",
       "website": "https://xrboston.org/west/",
       "logo": "logos/xr_western_mass.png",
@@ -2001,7 +2062,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:45.059Z",
       "website": "https://actonmass.org/",
       "logo": "logos/act_on_mass.png",
       "profile": {
@@ -2075,7 +2136,7 @@
       "name": "Climate XChange",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "Climate XChange is a nonpartisan nonprofit dedicated to advancing fair, science-backed climate policy at the state level. Its mission is to achieve a rapid and equitable transition to a zero-emissions economy. Through its State Climate Policy Network, it connects policymakers and advocates across the country so states can learn from each other and make their climate policies more ambitious, equitable and durable. It also runs the State Climate Policy Dashboard, which tracks more than 70 climate policies across all 50 states, and hosts regular webinars on topics such as transmission, transit and grid reform.",
       "coalition_ids": [
         "mpf",
         "mycc"
@@ -2084,6 +2145,7 @@
       "lng": -71.0589,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "CXC",
+      "website": "https://climate-xchange.org/",
       "logo": "logos/climate_xchange.png",
       "social_links": "https://www.facebook.com/ClimateXChange, https://www.instagram.com/climate_xchange, https://twitter.com/_ClimateXChange, https://twitter.com/ClimateXChngeMA",
       "profile": {
@@ -2170,7 +2232,7 @@
       ],
       "lat": 42.3265,
       "lng": -72.6412,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:45.453Z",
       "abbrev": "CAN Western MA",
       "website": "https://climateactionnowma.org/",
       "logo": "logos/climate_action_now_western_ma.png",
@@ -2357,19 +2419,28 @@
     {
       "id": "sustainable_milton",
       "name": "Sustainable Milton",
-      "type": "unknown",
+      "type": "501c3",
       "geographic_focus": "Milton",
       "description": "Neighbor-driven nonprofit in Milton, founded in 2006, that runs composting, green electricity, waste reduction and cleanup programs and advocates for local climate action.",
       "coalition_ids": [
         "mpf",
         "mycc"
       ],
-      "lat": 42.2495,
-      "lng": -71.0662,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "lat": 42.249532,
+      "lng": -71.066165,
+      "last_activity": "2026-12-09T18:04:47.082Z",
       "website": "https://www.sustainablemilton.org/",
       "logo": "logos/sustainable_milton.png",
-      "social_links": "https://www.facebook.com/groups/294052982958, https://www.instagram.com/sustainablemiltonma, https://x.com/miltonsustain",
+      "topic_tags": [
+        "climate_action",
+        "compost",
+        "climate_change",
+        "clean_energy",
+        "waste_minimisation",
+        "recycling",
+        "energy_efficiency"
+      ],
+      "social_links": "https://www.facebook.com/groups/294052982958, https://www.instagram.com/sustainablemiltonma, https://x.com/miltonsustain, https://www.facebook.com/298113670046800",
       "profile": {
         "youth_serving": false,
         "school_club": false,
@@ -2389,7 +2460,12 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "sustainable_milton",
-          "link": "https://www.sustainablemilton.org/initiatives/green-your-electricity"
+          "topic_tags": [
+            "clean_energy",
+            "energy"
+          ],
+          "link": "https://www.sustainablemilton.org/initiatives/green-your-electricity",
+          "verified": true
         },
         {
           "id": "sustainable_milton_p2",
@@ -2398,16 +2474,12 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "sustainable_milton",
-          "link": "https://www.sustainablemilton.org/initiatives/curbside-composting"
-        },
-        {
-          "id": "sustainable_milton_p3",
-          "name": "Sustainable Milton strategic goals 2026-27",
-          "description": "Board-adopted goals include more Milton 100% Green enrollments, 600 compost subscribers, school kitchen composting by August 2027, recycling contamination under 10%, and recruiting volunteers by December 2026.",
-          "status": "active",
-          "skills_needed": [],
-          "host_org_id": "sustainable_milton",
-          "link": "https://www.sustainablemilton.org/initiatives/we-need-your-help"
+          "topic_tags": [
+            "compost",
+            "waste_minimisation"
+          ],
+          "link": "https://www.sustainablemilton.org/initiatives/curbside-composting",
+          "verified": true
         },
         {
           "id": "sustainable_milton_p4",
@@ -2416,80 +2488,282 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "sustainable_milton",
-          "link": "https://www.sustainablemilton.org/initiatives/milton-climate-action"
+          "link": "https://www.sustainablemilton.org/initiatives/milton-climate-action",
+          "verified": true
         }
       ],
       "events": [
         {
-          "id": "sustainable_milton_e1",
-          "name": "Reclaim Your Roots: How Native Plants Save Time and Money",
-          "date": "2026-09-30T18:30:00",
-          "location": "Medfield Public Safety Building, 112 North St, Medfield",
-          "end": "2026-09-30T20:00:00",
-          "description": "Talk on identifying and removing invasive plants and replacing lawns and annuals with native perennials.",
-          "host_org_id": "sustainable_milton",
-          "link": "https://events.sustainablemilton.org/event/reclaim-your-roots-how-native-plants-save-time-and-money/",
-          "lat": 42.191103,
-          "lng": -71.31528
-        },
-        {
           "id": "sustainable_milton_e2",
           "name": "Sustainable Milton Coffee Meetup",
-          "date": "2026-10-05T09:30:00",
+          "date": "2027-01-04T08:00:00",
           "location": "Revive & Co., 7 Pleasant Street, Milton",
-          "end": "2026-10-05T10:30:00",
+          "end": "2027-01-04T09:00:00",
           "description": "Sustainable Milton's monthly coffee chat at Revive & Co.: a relaxed gathering to meet sustainably minded neighbors, share ideas and hear about local climate projects. Newcomers welcome.",
-          "recurrence": "Monthly on the first Monday, 9:30-10:30 AM",
+          "recurrence": "Monthly on the first Monday, 8–9 AM",
           "verified": true,
           "host_org_id": "sustainable_milton",
-          "link": "https://events.sustainablemilton.org/event/coffee-meetup-2/2026-10-05/",
+          "link": "https://www.sustainablemilton.org/events",
           "lat": 42.245454,
           "lng": -71.068727
-        },
-        {
-          "id": "sustainable_milton_e3",
-          "name": "Emerging Clean Energy Tech: Balcony Solar, Window Heat Pump & More",
-          "date": "2026-10-14T19:00:00",
-          "location": "Online webinar",
-          "end": "2026-10-14T20:00",
-          "description": "Partner event shared from MassEnergize on the Milton Community calendar.",
-          "verified": true,
-          "host_org_id": "sustainable_milton",
-          "link": "https://events.sustainablemilton.org/event/emerging-clean-energy-tech-balcony-solar-window-heat-pump-more/",
-          "online": true
-        },
-        {
-          "id": "sustainable_milton_e5",
-          "name": "GECA webinar: Heat Pumps and Time-Varying Rates",
-          "date": "2026-10-28T12:00:00",
-          "location": "Online",
-          "end": "2026-10-28T13:00:00",
-          "description": "Green Energy Consumers Alliance webinar on heat pump electricity rates this winter and possible future time-varying rates; advance registration on GECA website.",
-          "host_org_id": "sustainable_milton",
-          "link": "https://events.sustainablemilton.org/event/geca-heat-pumps-and-time-varying-rates/",
-          "online": true
         }
       ],
       "actions": [
-        {
-          "id": "sustainable_milton_a1",
-          "kind": "role",
-          "name": "Volunteer with Sustainable Milton",
-          "skills_needed": [],
-          "deadline": null,
-          "description": "Sustainable Milton is recruiting volunteers at every commitment level, from an hour a month to leading a project, especially in marketing, outreach and event planning.",
-          "link": "https://www.sustainablemilton.org/initiatives/we-need-your-help",
-          "host_org_id": "sustainable_milton"
-        },
         {
           "id": "sustainable_milton_a2",
           "kind": "task",
           "name": "Enroll in Milton 100% Green electricity",
           "skills_needed": [],
           "deadline": null,
-          "description": "Milton residents can use the Milton CEA online form (with a recent electric bill) to enroll in or change to the 100% Green electricity option.",
+          "description": "Milton residents (all Eversource customers) can use the Milton CEA online form, with a recent electric bill, to enroll in or change to the 100% Green electricity option.",
           "link": "https://miltoncea.com/enroll-or-change-your-product/",
-          "host_org_id": "sustainable_milton"
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "location": "Milton, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_subscribe_to_curbside_composting_in_m",
+          "kind": "task",
+          "name": "Subscribe to curbside composting in Milton",
+          "skills_needed": [],
+          "deadline": null,
+          "description": "Milton households can sign up for Black Earth curbside compost pickup to keep food scraps out of the trash.",
+          "link": "https://www.sustainablemilton.org/initiatives/curbside-composting",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_school_kitchen_composting_volunteer",
+          "kind": "role",
+          "name": "School Kitchen Composting Volunteer",
+          "skills_needed": [
+            "Composting basics or willingness to learn",
+            "comfortable in a food service setting",
+            "reliable"
+          ],
+          "deadline": null,
+          "description": "Help kitchen staff at Milton High School and Pierce School compost food scraps. 1–3 hours per week during the school year, flexible schedule.",
+          "link": "https://www.sustainablemilton.org/volunteer-roles/school-kitchen-composting-volunteer",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "public_contact": "info@sustainablemilton.org",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_neighborhood_ambassador_cea_100_green",
+          "kind": "role",
+          "name": "Neighborhood Ambassador – CEA 100% Green Electricity",
+          "skills_needed": [
+            "Connected to your neighborhood",
+            "comfortable talking about energy",
+            "enthusiasm for clean electricity"
+          ],
+          "deadline": null,
+          "description": "Encourage neighbors to switch to Milton 100% Green electricity through informal conversations. 1–3 hours per month; no experience needed.",
+          "link": "https://www.sustainablemilton.org/volunteer-roles/neighborhood-ambassador-%E2%80%93-cea-100%25-green-electricity",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "public_contact": "info@sustainablemilton.org",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_recycling_contamination_audit_volunte",
+          "kind": "role",
+          "name": "Recycling Contamination Audit Volunteer",
+          "skills_needed": [
+            "Detail-oriented",
+            "reliable",
+            "comfortable working outdoors"
+          ],
+          "deadline": null,
+          "description": "Join quarterly curbside recycling contamination audits across Milton neighborhoods. 2–4 hours per audit, outdoors; training provided.",
+          "link": "https://www.sustainablemilton.org/volunteer-roles/recycling-contamination-audit-volunteer",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "public_contact": "info@sustainablemilton.org",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_social_media_and_outreach_volunteer",
+          "kind": "role",
+          "name": "Social Media & Outreach Volunteer",
+          "skills_needed": [
+            "Social media (Facebook",
+            "Instagram",
+            "Nextdoor)",
+            "writing",
+            "organization",
+            "knowledge of Milton community networks"
+          ],
+          "deadline": null,
+          "description": "Help share Sustainable Milton's news and events on Facebook, Instagram and Nextdoor. 2–4 hours per week, ongoing.",
+          "link": "https://www.sustainablemilton.org/volunteer-roles/social-media-outreach-volunteer",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "public_contact": "info@sustainablemilton.org",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_residential_compost_outreach_voluntee",
+          "kind": "role",
+          "name": "Residential Compost Outreach Volunteer",
+          "skills_needed": [
+            "Friendly",
+            "organized",
+            "reliable",
+            "interest in composting or willingness to learn"
+          ],
+          "deadline": null,
+          "description": "Help grow curbside composting sign-ups by promoting the program and answering residents' questions, including outreach to renters, multifamily residents and non-English speakers. 1–3 flexible hours per week through June 2027.",
+          "link": "https://www.sustainablemilton.org/volunteer-roles/residential-compost-outreach-volunteer",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "public_contact": "info@sustainablemilton.org",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_energy_bill_office_hours_volunteer",
+          "kind": "role",
+          "name": "Energy Bill Office Hours Volunteer",
+          "skills_needed": [
+            "Patient",
+            "approachable",
+            "good listener",
+            "familiarity with Milton 100% Green (training provided)"
+          ],
+          "deadline": null,
+          "description": "Help Milton residents understand their electric bills and sign up for Milton 100% Green at periodic office-hours events. 2–4 hours per event; training provided.",
+          "link": "https://www.sustainablemilton.org/volunteer-roles/energy-bill-office-hours-volunteer",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "public_contact": "info@sustainablemilton.org",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_community_outreach_and_events_volunte",
+          "kind": "role",
+          "name": "Community Outreach & Events Volunteer – Recycling Education",
+          "skills_needed": [
+            "Friendly and outgoing",
+            "interest in environmental education",
+            "writing"
+          ],
+          "deadline": null,
+          "description": "Staff tables at community events and share recycling education with Milton residents. 2–4 hours per event, several events a year; weekday daytime or weekend.",
+          "link": "https://www.sustainablemilton.org/volunteer-roles/community-outreach-events-volunteer-%E2%80%93-recycling-education",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "public_contact": "info@sustainablemilton.org",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_volunteer_manager",
+          "kind": "role",
+          "name": "Volunteer Manager",
+          "skills_needed": [
+            "People skills",
+            "communication",
+            "organization",
+            "spreadsheets; volunteer coordination experience a plus"
+          ],
+          "deadline": null,
+          "description": "Recruit, onboard and support volunteers for one of Sustainable Milton's goal areas. 3–5 hours per month, ongoing.",
+          "link": "https://www.sustainablemilton.org/volunteer-roles/volunteer-manager",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "public_contact": "info@sustainablemilton.org",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_get_a_no_cost_mass_save_home_energy_a",
+          "kind": "task",
+          "name": "Get a no-cost Mass Save home energy assessment",
+          "skills_needed": [],
+          "deadline": null,
+          "description": "Milton residents can sign up for a free Mass Save Home Energy Assessment to find ways to cut energy use and lower bills. Homeowners can book at masssave.com; condo residents can go through Mass Save's multifamily program.",
+          "link": "https://www.sustainablemilton.org/post/no-cost-home-energy-assessment",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_switch_your_home_heating_and_cooling_",
+          "kind": "task",
+          "name": "Switch your home heating and cooling to a heat pump",
+          "skills_needed": [],
+          "deadline": null,
+          "description": "Replace fossil-fuel heating with an efficient heat pump, ideally when an old system needs replacing or you're adding air conditioning. Start with a free Mass Save assessment, compare installer quotes, and choose Mass Save–qualified equipment to get rebates.",
+          "link": "https://www.sustainablemilton.org/post/green-heating-and-air-conditioning",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_install_rooftop_solar",
+          "kind": "task",
+          "name": "Install rooftop solar",
+          "skills_needed": [],
+          "deadline": null,
+          "description": "Turn your home into a clean energy power plant. Get competing bids (e.g., through EnergySage), review Milton's solar permitting checklist, talk with neighbors who have solar, and use net metering and state incentives.",
+          "link": "https://www.sustainablemilton.org/post/rooftop-solar",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_eat_a_more_plant_based_diet",
+          "kind": "task",
+          "name": "Eat a more plant-based diet",
+          "skills_needed": [],
+          "deadline": null,
+          "description": "Cut your food's climate impact by eating less beef, lamb and cheese—no need to go fully vegetarian. Start with a weekly meatless day and try new plant-based recipes.",
+          "link": "https://www.sustainablemilton.org/post/eat-a-more-plant-based-diet",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
+        },
+        {
+          "id": "ac_drive_an_electric_vehicle",
+          "kind": "task",
+          "name": "Drive an electric vehicle",
+          "skills_needed": [],
+          "deadline": null,
+          "description": "Buy or lease an EV to cut emissions and running costs. Compare models with PlugStar, check DriveGreen for dealer discounts, take a test drive, and claim the Massachusetts MOR-EV rebate.",
+          "link": "https://www.sustainablemilton.org/post/drive-an-electric-vehicle",
+          "verified": true,
+          "host_org_id": "sustainable_milton",
+          "location": "Milton, Norfolk, MA",
+          "lat": 42.249532,
+          "lng": -71.066165
         }
       ]
     },
@@ -2498,7 +2772,7 @@
       "name": "Elders Climate Action Massachusetts",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "Elders Climate Action Massachusetts, a chapter of the national Elders Climate Action, mobilizes elders to address the climate crisis while there is still time to protect the well-being of our grandchildren and future generations. Its volunteer activists reach out, teach and organize in their communities, advocate for key climate legislation, and share powerful personal stories from their life experience with policymakers. The chapter holds monthly Chapter Meetings and Deep Dialogues, publishes legislative priorities, and supports environmental justice communities in their efforts to protect themselves and take climate action.",
       "coalition_ids": [
         "mpf",
         "mycc"
@@ -2507,6 +2781,7 @@
       "lng": -71.0589,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "ECA Mass",
+      "website": "https://ecamass.org/",
       "logo": "logos/elders_climate_action_mass.png",
       "social_links": "https://www.facebook.com/ecamasschapter",
       "profile": {
@@ -2706,13 +2981,14 @@
       "name": "Mass Audubon Wellfleet Bay Wildlife Sanctuary",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "Mass Audubon's Wellfleet Bay Wildlife Sanctuary is a 1,183-acre sanctuary in South Wellfleet, overlooking Wellfleet Harbor on Cape Cod. Five miles of trails, including half a mile that is universally accessible, lead through a panoramic salt marsh, sandy barrier beach and pine woodlands that attract a wide array of wildlife. The sanctuary's nature center is open daily, and it offers programs, camps, volunteer opportunities and conservation projects.",
       "coalition_ids": [
         "mycc"
       ],
       "lat": 41.9376,
       "lng": -70.0295,
       "last_activity": "2026-09-25T13:38:29.000Z",
+      "website": "https://www.massaudubon.org/places-to-explore/wildlife-sanctuaries/wellfleet-bay",
       "logo": "logos/mass_audubon_wellfleet_bay_wildlife_sanctuary.png",
       "profile": {
         "youth_serving": false,
@@ -2806,14 +3082,14 @@
       "name": "Sunrise Boston",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "Sunrise Boston is Boston's hub of the Sunrise Movement, building a youth movement to stop climate change and create millions of good jobs. As part of the national movement, the hub organizes young people in and around Boston to take action, and supports national Sunrise campaigns such as ICE Out For Good and the Green New Deal for Communities. New members can sign up through the hub's interest form.",
       "coalition_ids": [
         "mpf",
         "mycc"
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-09-26T00:15:28.279Z",
       "website": "https://www.sunrisemovement.org/",
       "logo": "logos/sunrise_boston.png",
       "profile": {
@@ -2921,14 +3197,14 @@
       "name": "Sunrise Amherst",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "The Amherst Sunrise Movement is the Amherst hub of the national Sunrise Movement: youth activists fighting for good jobs and a livable future. The hub holds regular hub meetings and organizes locally, from canvassing and election-day work to walkouts, Earth Day events, farmers market tabling and art in Amherst. It is a supporter of the Massachusetts Youth Climate Coalition (MYCC).",
       "coalition_ids": [
         "mycc"
       ],
       "lat": 42.3732,
       "lng": -72.5199,
-      "last_activity": "2026-09-25T13:38:29.000Z",
-      "website": "https://hubs.sunrisemovement.org/amherst/",
+      "last_activity": "2026-09-26T00:15:28.697Z",
+      "website": "https://www.instagram.com/sunrisemvmt_amherst/",
       "logo": "logos/sunrise_amherst.png",
       "profile": {
         "youth_serving": false,
@@ -2952,7 +3228,7 @@
       ],
       "lat": 42.443,
       "lng": -71.229,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-09-26T00:15:29.097Z",
       "website": "https://www.sunrisemovement.org/",
       "logo": "logos/sunrise_lexington.png",
       "profile": {
@@ -2977,7 +3253,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0942,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-09-26T20:11:30.195Z",
       "abbrev": "MIT SEA",
       "logo": "logos/mit_sea.png",
       "profile": {
@@ -2995,7 +3271,7 @@
       "name": "Unitarian Universalist Mass Action",
       "type": "school_club",
       "geographic_focus": "",
-      "description": "",
+      "description": "UU Mass Action, founded in 2006, organizes and mobilizes the 20,000 Unitarian Universalists and 142 congregations in Massachusetts to confront oppression, always in partnership with larger campaigns and coalitions. On climate, it is committed to environmental justice, the abolition of dirty fuels, and a just transition to 100% renewable clean energy, centering the communities of color and low-income communities on the frontlines. It is a planning-team member and convener of Mass Power Forward, part of the MA Renews Alliance and the Environmental Justice Table, and hosts a monthly UU Climate Justice Leader Team. It also supports campaigns with GreenRoots, Fore River Residents Against the Compressor Station and Arise for Social Justice.",
       "coalition_ids": [
         "ejlt",
         "scjc",
@@ -3005,6 +3281,7 @@
       "lng": -71.0589,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "UU Mass Action",
+      "website": "https://www.uumassaction.org/",
       "logo": "logos/unitarian_universalist_mass_action.png",
       "profile": {
         "youth_serving": true,
@@ -3149,7 +3426,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:46.260Z",
       "abbrev": "MCAN",
       "website": "https://www.massclimateaction.org/",
       "logo": "logos/massachusetts_climate_action_network.png",
@@ -3245,7 +3522,7 @@
       "name": "Pipeline Awareness Network Northeast",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "The Pipeline Awareness Network for the Northeast (PLAN-NE), based in Cummington, has been active since 2014, when it emerged alongside about 50 local and regional groups opposing Kinder Morgan's Northeast Energy Direct pipeline proposal. It educates the public about fossil fuel infrastructure and its alternatives, works to protect people and the environment from that infrastructure, and promotes energy efficiency and lower-impact solutions. Much of its work is outreach to affected landowners, town officials and residents, alongside legal and regulatory advocacy and support for similar groups.",
       "coalition_ids": [
         "mpf"
       ],
@@ -3277,7 +3554,7 @@
       ],
       "lat": 42.35588,
       "lng": -71.056401,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:46.644Z",
       "website": "https://www.sierraclub.org/massachusetts",
       "logo": "logos/sierra_club.png",
       "profile": {
@@ -3366,7 +3643,7 @@
       "name": "Coalition for Social Justice",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "The Coalition for Social Justice (CSJ) is a grassroots organization founded in 1994 to bring together people affected by and concerned about poverty to advocate for economic opportunity, seen through a race and gender lens. CSJ develops leaders from low-income communities and builds campaigns on economic survival issues, through multilingual door-to-door canvassing, phone outreach and voter engagement. Its base is in Brockton, Fall River and New Bedford, with reach into Taunton, Attleboro, southern Boston and Falmouth, and volunteers work on issues including environmental justice, transit fares, childcare and the Fair Share Amendment. CSJ is a founding member and co-chair of Raise Up Massachusetts.",
       "coalition_ids": [
         "mpf",
         "gjc"
@@ -3375,6 +3652,7 @@
       "lng": -70.947443,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "CSJ",
+      "website": "https://coalitionforsocialjustice.org/",
       "logo": "logos/coalition_for_social_justice.png",
       "social_links": "https://www.facebook.com/coalitionforsocialjustice, https://www.instagram.com/coalitionforsocialjustice, https://twitter.com/PeopleforCSJ",
       "profile": {
@@ -3406,7 +3684,7 @@
       "name": "Fore River Residents Against the Compressor Station",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "Fore River Residents Against the Compressor Station (FRRACS) is a community-based group of residents of Weymouth, Quincy, Braintree and the wider South Shore opposing the 7,700-horsepower fracked-gas compressor station that Enbridge built next to the Fore River Bridge in North Weymouth, part of the Atlantic Bridge pipeline. FRRACS warns that the station threatens the health, safety, environment and economy of the South Shore, from noise and toxic pollution to the risk of accidents in the most densely populated coastal location ever chosen for a compressor station. The group keeps residents informed and involved, works alongside local officials and allied organizations, and supports local efforts such as Braintree's community air-sensor program.",
       "coalition_ids": [
         "mpf"
       ],
@@ -3414,6 +3692,7 @@
       "lng": -70.9662,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "FRRACS",
+      "website": "https://www.nocompressor.com/",
       "logo": "logos/fore_river_residents_against_the_compressor_station.png",
       "social_links": "https://bsky.app/profile/frracs.bsky.social, https://www.facebook.com/ForeRiverResidentsAgainstCompressorStation, https://www.facebook.com/Back-River-Watershed-Association-345912222170505, https://www.facebook.com/Idlewell-Education-Improvement-Association-1421111418123245, https://www.facebook.com/sustainablebraintree, https://www.instagram.com/frracs",
       "profile": {
@@ -3492,7 +3771,7 @@
       ],
       "lat": 42.393689,
       "lng": -71.04128,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:47.096Z",
       "website": "https://www.greenrootschelsea.org/",
       "logo": "logos/greenroots.png",
       "profile": {
@@ -3607,7 +3886,7 @@
       "name": "350 Massachusetts",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "350 Mass is a statewide, grassroots, member-led, campaign-focused network working to end fossil fuel dependency and secure a just transition to a clean energy future. Part of the Better Future Project, it advocates for deep systemic change through public policy, direct action, coalitions, education and community organizing, with a focus on how Massachusetts can meet its climate goals through legislation, regulation and local action. Its work is led by members through statewide working groups and local chapters called “nodes,” from the Berkshires to Cape Cod, and it centers the communities most affected by climate change.",
       "coalition_ids": [
         "mpf",
         "hero"
@@ -3616,6 +3895,7 @@
       "lng": -71.0589,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "350MA",
+      "website": "https://350mass.betterfutureproject.org/",
       "logo": "logos/350ma.png",
       "profile": {
         "youth_serving": false,
@@ -3666,10 +3946,10 @@
     },
     {
       "id": "350ma_cape_cod",
-      "name": "350 Massachusetts Cape Cod",
+      "name": "Cape Climate Action",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "Cape Climate Action, the Cape Cod node of 350 Mass, is building a grassroots volunteer organization of people across Cape Cod who want to be part of solving the climate crisis. Its dual priorities are cutting carbon pollution from burning oil and gas and making Cape communities more resilient to rising seas and intensifying storms. The group supports permanent land preservation, builds local climate action networks to help towns cut emissions and build resilience, and organizes for regional action, such as opposing a major expansion of the gas pipeline under the Cape Cod Canal. It publishes Cape Climate News, a free monthly update on local climate action.",
       "coalition_ids": [
         "mpf"
       ],
@@ -3677,6 +3957,7 @@
       "lng": -70.2962,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "350MA Cape Cod",
+      "website": "https://capeclimateaction.org/",
       "logo": "logos/350ma_cape_cod.png",
       "profile": {
         "youth_serving": false,
@@ -3694,7 +3975,7 @@
       "name": "350 Massachusetts Central Massachusetts",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "350 Central Mass is an all-volunteer, grassroots climate-action organization based in Central Massachusetts, “the heart of the Commonwealth.” An affiliate of 350.org and 350 Mass, it works locally, nationally and globally to end our dependence on fossil fuels and ensure a livable planet, with climate justice for all people. Its principles call for eliminating fossil fuels and fossil-fuel infrastructure, with special attention to economically marginalized communities, people of color and Indigenous peoples, who have been most at risk from that infrastructure. Volunteers choose the group's action priorities and meet regularly on Zoom.",
       "coalition_ids": [
         "mpf"
       ],
@@ -3702,6 +3983,7 @@
       "lng": -71.8023,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "350MA Central Mass",
+      "website": "https://www.350centralmass.org/",
       "logo": "logos/350ma_central_mass.png",
       "social_links": "https://www.facebook.com/350-Central-Mass-472347592844271, https://www.instagram.com/350_central_mass, https://twitter.com/350CentralMass",
       "profile": {
@@ -3713,37 +3995,14 @@
       },
       "coalition_weights": {
         "mpf": 2
-      },
-      "projects": [
-        {
-          "id": "350ma_central_mass_p1",
-          "name": "350 Central Mass priorities",
-          "description": "All-volunteer 350 Mass affiliate working on ending fossil fuel dependence, electrifying everything and environmental justice in Central Massachusetts, including support for the Fix the Grid campaign.",
-          "status": "active",
-          "skills_needed": [],
-          "host_org_id": "350ma_central_mass",
-          "link": "https://www.350centralmass.org/"
-        }
-      ],
-      "actions": [
-        {
-          "id": "350ma_central_mass_a1",
-          "kind": "task",
-          "name": "Join 350 Central Mass",
-          "skills_needed": [],
-          "deadline": null,
-          "description": "Join the volunteer group; meetings are held on Zoom and all are welcome. Contact the group through its website for the link.",
-          "link": "https://www.350centralmass.org/get-involved",
-          "host_org_id": "350ma_central_mass"
-        }
-      ]
+      }
     },
     {
       "id": "350ma_berkshires",
       "name": "350 Massachusetts Berkshires",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "The 350 Mass Berkshires node formed in 2014 and immediately joined the fight against the Northeast Energy Direct pipeline, which was defeated, and the Connecticut Expansion pipeline in Sandisfield. Its members come from many of Berkshire County's 32 towns and support countywide and town efforts to build more just, sustainable, fossil-fuel-free communities. The node has helped Berkshire towns earn Mass Green Communities grants, supported low-cost clean electricity through community aggregation, and helped organize the annual Berkshire Earth Expo. Today it is working with other groups and residents to shut down three old, polluting peaker plants in Berkshire County.",
       "coalition_ids": [
         "mpf"
       ],
@@ -3751,6 +4010,7 @@
       "lng": -73.2454,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "350MA Berkshires",
+      "website": "https://350mass.betterfutureproject.org/350mass_berkshires",
       "logo": "logos/350ma_berkshires.png",
       "profile": {
         "youth_serving": false,
@@ -3768,7 +4028,7 @@
       "name": "Berkshire Environmental Action Team",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "Berkshire Environmental Action Team (BEAT) is a nonprofit that protects the environment for wildlife, in support of the natural world that sustains us all, through stewardship, education and outreach, and watchdogging across Berkshire County and western Massachusetts. It works to protect wetlands and wildlife corridors, educate the public, develop community leaders, and respond to threats to the environment. Through its No Fracked Gas in Mass program, BEAT works to dismantle fossil fuel infrastructure, expand clean, well-sited renewable energy, and build a broad social movement for environmental protection.",
       "coalition_ids": [
         "mpf"
       ],
@@ -3776,6 +4036,7 @@
       "lng": -73.310084,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "BEAT",
+      "website": "https://www.thebeatnews.org/",
       "logo": "logos/berkshire_environmental_action_team.png",
       "profile": {
         "youth_serving": false,
@@ -3793,7 +4054,7 @@
       "name": "Canton Residents for a Sustainable Equitable Future",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "Canton Residents for a Sustainable Equitable Future (CR4SEF) is an all-volunteer, multigenerational group working to address the accelerating climate crisis and mitigate its effects by advancing environmental justice through public engagement and thoughtful action. It stands in solidarity with the frontline communities most harmed by the fossil fuel industry, and collaborates with local, state and national groups to advance a rapid transition to renewable clean energy, a regenerative and equitable economy, and a healthy future for all communities. Its campaigns include Canton for Renewable Clean Local Energy Now.",
       "coalition_ids": [
         "mpf"
       ],
@@ -3801,6 +4062,7 @@
       "lng": -71.1495,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "CR4SEF",
+      "website": "https://actionnetwork.org/groups/canton-residents-for-a-sustainable-equitable-future",
       "logo": "logos/canton_residents_for_a_sustainable_equitable_future.png",
       "profile": {
         "youth_serving": false,
@@ -3818,7 +4080,7 @@
       "name": "Climate Action Brookline",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "Climate Action Brookline is an all-volunteer group whose mission is to create a greener and healthier future by connecting Brookline residents to ways they can reduce their carbon footprint at home, at work and in the community. It helps people make choices, big and small, in their homes, businesses, transportation and lifestyles that increase energy efficiency and sustainability and help Brookline meet its goal of net zero by 2040. The group produces educational material, advocates for policy and infrastructure changes, and partners with other climate-focused organizations in town. It first met in June 2000, after Brookline joined ICLEI's Cities for Climate Protection program.",
       "coalition_ids": [
         "mpf"
       ],
@@ -3826,6 +4088,7 @@
       "lng": -71.1212,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "CAB",
+      "website": "https://climateactionbrookline.org/",
       "logo": "logos/climate_action_brookline.png",
       "profile": {
         "youth_serving": false,
@@ -3875,20 +4138,30 @@
     {
       "id": "climate_code_blue",
       "name": "Climate Code Blue",
-      "type": "unknown",
+      "type": "volunteer",
       "geographic_focus": "",
-      "description": "",
+      "description": "Climate Code Blue is a group of physician activists — a medical “code team” responding to a planet in distress — who understand climate change as a public health emergency. They amplify the voices of children, low-income communities and communities of color, those harmed most by fossil fuel pollution and the climate crisis. They support climate advocates and activists in affected communities by providing education at community events, and by writing amicus briefs, op-eds and public statements in support of local, grassroots action.",
       "coalition_ids": [
         "mpf"
       ],
-      "lat": 42.3601,
-      "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "lat": 42.351465,
+      "lng": -71.060177,
+      "last_activity": "2026-12-11T18:00:59.843Z",
+      "website": "https://www.climatecodeblue.org/",
       "logo": "logos/climate_code_blue.png",
+      "topic_tags": [
+        "effects_of_climate_change_on_human_healt",
+        "climate_justice",
+        "climate_change",
+        "air_pollution",
+        "green_new_deal",
+        "education"
+      ],
       "profile": {
         "youth_serving": false,
         "school_club": false,
         "hub": false,
+        "membership_size": "24",
         "geo_precision": "approx"
       },
       "coalition_weights": {
@@ -3909,7 +4182,7 @@
       ],
       "lat": 42.354325,
       "lng": -71.058595,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:47.610Z",
       "abbrev": "CLF",
       "logo": "logos/conservation_law_foundation.png",
       "social_links": "https://www.facebook.com/EngagingNetworks, https://www.linkedin.com/company/engaging-networks, https://twitter.com/engagingnetwork, https://www.youtube.com/channel/UCqBM6ELz6JXX3OnzC56xYcw",
@@ -4066,7 +4339,7 @@
       "name": "Jewish Alliance for Law and Social Action",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "The Jewish Alliance for Law and Social Action (JALSA), established in 2001, puts Jewish values into action by engaging the Jewish community and its allies in the pursuit of social, economic, environmental and racial justice. A grassroots, membership-driven nonprofit, it draws on an intergenerational network of individuals, clergy and Jewish organizations across Massachusetts, using community organizing, advocacy, legal strategies and educational workshops to win lasting social and legislative change. Members can join JALSA's issue action teams, including one on climate change.",
       "coalition_ids": [
         "mpf",
         "hero"
@@ -4075,6 +4348,7 @@
       "lng": -71.0589,
       "last_activity": "2026-09-25T13:38:29.000Z",
       "abbrev": "JALSA",
+      "website": "https://www.jalsa.org/",
       "logo": "logos/jewish_alliance_for_law_and_social_action.png",
       "social_links": "https://bsky.app/profile/jalsaboston.bsky.social, https://www.facebook.com/JALSABoston, https://www.instagram.com/jalsa_boston, https://linkedin.com/company/jewish-alliance-for-law-and-social-action, https://www.tiktok.com/@jalsaboston",
       "profile": {
@@ -4116,14 +4390,15 @@
       "name": "Partnership for Policy Integrity",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "The Partnership for Policy Integrity (PFPI) uses data-driven advocacy and litigation to fight for forests, communities and the climate. It grew out of a 2008 effort by scientists and activists alarmed by three large biomass power plants proposed in western Massachusetts, and was founded in 2010 by ecologist Dr. Mary Stuart Booth and Richard Wiles. PFPI provides science and legal support so citizen groups, environmental organizations and policymakers can understand the impacts of energy development on air, water, ecosystems and climate, and its work has grown from local to national and international campaigns on biomass energy, forest policy, fracking and more.",
       "coalition_ids": [
         "mpf"
       ],
       "lat": 42.3732,
       "lng": -72.5199,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-12-10T20:32:09.994Z",
       "abbrev": "PFPI",
+      "website": "https://www.pfpi.net/",
       "logo": "logos/partnership_for_policy_integrity.png",
       "social_links": "https://www.facebook.com/PartnershipForPolicyIntegrity",
       "profile": {
@@ -4144,7 +4419,8 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "partnership_for_policy_integrity",
-          "link": "https://www.pfpi.net/massachusetts-policy/"
+          "link": "https://www.pfpi.net/massachusetts-policy/",
+          "verified": true
         }
       ]
     },
@@ -4159,7 +4435,7 @@
       ],
       "lat": 42.5195,
       "lng": -70.8967,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:48.105Z",
       "abbrev": "SAFE",
       "website": "https://salemsafe.org/",
       "logo": "logos/salem_alliance_for_the_environment.png",
@@ -4253,15 +4529,27 @@
       "name": "Arise for Social Justice",
       "type": "unknown",
       "geographic_focus": "",
-      "description": "",
+      "description": "Arise for Social Justice was founded in 1985 by women on welfare and has grown into a member-led organization of poor and low-income people confronting oppression in all its forms. From its home in Springfield's inner city, Arise takes on housing instability, criminalization, environmental injustice and systemic racism, with those most affected leading the fight. Its mission is to educate, organize and unite low-income people to understand and claim their rights, build collective power and push for structural change, including exposing environmental racism.",
       "coalition_ids": [
         "mpf",
         "scjc"
       ],
-      "lat": 42.103795,
-      "lng": -72.58119,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "lat": 42.10386,
+      "lng": -72.581382,
+      "last_activity": "2026-12-08T17:35:50.721Z",
+      "website": "https://arisespringfield.org/",
       "logo": "logos/arise_for_social_justice.png",
+      "topic_tags": [
+        "climate_change",
+        "climate_justice",
+        "air_pollution",
+        "green_infrastructure",
+        "environmental_justice",
+        "public_transport",
+        "energy_poverty",
+        "education"
+      ],
+      "social_links": "https://www.instagram.com/arisesocialjust, https://www.facebook.com/ariseforsocialjustice, https://www.tiktok.com/@arisesocialjustice",
       "profile": {
         "youth_serving": false,
         "school_club": false,
@@ -4331,7 +4619,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-09-26T00:15:29.863Z",
       "website": "https://www.bodhisara.org/",
       "social_links": "https://www.facebook.com/Bodhisara-Dharma-Community-104393674868176, https://www.youtube.com/channel/UC7EJk-VzESs8dZIK3Cs30YA",
       "profile": {
@@ -4356,7 +4644,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:49.005Z",
       "abbrev": "BCCM",
       "website": "https://bostoncatholicclimate.org/",
       "logo": "logos/boston_catholic_climate_movement.png",
@@ -4396,7 +4684,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:49.478Z",
       "abbrev": "BostonCAN",
       "website": "https://bostonclimateaction.org/",
       "logo": "logos/boston_climate_action_network.png",
@@ -4488,7 +4776,7 @@
       ],
       "lat": 42.0033,
       "lng": -70.6673,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:49.959Z",
       "website": "https://www.capedownwinders.net",
       "logo": "logos/cape_downwinders.png",
       "social_links": "https://www.facebook.com/capedownwinders.info",
@@ -4524,7 +4812,7 @@
       ],
       "lat": 42.331361,
       "lng": -71.06731,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:50.483Z",
       "abbrev": "CERO Co-op",
       "website": "https://www.cero.coop/",
       "logo": "logos/cero_cooperative.png",
@@ -4562,7 +4850,7 @@
       ],
       "lat": 42.355018,
       "lng": -71.062614,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:51.025Z",
       "abbrev": "CRWA",
       "website": "https://www.crwa.org/",
       "logo": "logos/charles_river_watershed_association.png",
@@ -4711,7 +4999,7 @@
       ],
       "lat": 42.673891,
       "lng": -72.882466,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:51.527Z",
       "abbrev": "CAN",
       "website": "https://www.nukebusters.org/",
       "logo": "logos/citizens_awareness_network.png",
@@ -4775,7 +5063,7 @@
       ],
       "lat": 41.6362,
       "lng": -70.9342,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:52.104Z",
       "website": "https://www.climaterealitysouthcoast.com/",
       "logo": "logos/the_climate_reality_project_massachusetts_southcoast.png",
       "profile": {
@@ -4799,7 +5087,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:52.617Z",
       "website": "https://www.climaterealityboston.org/",
       "logo": "logos/the_climate_reality_project_boston_metro_chapter.png",
       "social_links": "https://www.facebook.com/groups/ClimateRealityBostonMetroChapter",
@@ -4897,16 +5185,6 @@
           "description": "Weekly 60-minute drop-in online action events with Climate Changemakers; RSVP and show up, no experience needed.",
           "link": "https://www.climatechangemakers.org/events",
           "host_org_id": "the_climate_reality_project_boston_metro_chapter"
-        },
-        {
-          "id": "the_climate_reality_project__a4",
-          "kind": "task",
-          "name": "Join the Climate Reality Boston Metro chapter",
-          "skills_needed": [],
-          "deadline": null,
-          "description": "Sign up to join the chapter through the Climate Reality Project website.",
-          "link": "https://www.climaterealityboston.org/",
-          "host_org_id": "the_climate_reality_project_boston_metro_chapter"
         }
       ]
     },
@@ -4921,7 +5199,7 @@
       ],
       "lat": 42.330035,
       "lng": -72.676621,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:53.120Z",
       "website": "https://www.cooppower.coop/",
       "logo": "logos/co_op_power_inc.png",
       "profile": {
@@ -4987,7 +5265,7 @@
       ],
       "lat": 42.35809,
       "lng": -71.061802,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:53.608Z",
       "abbrev": "CLU",
       "website": "https://www.massclu.org/",
       "logo": "logos/community_labor_united.png",
@@ -5012,18 +5290,6 @@
           "host_org_id": "community_labor_united",
           "link": "https://massclu.org/green-justice-coalition/"
         }
-      ],
-      "actions": [
-        {
-          "id": "community_labor_united_a1",
-          "kind": "task",
-          "name": "Join the Green Justice Coalition",
-          "skills_needed": [],
-          "deadline": null,
-          "description": "Sign up to get involved with the Green Justice Coalition through the Take Action page.",
-          "link": "https://massclu.org/take-action/",
-          "host_org_id": "community_labor_united"
-        }
       ]
     },
     {
@@ -5037,7 +5303,7 @@
       ],
       "lat": 42.5879,
       "lng": -72.5995,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:54.867Z",
       "abbrev": "CCFC",
       "logo": "logos/concerned_citizens_of_franklin_county.png",
       "profile": {
@@ -5063,7 +5329,7 @@
       ],
       "lat": 42.358219,
       "lng": -71.058645,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:55.399Z",
       "abbrev": "ELM",
       "website": "https://www.environmentalleague.org/",
       "logo": "logos/environmental_league_of_ma.png",
@@ -5137,7 +5403,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:55.881Z",
       "website": "https://faithsciencealliance.org/",
       "logo": "logos/faith_science_alliance.png",
       "profile": {
@@ -5161,7 +5427,7 @@
       ],
       "lat": 42.5879,
       "lng": -72.5995,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:56.373Z",
       "abbrev": "Franklin County CPR Climate Crisis Task Force",
       "website": "https://fccpr.us/task-force/climate-crisis-task-force/",
       "logo": "logos/fccpr_climate_crisis_task_force.png",
@@ -5198,7 +5464,7 @@
       ],
       "lat": 42.4604,
       "lng": -71.3489,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:56.851Z",
       "abbrev": "First Parish in Concord ET",
       "website": "https://firstparish.org/wp/justice/a-green-sanctuary/",
       "logo": "logos/first_parish_in_concord_environmental_team.png",
@@ -5235,7 +5501,7 @@
       ],
       "lat": 42.3736,
       "lng": -71.1097,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:57.325Z",
       "abbrev": "Greater Boston PSR",
       "website": "https://gbpsr.org/",
       "logo": "logos/greater_boston_physicians_for_social_responsibility.png",
@@ -5300,7 +5566,7 @@
       ],
       "lat": 42.3736,
       "lng": -71.1097,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:57.799Z",
       "website": "https://www.greencambridge.org/",
       "logo": "logos/green_cambridge.png",
       "social_links": "https://facebook.com/greencambridge, https://www.instagram.com/greencambridge, https://www.youtube.com/channel/UCk7aQyZ-OAscjjzfsJ43olA",
@@ -5395,7 +5661,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-02T17:22:11.127Z",
       "website": "https://www.greenenergyconsumers.org/",
       "logo": "logos/green_energy_consumers_alliance.png",
       "social_links": "https://bsky.app/profile/geconsumers.bsky.social, https://www.facebook.com/greenenergyconsumers, https://www.linkedin.com/company/mass-energy-consumer-alliance, https://www.youtube.com/user/MassEnergy1982",
@@ -5586,7 +5852,7 @@
       ],
       "lat": 42.337,
       "lng": -71.2092,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:58.736Z",
       "website": "https://greennewton.org/",
       "logo": "logos/green_newton.png",
       "social_links": "https://www.facebook.com/GreenNewtonMA, https://www.instagram.com/green.newton, https://www.linkedin.com/company/green-newton/posts",
@@ -5612,7 +5878,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:59.245Z",
       "profile": {
         "youth_serving": false,
         "school_club": false,
@@ -5634,7 +5900,7 @@
       ],
       "lat": 42.330946,
       "lng": -71.093133,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:20:59.736Z",
       "abbrev": "ISCBCC",
       "website": "https://isbcc.org/",
       "logo": "logos/islamic_society_of_boston_cultural_center.png",
@@ -5661,7 +5927,7 @@
       ],
       "lat": 42.362928,
       "lng": -71.142958,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:00.203Z",
       "website": "https://www.kearsargeenergy.com/",
       "logo": "logos/kearsarge_energy.png",
       "profile": {
@@ -5685,7 +5951,7 @@
       ],
       "lat": 42.0498,
       "lng": -72.5715,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:00.691Z",
       "website": "https://www.facebook.com/LongmeadowPipelineAwarenessGroup/",
       "logo": "logos/longmeadow_pipeline_awareness_group.png",
       "profile": {
@@ -5721,7 +5987,7 @@
       ],
       "lat": 42.40954,
       "lng": -71.328317,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:01.161Z",
       "abbrev": "Mass Audubon",
       "website": "https://www.massaudubon.org/",
       "logo": "logos/mass_audubon.png",
@@ -5896,7 +6162,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:01.640Z",
       "website": "https://massdivest.org/",
       "profile": {
         "youth_serving": false,
@@ -5931,7 +6197,7 @@
       ],
       "lat": 42.39072,
       "lng": -71.120918,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:02.149Z",
       "abbrev": "MAPA",
       "website": "https://masspeaceaction.org/",
       "logo": "logos/massachusetts_peace_action.png",
@@ -6025,24 +6291,31 @@
     },
     {
       "id": "mount_grace_land_conservation_trust",
-      "name": "Mount Grace Land Conservation Trust",
-      "type": "unknown",
+      "name": "Mount Grace Land Trust",
+      "type": "501c3",
       "geographic_focus": "North Central and Western Massachusetts",
       "description": "Athol-based land trust that protects natural, agricultural and scenic land and encourages land stewardship in North Central and Western Massachusetts.",
       "coalition_ids": [
         "mpf"
       ],
-      "lat": 42.622894,
-      "lng": -72.219148,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "lat": 42.622987,
+      "lng": -72.220247,
+      "last_activity": "2026-12-10T19:48:10.155Z",
       "abbrev": "Mount Grace",
       "website": "https://www.mountgrace.org/",
       "logo": "logos/mount_grace_land_conservation_trust.png",
+      "public_contact": "landtrust@mountgrace.org",
+      "topic_tags": [
+        "climate_change",
+        "climate_justice",
+        "stewardship"
+      ],
       "social_links": "https://www.facebook.com/MountGraceLCT, https://www.instagram.com/mountgracelct, https://www.youtube.com/@mountgracelandtrust8901",
       "profile": {
         "youth_serving": false,
         "school_club": false,
         "hub": false,
+        "membership_size": "950",
         "geo_precision": "exact"
       },
       "coalition_weights": {
@@ -6056,48 +6329,8 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "mount_grace_land_conservation_trust",
-          "link": "https://www.mountgrace.org/conservation/forest-restoration"
-        }
-      ],
-      "events": [
-        {
-          "id": "mount_grace_land_conservatio_e1",
-          "name": "Four Corners Conservation Area Community Input Session 1",
-          "date": "2026-10-03T08:00:00",
-          "location": "Montague, MA (site walk 8-8:45 AM; session 9-11 AM at Sawmill Herb Farm, 119 Old Sunderland Rd)",
-          "end": "2026-10-03T11:00",
-          "description": "Community input on future of Four Corners Conservation Area.",
-          "verified": true,
-          "host_org_id": "mount_grace_land_conservation_trust",
-          "link": "https://www.mountgrace.org/get-involved/events/event/four-corners-conservation-area-community-input-sessions",
-          "lat": 42.517833,
-          "lng": -72.543098
-        },
-        {
-          "id": "mount_grace_land_conservatio_e3",
-          "name": "Four Corners Conservation Area Community Input Session 2",
-          "date": "2026-10-19T17:00:00",
-          "location": "Montague, MA (site walk 5-5:45 PM; session 6-8 PM at Sawmill Herb Farm)",
-          "end": "2026-10-19T20:00",
-          "description": "Second community input session; a November date is TBD.",
-          "verified": true,
-          "host_org_id": "mount_grace_land_conservation_trust",
-          "link": "https://www.mountgrace.org/get-involved/events/event/four-corners-conservation-area-community-input-session-2",
-          "lat": 42.517833,
-          "lng": -72.543098
-        },
-        {
-          "id": "mount_grace_land_conservatio_e4",
-          "name": "2026 Annual Meeting Celebration",
-          "date": "2026-10-25T14:00:00",
-          "location": "New Salem Cider, 67 S Main St, New Salem, MA",
-          "end": "2026-10-25T17:00",
-          "description": "Keynote by Rand Wentworth; $20 per person, RSVP required; guided walk at 4 PM.",
-          "verified": true,
-          "host_org_id": "mount_grace_land_conservation_trust",
-          "link": "https://www.mountgrace.org/get-involved/events/rsvp-fee/2026-annual-meeting",
-          "lat": 42.494577,
-          "lng": -72.330893
+          "link": "https://www.mountgrace.org/conservation/forest-restoration",
+          "verified": true
         }
       ],
       "actions": [
@@ -6109,6 +6342,7 @@
           "deadline": null,
           "description": "Join the volunteer list for work days on invasive species removal and trail work, event help, citizen science, and conservation restriction monitoring.",
           "link": "https://www.mountgrace.org/get-involved/sign-up-to-volunteer",
+          "verified": true,
           "host_org_id": "mount_grace_land_conservation_trust"
         }
       ]
@@ -6124,7 +6358,7 @@
       ],
       "lat": 42.2762,
       "lng": -71.1662,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:03.122Z",
       "abbrev": "NFGiM",
       "website": "https://nofrackedgasinmass.com/",
       "logo": "logos/no_fracked_gas_in_mass.png",
@@ -6172,7 +6406,7 @@
       ],
       "lat": 42.1235,
       "lng": -71.1786,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:03.594Z",
       "website": "https://nosharongaspipeline.org/",
       "profile": {
         "youth_serving": false,
@@ -6196,7 +6430,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:04.034Z",
       "website": "https://octoberengineering.com/",
       "logo": "logos/october_engineering_llc.png",
       "profile": {
@@ -6232,10 +6466,17 @@
       ],
       "lat": 42.35869,
       "lng": -71.05284,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-12-10T18:23:53.741Z",
       "abbrev": "PHMass",
       "website": "https://phmass.org/",
       "logo": "logos/passive_house_massachusetts.png",
+      "topic_tags": [
+        "education",
+        "energy",
+        "climate_change",
+        "green_buildings",
+        "zero_energy_building"
+      ],
       "social_links": "https://bsky.app/profile/phmass.bsky.social, https://www.linkedin.com/company/phmass, https://www.youtube.com/@passivehousemassachusetts",
       "profile": {
         "youth_serving": false,
@@ -6255,7 +6496,8 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "passive_house_massachusetts",
-          "link": "https://phmass.org/"
+          "link": "https://phmass.org/",
+          "verified": true
         }
       ],
       "events": [
@@ -6271,22 +6513,12 @@
           "link": "https://phmass.org/event/simplifying-passive-house-multifamily-certification-with-tomas-oleary/"
         },
         {
-          "id": "passive_house_massachusetts_e3",
-          "name": "Green Building Showcase",
-          "date": "2026-11-04T16:00:00",
-          "location": "",
-          "end": "2026-11-04T21:30",
-          "description": "Partner event organized by Built Environment Plus (https://builtenvironmentplus.org/greenbuildingshowcase/).",
-          "verified": true,
-          "host_org_id": "passive_house_massachusetts",
-          "link": "https://phmass.org/event/green-building-showcase/"
-        },
-        {
           "id": "passive_house_massachusetts_e4",
           "name": "2026 Passive House Symposium: Moving the Market",
-          "date": "2026-12-08",
+          "date": "",
           "location": "",
-          "description": "Annual Passive House Massachusetts symposium; tickets on sale.",
+          "end": "2026-12-08T08:00:00",
+          "verified": true,
           "host_org_id": "passive_house_massachusetts",
           "link": "https://phmass.org/"
         }
@@ -6303,7 +6535,7 @@
       ],
       "lat": 42.026641,
       "lng": -70.676802,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:04.954Z",
       "logo": "logos/pilgrim_coalition.png",
       "social_links": "https://www.facebook.com/TheGrassrootsFund, https://www.linkedin.com/company/grassrootsfund, https://twitter.com/GrassrootsFund_",
       "profile": {
@@ -6339,7 +6571,7 @@
       ],
       "lat": 42.026641,
       "lng": -70.676802,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:05.413Z",
       "website": "https://www.pilgrimwatch.org/",
       "logo": "logos/pilgrim_watch.png",
       "profile": {
@@ -6374,7 +6606,7 @@
       ],
       "lat": 42.358419,
       "lng": -71.061741,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:05.891Z",
       "abbrev": "PDM",
       "website": "https://www.progressivedemsofmass.org/",
       "logo": "logos/progressive_democrats_of_mass.png",
@@ -6413,7 +6645,7 @@
       ],
       "lat": 42.2529,
       "lng": -71.0023,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:06.361Z",
       "abbrev": "QCAN",
       "website": "https://quincycan.org/",
       "logo": "logos/quincy_climate_action_network.png",
@@ -6464,7 +6696,7 @@
       ],
       "lat": 42.352319,
       "lng": -71.059549,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:06.833Z",
       "website": "https://www.resonant.energy/",
       "logo": "logos/resonant_energy.png",
       "social_links": "https://www.facebook.com/resonantenergyllc, https://www.instagram.com/resonant.energy, https://www.linkedin.com/company/resonant.energy, https://twitter.com/Resonant_Energy",
@@ -6500,7 +6732,7 @@
       ],
       "lat": 42.3736,
       "lng": -71.1097,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:07.320Z",
       "website": "https://www.restore.org/",
       "logo": "logos/restore_the_north_woods.png",
       "social_links": "https://www.facebook.com/RESTOREtheNorthWoods, https://www.instagram.com/restorethenorthwoods",
@@ -6576,7 +6808,7 @@
       ],
       "lat": 42.537492,
       "lng": -71.575223,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:07.782Z",
       "website": "https://solardesign.com/",
       "logo": "logos/solar_design_associates.png",
       "social_links": "https://www.facebook.com/pages/Solar-Design-Associates/158984054122416, https://www.linkedin.com/company/1815082",
@@ -6601,7 +6833,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:08.308Z",
       "website": "https://solstice.us/",
       "logo": "logos/solstice_initiative.png",
       "social_links": "https://www.facebook.com/solarforgood, https://www.instagram.com/solarforgood, https://www.linkedin.com/company/solstice-initiative, https://x.com/solarforgood, https://www.youtube.com/channel/UCjxMbusGnWU2UsGHZhvJNQQ/featured",
@@ -6638,7 +6870,7 @@
       ],
       "lat": 41.633371,
       "lng": -70.932904,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:09.011Z",
       "website": "https://actionnetwork.org/groups/south-coast-neighbors-united",
       "logo": "logos/south_coast_neighbors_united.jpg",
       "profile": {
@@ -6674,7 +6906,7 @@
       ],
       "lat": 42.391592,
       "lng": -71.122895,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:09.516Z",
       "website": "https://www.sunwealth.com/",
       "logo": "logos/sunwealth.png",
       "social_links": "https://www.linkedin.com/company/sunwealth",
@@ -6710,7 +6942,7 @@
       ],
       "lat": 42.1235,
       "lng": -71.1786,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:10.011Z",
       "website": "https://www.sustainablesharon.org/",
       "logo": "logos/sustainable_sharon_coalition.png",
       "profile": {
@@ -6781,7 +7013,7 @@
       ],
       "lat": 42.3834,
       "lng": -71.4162,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:10.497Z",
       "website": "https://www.sustainablesudbury.org/",
       "logo": "logos/sustainable_sudbury.png",
       "social_links": "https://www.facebook.com/sustainablesudbury",
@@ -6853,7 +7085,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:10.961Z",
       "website": "https://bostondsa.org/our-work/ecosocialism/",
       "profile": {
         "youth_serving": false,
@@ -6876,7 +7108,7 @@
       ],
       "lat": 41.6688,
       "lng": -70.5495,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:11.673Z",
       "abbrev": "UCCW",
       "profile": {
         "youth_serving": false,
@@ -6899,7 +7131,7 @@
       ],
       "lat": 41.444995,
       "lng": -70.618914,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:12.276Z",
       "website": "https://www.vineyardpower.org/",
       "logo": "logos/vineyard_power_cooperative.png",
       "social_links": "https://www.facebook.com/vineyardpower, https://www.instagram.com/vineyardpower, https://www.linkedin.com/company/vineyard-power/posts",
@@ -6957,7 +7189,7 @@
       ],
       "lat": 42.3709,
       "lng": -71.1828,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:12.840Z",
       "website": "https://watertowncitizens.org/",
       "logo": "logos/watertown_citizens_for_peace_justice_and_the_environment.png",
       "social_links": "https://www.facebook.com/WatertownCitizensPJE, https://www.facebook.com/groups/2522520031139497, https://twitter.com/WCPJE",
@@ -7024,7 +7256,7 @@
       ],
       "lat": 42.562,
       "lng": -72.4062,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:13.450Z",
       "abbrev": "WSFA",
       "website": "https://www.wendellforest.org/",
       "logo": "logos/wendell_state_forest_alliance.png",
@@ -7076,7 +7308,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:13.921Z",
       "abbrev": "XR Boston",
       "website": "https://xrboston.org/",
       "logo": "logos/xr_boston.png",
@@ -7224,7 +7456,7 @@
       ],
       "lat": 42.364008,
       "lng": -71.059944,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:14.423Z",
       "abbrev": "LWVMA",
       "website": "https://lwvma.org/",
       "logo": "logos/league_of_women_voters_of_massachusetts.png",
@@ -7265,7 +7497,7 @@
       ],
       "lat": 42.10182,
       "lng": -72.589429,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:14.926Z",
       "abbrev": "N2N",
       "website": "https://n2nma.org/",
       "logo": "logos/neighbor_to_neighbor_massachusetts.png",
@@ -7314,16 +7546,6 @@
           "host_org_id": "neighbor_to_neighbor_massachusetts"
         },
         {
-          "id": "neighbor_to_neighbor_massach_a2",
-          "kind": "role",
-          "name": "Become a Neighbor to Neighbor member",
-          "skills_needed": [],
-          "deadline": null,
-          "description": "Join Neighbor to Neighbor as a member in Holyoke, Lynn, Springfield, Worcester or statewide.",
-          "link": "https://n2nma.org/take-action/",
-          "host_org_id": "neighbor_to_neighbor_massachusetts"
-        },
-        {
           "id": "neighbor_to_neighbor_massach_a3",
           "kind": "role",
           "name": "Sign up to be a LUCE verifier",
@@ -7348,7 +7570,7 @@
       ],
       "lat": 42.357266,
       "lng": -71.058188,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:15.400Z",
       "website": "https://communityactionworks.org/",
       "logo": "logos/community_action_works.svg",
       "social_links": "https://www.facebook.com/ComActionWorks, https://www.instagram.com/comactionworks, https://twitter.com/comactionworks",
@@ -7406,7 +7628,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:16.104Z",
       "website": "https://www.21csf.org/",
       "social_links": "https://www.facebook.com/21csf, https://twitter.com/21csf",
       "profile": {
@@ -7422,7 +7644,7 @@
       "coalition_ids": [],
       "lat": 42.358219,
       "lng": -71.058645,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:16.602Z",
       "website": "https://acadiacenter.org/",
       "logo": "logos/acadia_center.svg",
       "social_links": "https://www.facebook.com/AcadiaCtr, https://www.instagram.com/acadia_center, https://www.linkedin.com/company/acadia-center, https://x.com/AcadiaCtr, https://www.youtube.com/@acadiacenter",
@@ -7467,7 +7689,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:17.737Z",
       "abbrev": "AFT-Mass",
       "website": "https://ma.aft.org/",
       "logo": "logos/aft_mass.png",
@@ -7523,7 +7745,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:18.277Z",
       "abbrev": "ABL",
       "website": "https://www.ablmass.org/",
       "logo": "logos/alliance_for_business_leadership.png",
@@ -7544,7 +7766,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:19.042Z",
       "abbrev": "Center for Green Schools at US GBC",
       "website": "https://www.centerforgreenschools.org/",
       "logo": "logos/center_for_green_schools_at_us_gbc.png",
@@ -7564,7 +7786,7 @@
       ],
       "lat": 42.348627,
       "lng": -71.063395,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:19.491Z",
       "abbrev": "CPA",
       "website": "https://cpaboston.org/",
       "logo": "logos/chinese_progressive_association.png",
@@ -7589,18 +7811,6 @@
           "host_org_id": "chinese_progressive_association",
           "link": "https://cpaboston.org/programs/green-justice-environmental-justice/"
         }
-      ],
-      "actions": [
-        {
-          "id": "chinese_progressive_associat_a1",
-          "kind": "role",
-          "name": "Volunteer or Become a Member of CPA",
-          "skills_needed": [],
-          "deadline": null,
-          "description": "Fill out the Chinese Progressive Association volunteer interest form or sign up for membership.",
-          "link": "https://cpaboston.org/support/get-involved/",
-          "host_org_id": "chinese_progressive_association"
-        }
       ]
     },
     {
@@ -7612,7 +7822,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:19.977Z",
       "abbrev": "CCL",
       "website": "https://citizensclimatelobby.org/about-ccl/chapters/",
       "logo": "logos/citizens_climate_lobby.png",
@@ -7683,7 +7893,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:20.458Z",
       "abbrev": "CCL",
       "website": "https://citizensclimatelobby.org/chapters/MA_Boston/",
       "logo": "logos/citizens_climate_lobby_boston.png",
@@ -7705,7 +7915,7 @@
       "coalition_ids": [],
       "lat": 42.0834,
       "lng": -70.6023,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:20.978Z",
       "abbrev": "CCL",
       "website": "https://citizensclimatelobby.org/chapters/MA_South_Shore/",
       "logo": "logos/citizens_climate_lobby_south_shore_cape_and_islands.png",
@@ -7729,7 +7939,7 @@
       ],
       "lat": 42.5195,
       "lng": -70.8967,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:21.470Z",
       "abbrev": "CCL North Shore",
       "website": "https://citizensclimatelobby.org/chapters/MA_Northshore/",
       "logo": "logos/citizens_climate_lobby_north_shore_chapter.png",
@@ -7754,7 +7964,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:21.975Z",
       "abbrev": "CHPS",
       "website": "https://chps.net/",
       "logo": "logos/collaborative_for_high_performance_schools.png",
@@ -7772,7 +7982,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:22.455Z",
       "website": "https://coolercommunities.org/",
       "logo": "logos/cooler_communities.png",
       "social_links": "https://www.facebook.com/CoolerCommunities, https://www.instagram.com/coolercommunities",
@@ -7800,7 +8010,7 @@
       "coalition_ids": [],
       "lat": 42.5879,
       "lng": -72.5995,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:22.961Z",
       "abbrev": "FRCOG CHIP",
       "website": "https://frcog.org/",
       "logo": "logos/franklin_county_and_north_quabbin_community_health_improveme.png",
@@ -7833,7 +8043,7 @@
       "coalition_ids": [],
       "lat": 42.2222,
       "lng": -70.9395,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:23.430Z",
       "website": "https://greenweymouth.com/",
       "logo": "logos/green_weymouth.png",
       "social_links": "https://twitter.com/@green_weymouth",
@@ -7856,7 +8066,7 @@
       ],
       "lat": 42.277653,
       "lng": -71.038643,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:24.180Z",
       "abbrev": "MA Senior Action",
       "website": "https://www.masssenioraction.org/",
       "logo": "logos/ma_senior_action.png",
@@ -7946,7 +8156,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:24.694Z",
       "abbrev": "MFAA",
       "website": "https://massfacilities.com/",
       "logo": "logos/mass_facilities_administrators_association.png",
@@ -7966,7 +8176,7 @@
       ],
       "lat": 42.322359,
       "lng": -71.108918,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:25.244Z",
       "abbrev": "Mass JWJ",
       "website": "https://www.massjwj.net/",
       "logo": "logos/massachusetts_jobs_with_justice.png",
@@ -8004,7 +8214,7 @@
       ],
       "lat": 42.355048,
       "lng": -71.061484,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:25.869Z",
       "abbrev": "MAPC",
       "website": "https://www.mapc.org/",
       "logo": "logos/metropolitan_area_planning_council.png",
@@ -8022,7 +8232,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:26.509Z",
       "abbrev": "MTACAN",
       "website": "https://massteacher.org/",
       "logo": "logos/mtacan.png",
@@ -8043,8 +8253,8 @@
       "coalition_ids": [],
       "lat": 42.3736,
       "lng": -71.1097,
-      "last_activity": "2026-09-25T13:38:29.000Z",
-      "abbrev": "CJ-JT Collaborative",
+      "last_activity": "2026-10-01T22:21:27.108Z",
+      "abbrev": "the Collaborative",
       "website": "https://www.umb.edu/ssl/",
       "logo": "logos/northeast_climate_justice_research_collaborative.svg",
       "profile": {
@@ -8072,18 +8282,6 @@
           "host_org_id": "northeast_climate_justice_research_collaborative",
           "link": "https://climateadaptationforum.org/events/"
         }
-      ],
-      "actions": [
-        {
-          "id": "northeast_climate_justice_re_a1",
-          "kind": "task",
-          "name": "Join the Northeast Climate Justice Research Collaborative",
-          "skills_needed": [],
-          "deadline": null,
-          "description": "Local and regional climate justice researchers, whether experienced or new, can join the Collaborative for seed grants, workshops, convenings and a listserv.",
-          "link": "https://www.umb.edu/ssl/collaborative",
-          "host_org_id": "northeast_climate_justice_research_collaborative"
-        }
       ]
     },
     {
@@ -8095,7 +8293,7 @@
       "coalition_ids": [],
       "lat": 42.101109,
       "lng": -72.58623,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:27.683Z",
       "abbrev": "PVAC",
       "website": "https://www.pvasthmacoalition.org/",
       "logo": "logos/pioneer_valley_asthma_coalition.png",
@@ -8141,7 +8339,7 @@
       "coalition_ids": [],
       "lat": 42.366002,
       "lng": -71.103166,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:28.287Z",
       "abbrev": "SBN",
       "website": "https://www.sbnmass.org/",
       "logo": "logos/sustainable_business_network_of_massachusetts.png",
@@ -8174,7 +8372,7 @@
       "coalition_ids": [],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "last_activity": "2026-10-01T22:21:28.865Z",
       "website": "https://www.undauntedk12.org/",
       "logo": "logos/undauntedk12.png",
       "profile": {
@@ -8209,6 +8407,164 @@
           "link": "https://www.undauntedk12.org"
         }
       ]
+    },
+    {
+      "id": "mit_cate",
+      "name": "MIT Climate Action Through Education",
+      "type": "university,501c3",
+      "geographic_focus": "Statewide",
+      "description": "MIT program, based at the MIT Center for Energy and Environmental Policy Research, that provides an interdisciplinary climate action curriculum and teaching materials for K-12 educators. Offering annual conference for educators and students together. MIT CATE is a licensed professional development provider, offering educator professional development workshops.",
+      "coalition_ids": [],
+      "lat": 42.361849,
+      "lng": -71.087801,
+      "last_activity": "2026-12-09T13:03:26.388Z",
+      "abbrev": "MIT CATE",
+      "website": "https://cate.mit.edu/",
+      "public_contact": "cateprogram@mit.edu",
+      "topic_tags": [
+        "education",
+        "climate_action",
+        "curriculum",
+        "climate_change",
+        "energy",
+        "climate_justice"
+      ],
+      "social_links": "https://linkedin.com/company/mit-climate-action-through-education-cate",
+      "profile": {
+        "youth_serving": false,
+        "membership_size": "400"
+      }
+    },
+    {
+      "id": "winsor_conserve_our_world",
+      "name": "Winsor Conserve Our World",
+      "type": "school_club",
+      "geographic_focus": "Boston",
+      "description": "Student sustainability club at the Winsor School that holds film screenings and school-wide assemblies on topics such as fast fashion, encouraging students to buy less and buy better.",
+      "coalition_ids": [],
+      "lat": 42.3398,
+      "lng": -71.1035,
+      "last_activity": "2026-11-18T00:50:00.000Z",
+      "abbrev": "Winsor COW",
+      "website": "https://www.winsor.edu/community-life/student-clubs/",
+      "profile": {
+        "youth_serving": true,
+        "school_club": true
+      }
+    },
+    {
+      "id": "wayland_high_school_green_team",
+      "name": "Wayland High School Green Team",
+      "type": "school_club",
+      "geographic_focus": "Wayland",
+      "description": "Student environmental club at Wayland High School that runs lunch composting, school gardens, a monthly Walk/Ride/Carpool Day and an annual town clean-up, and speaks at Wayland Town Meeting on climate issues.",
+      "coalition_ids": [
+        "mycc"
+      ],
+      "lat": 42.3626,
+      "lng": -71.3615,
+      "last_activity": "2026-11-18T00:50:00.000Z",
+      "abbrev": "WHS Green Team",
+      "website": "https://sites.google.com/student.wayland.k12.ma.us/whsgreenteam-website/our-initiatives",
+      "profile": {
+        "youth_serving": true,
+        "school_club": true
+      },
+      "coalition_weights": {
+        "mycc": 1
+      }
+    },
+    {
+      "id": "commonwealth_school_environmental_club",
+      "name": "Commonwealth School Environmental Club",
+      "type": "school_club",
+      "geographic_focus": "Boston",
+      "description": "Student club at Commonwealth School in Boston that organizes the school's Earth Day Assembly and helps students engage with environmentalism.",
+      "coalition_ids": [],
+      "lat": 42.3519,
+      "lng": -71.0786,
+      "last_activity": "2026-11-18T00:50:00.000Z",
+      "website": "https://www.commschool.org/",
+      "profile": {
+        "youth_serving": true,
+        "school_club": true
+      }
+    },
+    {
+      "id": "solar_united_neighbors",
+      "name": "Solar United Neighbors",
+      "type": "501c3",
+      "geographic_focus": "Statewide",
+      "description": "National nonprofit dedicated to helping people go solar. In Massachusetts it runs the free Energy Champion Program, which trains local leaders to explain clean energy to their neighbors and advance energy justice.",
+      "coalition_ids": [],
+      "lat": 42.3601,
+      "lng": -71.0589,
+      "last_activity": "2026-11-18T00:50:00.000Z",
+      "abbrev": "SUN",
+      "website": "https://solarunitedneighbors.org/massachusetts-energy-champion-program/",
+      "remote": true
+    },
+    {
+      "id": "fairmount_indigo_cdc_collaborative",
+      "name": "Fairmount Indigo CDC Collaborative",
+      "type": "501c3",
+      "geographic_focus": "Boston's Fairmount Corridor: Dorchester, Roxbury, Mattapan and Hyde Park",
+      "description": "Founded in 2004, the Fairmount Indigo CDC Collaborative (FICC) is made up of three Boston CDCs: Codman Square Neighborhood Development Corporation, Dorchester Bay Economic Development Corporation, and Southwest Boston Community Development Corporation. FICC serves the Boston environmental justice neighborhoods united by the Fairmount Commuter Rail Line: Dorchester, Roxbury, Mattapan and Hyde Park. FICC seeks racial, climate, and health equity and justice in our communities through: increased affordable housing, excellent public transit, pathways to good jobs and financial resilience, sustainability innovations, expanded green space and opportunities for active living, and vibrant public places. To see these objectives through, we organize local residents, coordinate action with partners, and advocate for policies which advance climate justice and health equity in the communities we serve.",
+      "coalition_ids": [
+        "mpf",
+        "hero"
+      ],
+      "lat": 42.299485,
+      "lng": -71.064853,
+      "last_activity": "2026-12-08T23:36:31.719Z",
+      "abbrev": "FICC",
+      "website": "https://ficcaction.org/",
+      "logo": "https://drive.google.com/thumbnail?id=1odnX2kpg6IDjlyN26N06mG8yWeKO1HnC&sz=w400",
+      "public_contact": "info@fairmountcollab.org",
+      "topic_tags": [
+        "public_transport",
+        "air_pollution",
+        "environmental_justice",
+        "climate_justice",
+        "green_new_deal",
+        "urban_green_space",
+        "climate_resilience",
+        "heat_wave"
+      ],
+      "profile": {
+        "youth_serving": false,
+        "membership_size": "50+",
+        "geo_precision": "exact"
+      }
+    },
+    {
+      "id": "brandeis_sea",
+      "name": "Brandeis Students for Environmental Action",
+      "type": "school_club",
+      "geographic_focus": "Waltham",
+      "description": "Students for Environmental Action is an organization that focuses on the environment and climate crisis. We aim to spread awareness about the climate crisis, facilitate change both on and off campus, and give Brandeis students the chance to reconnect with nature.",
+      "coalition_ids": [
+        "mycc",
+        "cccc"
+      ],
+      "lat": 42.3657,
+      "lng": -71.2589,
+      "last_activity": "2026-12-09T23:30:00.000Z",
+      "abbrev": "SEA",
+      "website": "https://campusgroups.brandeis.edu/sea/",
+      "topic_tags": [
+        "education",
+        "food_loss_and_waste",
+        "environmental_justice",
+        "community_service"
+      ],
+      "profile": {
+        "youth_serving": true,
+        "school_club": true,
+        "hub": false,
+        "membership_size": "10+",
+        "geo_precision": "approx"
+      }
     }
   ],
   "edges": [
@@ -8629,6 +8985,10 @@
       "target": "community_action_works"
     },
     {
+      "source": "mpf",
+      "target": "fairmount_indigo_cdc_collaborative"
+    },
+    {
       "source": "mycc",
       "target": "andover_climate_lobby"
     },
@@ -8813,6 +9173,14 @@
       "target": "citizens_climate_lobby_north_shore_chapter"
     },
     {
+      "source": "mycc",
+      "target": "wayland_high_school_green_team"
+    },
+    {
+      "source": "mycc",
+      "target": "brandeis_sea"
+    },
+    {
       "source": "ejlt",
       "target": "alternatives_for_community_and_environment"
     },
@@ -8851,6 +9219,10 @@
     {
       "source": "ejlt",
       "target": "community_action_works"
+    },
+    {
+      "source": "cccc",
+      "target": "brandeis_sea"
     },
     {
       "source": "scjc",
@@ -8987,6 +9359,10 @@
     {
       "source": "hero",
       "target": "metropolitan_area_planning_council"
+    },
+    {
+      "source": "hero",
+      "target": "fairmount_indigo_cdc_collaborative"
     }
   ],
   "org_links": [
