@@ -1015,3 +1015,8 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 - Report: Alex Hasha (Sustainable Milton) said the "please confirm your email" link gave an error.
 - Cause: sendVerification_ built the token from 4 unpadded random hex chunks, so ~23% of tokens are 29–31 characters; confirm.html only accepted exactly 32 and showed "This link doesn't work". The sheet script itself accepts 8–64. Of 7 links sent Dec 6–9, 2 were short (Sustainable Milton, Arise for Social Justice).
 - Fix: confirm page accepts 8–64 hex for ?verify= (old links work as soon as Pages deploys); Code.gs pads each chunk so new tokens are always 32 (needs the next sheet script version); test asserts 32.
+
+## 2026-12-13 — Google Analytics, ready for its ID (branch claude/google-analytics)
+- Request (Nathan): "why haven't we added analytics yet? Isn't this an obvious easy use of compute to upgrade the site with little input needed from me?"
+- Done: GA4 tag injected at build into every page but confirm.html (private tokens), only on the live host, query string reduced to map/group/topics, ad features off. One-line switch: GA_MEASUREMENT_ID in src/analytics.config.ts (empty = nothing loads). Privacy policy: new "Visitor statistics" section, removed "uses no tracking or analytics services". Checked: build with no ID adds nothing; with a test ID the tag is on 4 pages, not confirm; snippet run in Node strips ?login= and does nothing on localhost.
+- Waiting: the G- ID from Nathan; his call on giving notice of the policy change first.
