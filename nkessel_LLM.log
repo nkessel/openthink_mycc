@@ -1015,3 +1015,6 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 - Report: Alex Hasha (Sustainable Milton) said the "please confirm your email" link gave an error.
 - Cause: sendVerification_ built the token from 4 unpadded random hex chunks, so ~23% of tokens are 29–31 characters; confirm.html only accepted exactly 32 and showed "This link doesn't work". The sheet script itself accepts 8–64. Of 7 links sent Dec 6–9, 2 were short (Sustainable Milton, Arise for Social Justice).
 - Fix: confirm page accepts 8–64 hex for ?verify= (old links work as soon as Pages deploys); Code.gs pads each chunk so new tokens are always 32 (needs the next sheet script version); test asserts 32.
+
+## 2026-12-14 — Tutorial mockup feedback logged (branch claude/tutorial-feedback-dec14)
+- Nathan's feedback on the Tutorial mockup (org zoom/border/proportions; 1A and 1B identical; fewer highlights, task list or item-by-item ideas; Skip on every step) added to docs/DESIGN.md in his words. The mockup itself was published from another account and its files aren't in the repo, so it wasn't edited here.

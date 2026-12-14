@@ -491,3 +491,14 @@ Nathan, on the hint by the pages (navigation) button:
 > "I want it to work the very best, so doesn't it make sense to allow ppl to sign up with just email and no Google?"
 
 - Someone not yet on file can add a new group with just a typed email. It waits in Needs Review, and once the team approves it, the group goes on the map and they get a link to confirm their email.
+
+## 2026-12-14: Tutorial mockup feedback (open)
+
+> "the can org zoomed in too much and had too big a border-- the proportions and spacing felt off for the org and planets"
+
+> "tutorial 1a and 1b are showing up the same. we should edit what get's highlighted, since some is definitely self-explanatory-- we should come up with ideas-- like giving the user a list of menu options /tasks for interaction, or going item by item. there should be a skip option for each step"
+
+- When the tutorial opens a group, zoom in less and use a smaller border around it, so the group and its planets keep the map's usual proportions and spacing.
+- Tutorial 1A and 1B must look different.
+- Skip what's self-explanatory. Ideas to mock up: a list of menu options / tasks the person picks from, or going item by item.
+- Every step has a Skip.
