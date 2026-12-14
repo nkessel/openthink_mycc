@@ -502,3 +502,7 @@ Nathan, on the hint by the pages (navigation) button:
 - Tutorial 1A and 1B must look different.
 - Skip what's self-explanatory. Ideas to mock up: a list of menu options / tasks the person picks from, or going item by item.
 - Every step has a Skip.
+
+> "we should make a simple version and one that's really top-notch quality"
+
+- Next round: two versions of the tutorial, a simple one and a top-notch one.
