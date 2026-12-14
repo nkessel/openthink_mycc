@@ -57,6 +57,7 @@
 
       el("section", { class: "mk-topic" }, [
         el("h2", { text: "Tutorial" }),
+        el("p", { class: "mk-small", html: '<span class="mk-done">Dec 14:</span> the tutorial now has its own mockup, built on today\u2019s map, with your Dec 14 changes and Tutorial 1 to 3 still open: <a href="https://claude.ai/artifact/SVfv3umaPJRYZgcyuD3mhK" target="_blank" rel="noopener">Tutorial mockup</a>.' }),
         el("p", { class: "mk-quote", text: "“I'd love to replace the static user guide with an interactive tutorial/walkthrough”" }),
         dec("mk-tut-1", "Tutorial 1: how it works", [
           opt("tut1", "A", "Tutorial 1A", "Show and tell: the map dims except one part, a card explains it, and Next moves on."),
