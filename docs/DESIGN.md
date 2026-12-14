@@ -506,3 +506,10 @@ Nathan, on the hint by the pages (navigation) button:
 > "we should make a simple version and one that's really top-notch quality"
 
 - Next round: two versions of the tutorial, a simple one and a top-notch one.
+
+## Rule: every mockup's source lives in the repo (2026-12-14)
+
+Nathan, after another account couldn't edit the Tutorial mockup: "I thought we were saving these so any account could access and edit?"
+
+- An artifact can only be changed by the account that published it, so the repo is the shared copy. Every mockup's files go in `mockups/<name>/` on a branch with a PR, in the same session it's published, with the artifact link in that folder's README.
+- Any account can then republish it from the repo after an edit (as a new artifact if it isn't theirs) and add the new link to the README.
