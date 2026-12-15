@@ -7,6 +7,7 @@
 // it is dragged, and hides while the + menu is open.
 import { h } from "./dom";
 import { api } from "./auth";
+import { count as countUse } from "./usage";
 
 const STORE = "openthink.feedbackPos"; // { side: "left" | "right", y: fraction of the screen height }
 type Pos = { side: "left" | "right"; y: number };
@@ -18,6 +19,7 @@ export type Topic = { name: string; ask: string };
 /** Opens the chat (from the + menu, the note's "let us know" link, or the Accessibility panel's link). */
 export function openFeedback(from = "", topic?: Topic): boolean {
   if (!openPanel) return false;
+  countUse("Chat opened");
   openPanel(from, topic);
   return true;
 }

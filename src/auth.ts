@@ -6,6 +6,7 @@
 import { LIVE_DATA_URL } from "./data.config";
 import { GOOGLE_CLIENT_ID } from "./signin.config";
 import { h } from "./dom";
+import { count as countUse } from "./usage";
 
 export interface Session { token: string; email: string; expires: number; how: string }
 export type Answers = Record<string, string | string[]>;
@@ -79,6 +80,7 @@ export async function submitSignedIn(kind: string, answers: Answers): Promise<Re
 
 /** "Confirm with email": asks for a login link (with the form waiting for it, when there is one). */
 export function requestLoginLink(email: string, kind?: string, answers?: Answers): Promise<Reply> {
+  countUse("Sign in started", { how: "email", form: kind ?? "none" });
   return api(kind ? { action: "emailLink", email, kind, answers } : { action: "emailLink", email });
 }
 
@@ -109,8 +111,9 @@ function loadGoogle(): Promise<GoogleId> {
         callback: async (resp: { credential?: string }) => {
           // Dec 6 (Nathan): "there's a ~1s delay between clicking my account in the popup and it registering on
           // the site. there should be a little animation while loading"
-          if (resp.credential) onGoogleStart?.();
+          if (resp.credential) { onGoogleStart?.(); countUse("Sign in started", { how: "google" }); }
           const r = resp.credential ? await api({ action: "google", credential: resp.credential }) : { ok: false, error: "Google sign-in was cancelled." };
+          if (r.ok) countUse("Signed in", { how: "google" });
           keep(r);
           onGoogle?.(r);
         },
@@ -211,7 +214,7 @@ export function accountButton(): HTMLElement {
     }
   };
   const close = (focus = true) => { setOpen(false); if (focus) btn.focus(); };
-  btn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!isOpen()); });
+  btn.addEventListener("click", (e) => { e.stopPropagation(); if (!isOpen() && !session()) countUse("Sign in opened"); setOpen(!isOpen()); });
   document.addEventListener("click", (e) => { if (!wrap.contains(e.target as Node)) setOpen(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) close(); });
 
@@ -353,6 +356,8 @@ export function handleLoginLink(): void {
     const r = await api({ action: "login", token });
     if (!r.ok) return done(r.error || "That didn't work. Please ask for a new link.");
     keep(r);
+    countUse("Signed in", { how: "email" });
+    if (r.result) countUse("Form sent", { how: "email link" });
     done(`You're signed in as ${r.email} on this device for 30 days.${r.result?.message ? ` ${r.result.message}` : ""}`);
   });
   document.body.appendChild(shade);

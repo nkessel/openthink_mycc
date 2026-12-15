@@ -25,6 +25,7 @@ import { topicsUrl, topicListInfo, onTopicListChange, topicList } from "./topicl
 import { withLiveTags } from "./topiclive";
 import { currentMap, timeZoneFor } from "./maps";
 import type { TopicsFile as FullTopics } from "./topics";
+import { count as countUse } from "./usage";
 
 type DrawerTab = "activity" | "projects" | "events" | "actions" | "coalitions" | "suggested" | "about" | "topics";
 /** The kinds of item in the Activity tab, each with its own filter pill. */
@@ -750,6 +751,7 @@ export function createDrawer(
 
   const api: Drawer = {
     open(node) {
+      if (!el.classList.contains("open") || currentNode?.id !== node.id || currentItem) countUse("Open group", { kind: node.kind });
       currentNode = node;
       currentItem = null;
       // Every group opens on its About tab, with Activity showing everything.
@@ -779,6 +781,7 @@ export function createDrawer(
       if (el.classList.contains("open")) rerender();
     },
     openItem(kind, item, owner) {
+      countUse("Open item", { kind });
       // opened from this group's own details: closing the item goes back to the group
       itemFromGroup = el.classList.contains("open") && !currentItem && currentNode?.id === owner.id;
       currentNode = owner;
