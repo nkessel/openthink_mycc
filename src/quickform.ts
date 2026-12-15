@@ -4,7 +4,7 @@
 // sheet script, which runs the same access checks and review queue as the Google Forms (apps-script/SignIn.gs). Not
 // signed in, "Send with email" emails a login link that sends it. Dec 6 (Nathan): no Google Form links any more
 // ("take out the google form links"); drafts are kept in this browser; an × closes it.
-import FIELDS from "./forms.fields.json";
+import { FIELDS } from "./forms.live"; // the questions, with the map's current coalitions as choices
 import type { Action, Coalition, CoalitionEvent, DataFile, GraphNode, Organization, Project } from "./types";
 import { coalitionLabel, formAnswers, orgLabel } from "./fab";
 import { h } from "./dom";
