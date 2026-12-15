@@ -571,13 +571,17 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
       () => { status.replaceChildren(waitBox("Signing you in\u2026")); });
     extra.append(
       h("p", { class: "acct-heads" }, HEADS_UP),
-      emailBox(status, () => ({ kind, answers: answers() }), (email) => {
+      emailBox(status, () => ({ kind, answers: answers() }), (email, r) => {
         finished = true;
         renderFoot();
         // Board K: a visible result. Still says nothing about whose email is on file (apps-script/SignIn.gs).
-        status.replaceChildren(h("div", { class: "qf-sent" }, "✉️ ", h("b", {}, "Sent."),
-          ` Point people get a login link at ${email} within a few minutes (check Junk too). Not a point person? No email comes, and that’s fine: `,
-          h("b", {}, "the map team will review your changes"), "."));
+        // Dec 14: a new group is only sent once its email is confirmed, so everyone gets a link (r.newGroup).
+        status.replaceChildren(r.newGroup
+          ? h("div", { class: "qf-sent" }, "✉️ ", h("b", {}, "Sent."),
+            ` Check ${email} for a link (look in Junk too). Open it within 15 minutes and press “Log in” to send your new group to the map team for review.`)
+          : h("div", { class: "qf-sent" }, "✉️ ", h("b", {}, "Sent."),
+            ` Point people get a login link at ${email} within a few minutes (check Junk too). Not a point person? No email comes, and that’s fine: `,
+            h("b", {}, "the map team will review your changes"), "."));
       }, { label: "Your email, to confirm it’s you", button: "Send link" }),
       ...(googleEnabled() ? [h("span", { class: "acct-label" }, `Or sign in with Google, then press ${submit.textContent}`), gbox] : []),
     );
