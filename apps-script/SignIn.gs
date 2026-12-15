@@ -6,7 +6,8 @@
  *  - "Confirm with email" (for Yahoo, Hotmail, …): the site sends the email and the filled-in form. If the email
  *    is on the Editors tab (or ADMIN_EMAILS), it gets a one-time link that works for 15 minutes. The link opens
  *    the map, which asks the person to press "Log in" (so email link scanners can't use it up); that signs them in
- *    and sends the waiting form. An email that isn't on file gets no email: its form goes to Needs Review,
+ *    and sends the waiting form. A new group (Dec 14) always gets a link, on file or not, so it is sent signed in.
+ *    Any other form from an email that isn't on file gets no email: it goes to Needs Review,
  *    marked as unconfirmed. The site always shows the same neutral message, so nobody can use it to find out
  *    whose email is on file.
  * Either way the person stays signed in for 30 days: a session token signed with the script property
@@ -26,6 +27,7 @@ var LOGIN_LINK_MINUTES = 15;
 var LOGIN_LINKS_PER_EMAIL = 3; // per 15 minutes, so the form can't be used to flood someone's inbox
 var LOGIN_PREFIX = 'LOGIN_';
 var UNCONFIRMED_PER_HOUR = 20; // forms from emails that aren't on file (see sendLoginLink_)
+var NEW_GROUP_LINKS_PER_HOUR = 20; // confirm links for new groups from emails that aren't on file, all senders together
 var FORM_KINDS = ['org', 'event', 'project', 'action'];
 
 /** Where login links point: the map's home page (override with the script property SITE_URL). */
@@ -180,7 +182,11 @@ function sendLoginLink_(b) {
     if (!a) return { ok: false, error: 'That form could not be read. Please reload the page and try again.' };
     form = { kind: String(b.kind), answers: a };
   }
-  var neutral = form
+  // A new group: everyone gets a link (on file or not), so the reply says so and still shows nobody whose email is on file.
+  var newGroup = !!form && form.kind === 'org' && form.answers[Q.whichOrg] === NEW_ORG;
+  var neutral = newGroup
+    ? 'Sent. Check ' + email + ' for a link (look in Junk too). Open it within ' + LOGIN_LINK_MINUTES + ' minutes and press \u201cLog in\u201d to send your new group to the map team for review.'
+    : form
     ? 'Thanks. If ' + email + ' belongs to a point person for this group, we\'ve emailed a link to log in and send your changes. ' +
       'It works for ' + LOGIN_LINK_MINUTES + ' minutes (check Junk or Spam too). If it doesn\'t, the map team will check your changes.'
     : 'Thanks. If ' + email + ' belongs to a point person, we\'ve emailed a link to log in. It works for ' + LOGIN_LINK_MINUTES +
@@ -194,16 +200,29 @@ function sendLoginLink_(b) {
     }
     cache.put(rateKey, String(sent + 1), LOGIN_LINK_MINUTES * 60);
     var t = readAll_();
-    if (permissionsFor_(email, t.editors).known) {
+    var known = permissionsFor_(email, t.editors).known;
+    if (known || newGroup) {
+      if (!known) {
+        // Dec 14 (Nathan: "Require log in before submitting"): a new group from an email that isn't on file gets a
+        // link too, so it reaches Needs Review signed in with a confirmed email (never "NO EMAIL"). The email holds
+        // none of the form's words, so nobody can use it to send their own text to someone else's inbox.
+        var links = Number(cache.get('NEW_GROUP_HOUR') || 0);
+        if (links >= NEW_GROUP_LINKS_PER_HOUR) {
+          var google = String(PropertiesService.getScriptProperties().getProperty('GOOGLE_CLIENT_ID') || '').trim();
+          return { ok: false, error: 'We can\'t send more links right now. Please try again in an hour' + (google ? ', or sign in with Google.' : '.') };
+        }
+        cache.put('NEW_GROUP_HOUR', String(links + 1), 3600);
+      }
       var token = newToken_();
       cache.put(LOGIN_PREFIX + token, JSON.stringify({ email: email, form: form, exp: Date.now() + LOGIN_LINK_MINUTES * 60000 }), LOGIN_LINK_MINUTES * 60);
       var url = siteUrl_() + '?login=' + token;
-      logChange_(email, 'Sign-in', 'login link sent', '', 'sign-in', '', '', form ? 'waiting to send: ' + FORM_NAMES[form.kind] : '');
+      logChange_(email, 'Sign-in', newGroup ? 'new group link sent' : 'login link sent', '', 'sign-in', '', '', form ? 'waiting to send: ' + FORM_NAMES[form.kind] : '');
       try {
         // Wording chosen by the team (Nov 6–7): personal (first name, group names), thanks near the end.
-        sendMail_(email, 'Your personal login link for the ' + REGION.title, loginEmailBody_(email, t, url, form));
+        if (newGroup) sendMail_(email, NEW_GROUP_SUBJECT_, newGroupEmailBody_(url));
+        else sendMail_(email, 'Your personal login link for the ' + REGION.title, loginEmailBody_(email, t, url, form));
       } catch (e) {
-        return { ok: false, error: 'We couldn\'t send the email right now. Please try again later, or use the Google Form.' };
+        return { ok: false, error: 'We couldn\'t send the email right now. Please try again later' + (newGroup ? '.' : ', or use the Google Form.') };
       }
     } else if (form) {
       // Not on file: no email (nobody has shown this address is theirs). The form waits in Needs Review with no
@@ -218,8 +237,23 @@ function sendLoginLink_(b) {
         try { processSubmission_(form.kind, form.answers, '', null); } finally { NOTE_ = ''; VIA_ = ''; TYPED_EMAIL_ = ''; }
       }
     }
-    return { ok: true, message: neutral };
+    return newGroup ? { ok: true, message: neutral, newGroup: true } : { ok: true, message: neutral };
   });
+}
+
+var NEW_GROUP_SUBJECT_ = 'Confirm your email for the ' + REGION.stateCode + ' climate map';
+
+/** The email a new group's link comes in (Dec 14). No words from the form, so it can't carry anyone else's text. */
+function newGroupEmailBody_(url) {
+  var signOff = String(PropertiesService.getScriptProperties().getProperty('MAIL_NAME') || '').trim() || (REGION.title + ' Team');
+  if (!/^the /i.test(signOff)) signOff = 'The ' + signOff;
+  var map = 'the ' + REGION.stateCode + ' climate map';
+  return 'Hi there,\n\n' +
+    'Please confirm your email so our team can review the group you added to ' + map + '. Open this link and press \u201cLog in\u201d within ' + LOGIN_LINK_MINUTES + ' minutes:\n' +
+    url + '\n\n' +
+    'Once we approve it, your group will appear on the map, and you can update its information anytime. Thank you for adding it!\n\n' +
+    'If you didn\u2019t request this, you can ignore this email. Nothing will be added to the map.\n\n' +
+    'In solidarity and gratitude,\n' + signOff;
 }
 
 /** The "Log in" button on the page a login link opens: one use, then gone. */
