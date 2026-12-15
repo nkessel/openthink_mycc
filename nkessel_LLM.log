@@ -1015,3 +1015,5 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 - Report: Alex Hasha (Sustainable Milton) said the "please confirm your email" link gave an error.
 - Cause: sendVerification_ built the token from 4 unpadded random hex chunks, so ~23% of tokens are 29–31 characters; confirm.html only accepted exactly 32 and showed "This link doesn't work". The sheet script itself accepts 8–64. Of 7 links sent Dec 6–9, 2 were short (Sustainable Milton, Arise for Social Justice).
 - Fix: confirm page accepts 8–64 hex for ?verify= (old links work as soon as Pages deploys); Code.gs pads each chunk so new tokens are always 32 (needs the next sheet script version); test asserts 32.
+
+2026-12-14 (Claude): New groups must confirm their email before reaching Needs Review (Nathan: "Require log in before submitting"). SignIn.gs sends every new-org 'Send link' a login link (no form words in the email, 20/hour cap for addresses not on file); quickform.ts shows the new-group Sent message on r.newGroup. Tests updated. Why: a PowerCorpsBOS submission arrived as NO EMAIL on Dec 14.

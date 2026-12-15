@@ -1272,11 +1272,36 @@ console.log("second round trip (org-owned items, locations, links) OK");
   assert.ok(src.includes(`export const NEW_ORG = ${JSON.stringify(G("NEW_ORG"))};`), "NEW_ORG in src/quickform.ts matches Code.gs");
   const post = (b) => JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify(b) } }).getContent());
   const orgsBefore = ctx.readAll_().orgs.length;
-  const r = post({ action: "emailLink", email: "new-group@example.com", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Brand New Climate Group", [Q.website]: "https://new.example.org" } });
-  assert.ok(r.ok);
+  const reviewsBefore = book["Needs Review"].length;
+  // Dec 14 (Nathan: "Require log in before submitting"): a new group from an email not on file gets a link first;
+  // nothing reaches Needs Review until the link is used, and then it carries that confirmed email.
+  mail.length = 0;
+  const r = post({ action: "emailLink", email: "New-Group@Example.com", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Brand New Climate Group <a href=x>click</a>", [Q.website]: "https://new.example.org" } });
+  assert.ok(r.ok); assert.equal(r.newGroup, true);
+  assert.match(r.message, /^Sent\. Check new-group@example\.com for a link/);
+  assert.equal(book["Needs Review"].length, reviewsBefore, "nothing held before the email is confirmed");
+  const m = mail.find((x) => x.to === "new-group@example.com");
+  assert.ok(m, "a link goes to an email that isn't on file");
+  assert.equal(m.subject, "Confirm your email for the MA climate map");
+  assert.ok(!m.body.includes("Brand New") && !m.body.includes("click"), "no words from the form in the email");
+  assert.match(m.body, /^Hi there,\n\nPlease confirm your email/);
+  const tok = /\?login=([0-9a-f]{32})/.exec(m.body)[1];
+  const li = post({ action: "login", token: tok });
+  assert.ok(li.ok); assert.equal(li.email, "new-group@example.com"); assert.equal(li.result.status, "review");
   const held = review().slice(-1)[0];
-  assert.match(held.reason, /new organization/i);
+  assert.match(held.reason, /^NEW ORG — new organizations are approved by the core team/);
+  assert.equal(held.email, "new-group@example.com", "held with the confirmed email, never NO EMAIL");
   assert.equal(ctx.readAll_().orgs.length, orgsBefore, "nothing added before the team approves");
+  // the same reply for an email on file, so the reply still shows nobody whose email is on file
+  const onFile = post({ action: "emailLink", email: "point@bls.org", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Point Person New Group" } });
+  assert.equal(onFile.newGroup, true); assert.match(onFile.message, /^Sent\. Check point@bls\.org for a link/);
+  // a cap on new-group links to addresses not on file, all senders together
+  cache.NEW_GROUP_HOUR = String(G("NEW_GROUP_LINKS_PER_HOUR"));
+  const capped = post({ action: "emailLink", email: "another@example.com", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Capped Group" } });
+  assert.equal(capped.ok, false); assert.match(capped.error, /try again in an hour/);
+  delete cache.NEW_GROUP_HOUR;
+  // the src/quickform.ts "Sent" box for new groups follows r.newGroup
+  assert.ok(src.includes("r.newGroup"), "the map's form shows the new-group message");
   console.log("new org from the map form OK");
 }
 
@@ -1284,9 +1309,11 @@ console.log("second round trip (org-owned items, locations, links) OK");
 // isn't on file waits in Needs Review; an admin can approve it, and that email becomes a pending point person with a link
 // to confirm (it can edit nothing until then).
 {
-  const post = (b) => JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify(b) } }).getContent());
-  const r = post({ action: "emailLink", email: "Founder@NewGroup.org", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Email Only Climate Group", [Q.website]: "https://emailonly.example.org" } });
-  assert.ok(r.ok);
+  // Since Dec 14 the map no longer sends these (new groups confirm their email first), but older ones can still wait
+  // in Needs Review, so they are made here the way the old "Send link" made them.
+  ctx.NOTE_ = "typed email (not confirmed): founder@newgroup.org"; ctx.VIA_ = "email not confirmed"; ctx.TYPED_EMAIL_ = "founder@newgroup.org";
+  try { ctx.processSubmission_("org", { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Email Only Climate Group", [Q.website]: "https://emailonly.example.org" }, "", null); }
+  finally { ctx.NOTE_ = ""; ctx.VIA_ = ""; ctx.TYPED_EMAIL_ = ""; }
   const idx = book["Needs Review"].length - 1;
   const held = review().at(-1);
   assert.match(held.reason, /^NEW ORG — a new organization from an email not on file/);
