@@ -3680,3 +3680,27 @@ html, body { overflow-x: clip; max-width: 100%; }
 @media (forced-colors: active) {
   .brand { -webkit-text-fill-color: CanvasText; background: none; }
 }
+
+/* Descriptions with formatting (src/richtext.ts): bold, italic, links, bullets, numbered lists. */
+.rt { white-space: normal; }
+.rt .rt-p { margin: 0; }
+.rt .rt-p + .rt-p, .rt .rt-list + .rt-p, .rt .rt-p + .rt-list { margin-top: 0.5em; }
+.rt .rt-list { margin: 0.25em 0; padding-left: 1.4em; }
+.rt .rt-list li + li { margin-top: 0.15em; }
+.rt a { color: var(--accent, #2563eb); text-decoration: underline; overflow-wrap: anywhere; }
+.fmt-hint { font-size: 12px; color: var(--text-faint); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0; text-transform: none; }
+
+/* ---------- "Add/Modify" button (Dec 15, Turibius): a labeled rounded rectangle in the bottom-right corner ---------- */
+.fab-wrap, .drawer.open ~ .fab-wrap { left: auto; right: 24px; bottom: 24px; transform: none; align-items: flex-end; transition: right 0.25s ease; }
+.drawer.open ~ .fab-wrap { right: calc(var(--drawer-w) + 24px); }
+.fab { width: auto; height: 46px; padding: 0 18px 0 14px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+.fab .fab-plus { font-size: 22px; line-height: 1; font-weight: 600; transition: transform 0.2s ease; }
+.fab-wrap.open .fab, .fab-wrap.open .fab:active { transform: none; }
+.fab-wrap .fab:active { transform: scale(0.96); }
+.fab-wrap.open .fab .fab-plus { transform: rotate(45deg); }
+@media (max-width: 720px) {
+  .fab-wrap, .drawer.open ~ .fab-wrap { right: 12px; bottom: 12px; }
+  .fab { width: auto; height: 40px; padding: 0 14px 0 11px; font-size: 14px; gap: 6px; }
+  .fab .fab-plus { font-size: 19px; }
+}

@@ -1018,3 +1018,4 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 
 ## 2026-12-14 — Tutorial mockup feedback logged (branch claude/tutorial-feedback-dec14)
 - Nathan's feedback on the Tutorial mockup (org zoom/border/proportions; 1A and 1B identical; fewer highlights, task list or item-by-item ideas; Skip on every step) added to docs/DESIGN.md in his words. The mockup itself was published from another account and its files aren't in the repo, so it wasn't edited here.
+2026-12-14 (Claude): New groups must confirm their email before reaching Needs Review (Nathan: "Require log in before submitting"). SignIn.gs sends every new-org 'Send link' a login link (no form words in the email, 20/hour cap for addresses not on file); quickform.ts shows the new-group Sent message on r.newGroup. Tests updated. Why: a PowerCorpsBOS submission arrived as NO EMAIL on Dec 14.

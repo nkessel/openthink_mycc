@@ -2,6 +2,7 @@
 // no matter how many Google accounts the browser is signed into. See the API contract in the PR description.
 import { attachPlaceSuggest } from "./placeSuggest";
 import "./confirm.css";
+import { FORMAT_HINT, richHtml } from "./richtext";
 import { LIVE_DATA_URL } from "./data.config";
 import { applyKindStyle } from "./kinds.config";
 import { typeIcon, type IconKind } from "./icons";
@@ -952,7 +953,7 @@ function start(DATA: Obj, token: string, claimP?: Promise<Obj>) {
       return `<div class="topics webrow"><span class="tlabel">${"Website"}:</span>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(w.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, ""))}</a>` : esc(w)}${keys.includes(wf) ? `<button type="button" class="pill-add tedit" data-f="${wf}" aria-expanded="${(pillCard === c.id ? pillOpen : null) === wf}">edit</button>` : ""}</div>`;
     };
     if (!ed) {
-      box.innerHTML = head + (meta ? `<div class="meta">${meta}</div>` : "") + (val(c, "description") ? `<p class="desc${expanded[c.id] ? "" : " clamp"}">${esc(val(c, "description"))}</p><button type="button" class="textbtn showall" hidden>${expanded[c.id] ? "Show less ▴" : "Show all ▾"}</button>` : `<p class="desc empty">No description yet.</p>`)
+      box.innerHTML = head + (meta ? `<div class="meta">${meta}</div>` : "") + (val(c, "description") ? `<div class="desc rt${expanded[c.id] ? "" : " clamp"}">${richHtml(String(val(c, "description")))}</div><button type="button" class="textbtn showall" hidden>${expanded[c.id] ? "Show less ▴" : "Show all ▾"}</button>` : `<p class="desc empty">No description yet.</p>`)
         + webRow()
         + (flags.length ? `<div class="topics"><span class="tlabel">This ${k === "org" ? "group" : esc(one)}:</span>${flags.map((t) => `<span class="tpill flag">${esc(t)}</span>`).join("")}</div>` : "")
         + topicRow()
@@ -963,7 +964,7 @@ function start(DATA: Obj, token: string, claimP?: Promise<Obj>) {
       keys.forEach((key) => {
         const v = val(c, key), id = `f-${esc(c.id)}-${key}`;
         if (key === "school_club") return; // round 7: set from "Type of group"
-        if (key === "description") f += `<label for="${id}">${LABEL[key]}</label><textarea id="${id}" data-k="${key}">${esc(v)}</textarea>`;
+        if (key === "description") f += `<label for="${id}">${LABEL[key]}</label><textarea id="${id}" data-k="${key}" aria-describedby="${id}-fmt">${esc(v)}</textarea><p class="fmt-hint" id="${id}-fmt">${esc(FORMAT_HINT)}</p>`;
         else if (key === "type" || key === "topic_tags" || key === "focus_tags") f += `<label for="${id}-q">${LABEL[key]} <span class="hint">· ${key === "type" ? "pick all that apply" : "type to search ours, or add your own"}</span></label><div class="pk-slot" data-key="${key}"></div>`;
         else if (key === "hq_address") f += `<label for="${id}">${LABEL[key]}</label><input id="${id}" data-k="${key}" value="${esc(v)}" autocomplete="off"><p class="hint">Only used to place your pin. The address itself isn’t shown on the map.</p>`;
         else if (ASK[key]) f += `${LABEL[key] ? `<p class="asklab">${esc(LABEL[key])}</p>` : ""}<label class="askrow"><input type="checkbox" id="${id}" data-k="${key}"${isOn(v) ? " checked" : ""}><span>${ASK[key].text}</span></label><p class="hint">${esc(ASK[key].why)}</p>`;

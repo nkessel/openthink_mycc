@@ -294,7 +294,7 @@ export function accountButton(): HTMLElement {
 }
 
 /** Email field + Send button. With a form (`form()` returns its kind and answers), the form waits for the link. */
-export function emailBox(msg: HTMLElement, form: () => { kind: string; answers: Answers } | undefined, onSent?: (email: string) => void,
+export function emailBox(msg: HTMLElement, form: () => { kind: string; answers: Answers } | undefined, onSent?: (email: string, r: Reply) => void,
   words: { label?: string; button?: string } = {}): HTMLElement {
   // Dec 6 (Nathan): "don't give these outdated examples. no need for example email providers"
   const label = words.label ?? (googleEnabled() ? "Or get a login link by email" : "Get a login link by email");
@@ -309,7 +309,7 @@ export function emailBox(msg: HTMLElement, form: () => { kind: string; answers: 
     const r = await requestLoginLink(email, f?.kind, f?.answers);
     send.disabled = false;
     msg.textContent = r.ok ? r.message : r.error || "That didn't work. Please try again.";
-    if (r.ok) onSent?.(email);
+    if (r.ok) onSent?.(email, r);
   };
   send.addEventListener("click", go);
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } });
