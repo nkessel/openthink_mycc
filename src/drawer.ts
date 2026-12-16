@@ -1,4 +1,5 @@
 import { openQuickForm } from "./quickform";
+import { richText, plainText } from "./richtext";
 import { REGION } from "./region.config";
 import { recurrenceLabel } from "./recurrence";
 import type {
@@ -121,7 +122,7 @@ export function createDrawer(
           ),
         ),
       );
-      head.appendChild(h("div", { class: "desc" }, c.description));
+      head.appendChild(h("div", { class: "desc rt" }, richText(c.description)));
       if (c.focus_tags.length) {
         const tags = h("div", { class: "tags" });
         for (const t of c.focus_tags) {
@@ -149,7 +150,7 @@ export function createDrawer(
       );
       head.appendChild(
         o.description
-          ? h("div", { class: "desc" }, o.description)
+          ? h("div", { class: "desc rt" }, richText(o.description))
           : h("div", { class: "desc faint" }, "No description yet."),
       );
       const tags = h("div", { class: "tags" });
@@ -335,7 +336,7 @@ export function createDrawer(
           "div",
           { class: "item" },
           openName("project", p, owner),
-          h("div", { class: "desc" }, p.description),
+          h("div", { class: "desc rt" }, richText(p.description)),
           h(
             "div",
             { class: "row" },
@@ -391,7 +392,7 @@ export function createDrawer(
           "div",
           { class: "item" },
           openName("action", a, owner),
-          a.description ? h("div", { class: "desc" }, a.description) : null,
+          a.description ? h("div", { class: "desc rt" }, richText(a.description)) : null,
           row,
           itemButtons("action", a),
           staleNotice("action", owner, a.needs_info, a.verified, a),
@@ -491,7 +492,7 @@ export function createDrawer(
     };
     row("Type", "Coalition");
     row("Geographic scope", c.geographic_scope ? c.geographic_scope[0].toUpperCase() + c.geographic_scope.slice(1) : "");
-    row("Description", c.description);
+    row("Description", c.description ? richText(c.description) : "");
     row("Website", c.website ? h("a", { class: "org-website", href: c.website, target: "_blank", rel: "noopener noreferrer" }, c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : undefined);
     row("Social media", c.social_links ? socialLinks(c.social_links) : undefined);
     row("Focus", c.focus_tags.length ? c.focus_tags.map(prettifyTag).join(", ") : "");
@@ -514,7 +515,7 @@ export function createDrawer(
     const p = org.profile || {};
     row("Type", shownType(org.type));
     row("Geographic focus", org.geographic_focus);
-    row("Description", org.description);
+    row("Description", org.description ? richText(org.description) : "");
     row("Website", org.website ? h("a", { class: "org-website", href: org.website, target: "_blank", rel: "noopener noreferrer" }, org.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : undefined);
     row("Social media", org.social_links ? socialLinks(org.social_links) : undefined);
     row("Contact", org.public_contact ? contactLinks(org.public_contact) : undefined);
@@ -614,7 +615,7 @@ export function createDrawer(
     const t = eventTimes(e);
     if (!t) return null;
     const tz = timeZoneFor(owner.id);
-    const details = [e.description, e.link ? `More: ${e.link}` : "", `Hosted by ${owner.name}`].filter(Boolean).join("\n\n");
+    const details = [plainText(e.description), e.link ? `More: ${e.link}` : "", `Hosted by ${owner.name}`].filter(Boolean).join("\n\n");
     const g = new URL("https://calendar.google.com/calendar/render");
     g.searchParams.set("action", "TEMPLATE");
     g.searchParams.set("text", e.name);
@@ -678,7 +679,7 @@ export function createDrawer(
       if (a.urgency) row("Urgency", a.urgency);
       if (a.skills_needed?.length) row("Skills that help", a.skills_needed.join(", "));
     }
-    row("About", item.description || "");
+    row("About", item.description ? richText(item.description) : "");
     const btns = itemButtons(kind, item as { rsvp_link?: string; link?: string });
     if (btns) body.appendChild(btns);
     if (kind === "event") { const cal = calendarLinks(e, owner); if (cal) body.appendChild(cal); }

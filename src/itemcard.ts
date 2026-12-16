@@ -1,4 +1,5 @@
 // The detail card for one event, project or action, shown over a page (Events, Topics…) without leaving it.
+import { richText } from "./richtext";
 import type { Action, CoalitionEvent, DataFile, Project } from "./types";
 import { allActions, allEvents, allProjects, ownerBadge, sectorAttrs, sectorPill, type Owner } from "./owners";
 import { contactLinks, itemButtons, joinLine, niceDay } from "./links";
@@ -95,7 +96,7 @@ export function showItemCard(host: HTMLElement, kind: CardKind, item: CardItem, 
     h("div", { class: "head" }, ownerBadge(owner), h("div", { class: "coalition-name" }, owner.name), sectorPill(owner)),
     h("h3", {}, item.name),
     h("div", { class: "meta-row" }, ...pills),
-    item.description ? h("p", { class: "detail-desc" }, item.description) : null,
+    item.description ? h("div", { class: "detail-desc rt" }, richText(item.description)) : null,
     tags && tags.length ? h("div", { class: "detail-tags" }, tags.map((t) => t.replace(/_/g, " ")).join(" · ")) : null,
     skills && skills.length ? h("div", { class: "detail-tags" }, `Skills that help: ${skills.join(", ")}`) : null,
     kind !== "event" && !(kind === "project" && p.status === "completed")

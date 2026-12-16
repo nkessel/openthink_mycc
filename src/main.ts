@@ -24,6 +24,7 @@ import { checkSources } from "./sourcecheck";
 import { lazyPage, preloadWhenQuiet } from "./lazypage";
 import { atFallback, geoCanLocate } from "./placed";
 import { setQuickFormData } from "./quickform";
+import { applyMapChoices } from "./forms.live";
 import { handleLoginLink } from "./auth";
 import { setupSidebarToggle, createMapLegend, captureLandText } from "./sidebar";
 
@@ -477,6 +478,7 @@ async function main() {
 
   // "+" button for proposing edits/additions through the forms (pre-filled from the open drawer)
   setFormLabelData(data.organizations);
+  if (currentMap.editable) applyMapChoices(data); // the form's coalition choices: the map's current coalitions
   setPrefillData(data);
   setQuickFormData(data);
   setItemLabelData([...data.coalitions, ...data.organizations]);

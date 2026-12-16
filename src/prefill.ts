@@ -4,7 +4,7 @@
 // the sheet script's Q in apps-script/Code.gs). A blank answer keeps the current value in the sheet, so anything we
 // can't fill safely (unknown yes/no answers, private fields, very long text) is left blank.
 import type { Action, Coalition, CoalitionEvent, DataFile, GraphNode, Organization, Project } from "./types";
-import FIELDS from "./forms.fields.json";
+import { FIELDS } from "./forms.live"; // the questions, with the map's current coalitions as choices
 
 type Field = { entry: string; type: number; choices?: string[] };
 type FormFields = Record<string, Field>;
