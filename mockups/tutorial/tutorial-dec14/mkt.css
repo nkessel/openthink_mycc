@@ -1,0 +1,63 @@
+/* Mockup only (Dec 14): the tutorial. Not part of the map. */
+.mkt-block{position:fixed;inset:0;z-index:1140;display:none}
+body.mkt-see .mkt-block{display:block}
+.mkt-spot{position:fixed;z-index:1150;pointer-events:none;border-radius:10px;box-shadow:0 0 0 9999px rgba(5,5,10,.22),0 0 0 1.5px #38bdf8;opacity:0;transition:opacity .2s ease}
+body.mkt-see .mkt-spot{box-shadow:0 0 0 9999px rgba(5,5,10,.62),0 0 0 1.5px #38bdf8}
+body.mkt-fancy .mkt-spot{transition:left .45s cubic-bezier(.2,.9,.3,1),top .45s cubic-bezier(.2,.9,.3,1),width .45s cubic-bezier(.2,.9,.3,1),height .45s cubic-bezier(.2,.9,.3,1),border-radius .45s ease,opacity .25s ease}
+.mkt-dot{position:fixed;z-index:1155;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#38bdf8;opacity:0;box-shadow:0 0 0 0 rgba(56,189,248,.6);animation:mktPing 1.5s ease-out infinite}
+@keyframes mktPing{0%{box-shadow:0 0 0 0 rgba(56,189,248,.6)}100%{box-shadow:0 0 0 18px rgba(56,189,248,0)}}
+.mkt-card{position:fixed;z-index:1160;left:0;top:0;width:320px;box-sizing:border-box;padding:12px 14px 12px;border-radius:14px;background:var(--bg-elev,#15151c);color:var(--text,#e5e7eb);border:1px solid var(--border,#2a2a36);box-shadow:0 14px 40px rgba(0,0,0,.5);font:14px/1.5 var(--font,system-ui,sans-serif)}
+body.mkt-fancy .mkt-card{transition:left .45s cubic-bezier(.2,.9,.3,1),top .45s cubic-bezier(.2,.9,.3,1)}
+.mkt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+.mkt-kicker{font-size:12px;font-weight:600;color:var(--text-dim,#9ca3af)}
+.mkt-x{appearance:none;border:none;background:none;color:var(--text-dim,#9ca3af);font:400 22px/1 var(--font,system-ui,sans-serif);min-width:40px;min-height:40px;margin:-8px -10px -8px 0;cursor:pointer;border-radius:8px}
+.mkt-x:hover{color:var(--text,#e5e7eb)}
+.mkt-card h4{margin:2px 0 4px;font-size:16px;font-weight:700}
+.mkt-text{margin:0}
+.mkt-doit{display:flex;align-items:center;gap:8px;margin:8px 0 0;color:#38bdf8;font-weight:600}
+.mkt-ping{width:10px;height:10px;border-radius:50%;background:#38bdf8;flex:none;animation:mktPing 1.5s ease-out infinite}
+.mkt-ok{display:flex;align-items:center;gap:8px;margin:8px 0 0;color:var(--accent-green,#34d399);font-weight:600}
+.mkt-check{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-green,#34d399);color:#06281d;font-size:13px;animation:mktPop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes mktPop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.mkt-progress{height:3px;border-radius:3px;background:var(--border,#2a2a36);margin:2px 0 8px;overflow:hidden}
+.mkt-progress span{display:block;height:100%;background:#38bdf8;border-radius:3px;transition:width .45s ease}
+.mkt-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.mkt-left{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.mkt-back,.mkt-skip{appearance:none;border:none;background:none;color:var(--text-dim,#9ca3af);font:inherit;font-size:13px;font-weight:600;min-height:40px;padding:0 8px;border-radius:8px;cursor:pointer}
+.mkt-back:hover,.mkt-skip:hover{color:var(--text,#e5e7eb)}
+.mkt-next{appearance:none;border:none;border-radius:999px;min-height:40px;padding:0 18px;background:#38bdf8;color:#04121a;font:inherit;font-weight:700;cursor:pointer;flex:none}
+.mkt-next.mkt-quiet{background:none;border:1px solid var(--border,#2a2a36);color:var(--text,#e5e7eb)}
+.mkt-small{margin:8px 0 0;color:var(--text-dim,#9ca3af);font-size:13px}
+.mkt-foot .mkt-small{margin:0}
+.mkt-all{appearance:none;width:100%;margin:8px 0 4px;border:none;border-radius:12px;min-height:44px;background:#38bdf8;color:#04121a;font:inherit;font-weight:700;cursor:pointer}
+.mkt-tasks,.mkt-sum{display:flex;flex-direction:column;gap:2px;margin:6px 0 0}
+.mkt-task,.mkt-sumitem{appearance:none;display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:none;color:var(--text,#e5e7eb);font:inherit;min-height:44px;padding:0 8px;border-radius:10px;cursor:pointer}
+.mkt-task:hover,.mkt-sumitem:hover{background:rgba(255,255,255,.05)}
+.mkt-task .mkt-tick,.mkt-sumitem .mkt-tick{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border,#2a2a36);font-size:12px;flex:none}
+.mkt-task.done .mkt-tick,.mkt-sumitem .mkt-tick{border-color:var(--accent-green,#34d399);background:var(--accent-green,#34d399);color:#06281d}
+.mkt-go{margin-left:auto;color:var(--text-dim,#9ca3af);font-size:18px}
+.mkt-again{margin-left:auto;color:#38bdf8;font-size:13px;font-weight:600}
+/* Tutorial 5B: the card points at the part it's about */
+body.mkt-fancy .mkt-card[data-side]:not([data-side=""])::before{content:"";position:absolute;width:12px;height:12px;background:var(--bg-elev,#15151c);border:1px solid var(--border,#2a2a36);transform:rotate(45deg)}
+body.mkt-fancy .mkt-card[data-side="below"]::before{top:-7px;left:calc(var(--ax,50%) - 6px);border-right:none;border-bottom:none}
+body.mkt-fancy .mkt-card[data-side="above"]::before{bottom:-7px;left:calc(var(--ax,50%) - 6px);border-left:none;border-top:none}
+body.mkt-fancy .mkt-card[data-side="right"]::before{left:-7px;top:calc(var(--ay,50%) - 6px);border-right:none;border-top:none}
+body.mkt-fancy .mkt-card[data-side="left"]::before{right:-7px;top:calc(var(--ay,50%) - 6px);border-left:none;border-bottom:none}
+body.mkt-fancy .mkt-card[data-side="top"]::before,body.mkt-fancy .mkt-card[data-side="bottom"]::before{display:none}
+/* first visit (Tutorial 2B) */
+.mkt-offer{position:fixed;z-index:1160;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--bg-elev,#15151c);color:var(--text,#e5e7eb);border:1px solid var(--border,#2a2a36);box-shadow:0 12px 32px rgba(0,0,0,.5);font:14px/1.4 var(--font,system-ui,sans-serif);white-space:nowrap}
+.mkt-offer .mkt-x{margin:0}
+/* while the tutorial runs, the review notes step aside */
+body.mkt-on #mk{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}
+@media (max-width:720px){
+  .mkt-card{width:calc(100vw - 20px)}
+  .mkt-offer{left:10px;right:10px;transform:none;bottom:calc(16px + env(safe-area-inset-bottom,0px));white-space:normal}
+  body.mkt-on #mk{transform:translateY(calc(100% + 24px))}
+}
+@media (prefers-reduced-motion:reduce){
+  .mkt-spot,.mkt-card,body.mkt-fancy .mkt-spot,body.mkt-fancy .mkt-card{transition:none!important}
+  .mkt-dot,.mkt-ping,.mkt-check{animation:none}
+}
+html.calm-map .mkt-spot,html.calm-map .mkt-card{transition:none!important}
+html.calm-map .mkt-dot,html.calm-map .mkt-ping{animation:none}
+body.mkt-on #mk-pill{display:none}
