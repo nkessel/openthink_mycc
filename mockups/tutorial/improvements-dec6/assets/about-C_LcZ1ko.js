@@ -1,0 +1,1 @@
+import"./data.config-CWPv5Q_i.js";import{b as e}from"./topbar-BifNAMIa.js";const t=document.getElementById("site-top");t&&e(t,{onTabChange:o=>{location.href=o==="map"?"./":`./#${o}`},onHome:()=>{location.href="./"}},"about");
