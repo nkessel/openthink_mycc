@@ -491,3 +491,25 @@ Nathan, on the hint by the pages (navigation) button:
 > "I want it to work the very best, so doesn't it make sense to allow ppl to sign up with just email and no Google?"
 
 - Someone not yet on file can add a new group with just a typed email. It waits in Needs Review, and once the team approves it, the group goes on the map and they get a link to confirm their email.
+
+## 2026-12-14: Tutorial mockup feedback (open)
+
+> "the can org zoomed in too much and had too big a border-- the proportions and spacing felt off for the org and planets"
+
+> "tutorial 1a and 1b are showing up the same. we should edit what get's highlighted, since some is definitely self-explanatory-- we should come up with ideas-- like giving the user a list of menu options /tasks for interaction, or going item by item. there should be a skip option for each step"
+
+- When the tutorial opens a group, zoom in less and use a smaller border around it, so the group and its planets keep the map's usual proportions and spacing.
+- Tutorial 1A and 1B must look different.
+- Skip what's self-explanatory. Ideas to mock up: a list of menu options / tasks the person picks from, or going item by item.
+- Every step has a Skip.
+
+> "we should make a simple version and one that's really top-notch quality"
+
+- Next round: two versions of the tutorial, a simple one and a top-notch one.
+
+## Rule: every mockup's source lives in the repo (2026-12-14)
+
+Nathan, after another account couldn't edit the Tutorial mockup: "I thought we were saving these so any account could access and edit?"
+
+- An artifact can only be changed by the account that published it, so the repo is the shared copy. Every mockup's files go in `mockups/<name>/` on a branch with a PR, in the same session it's published, with the artifact link in that folder's README.
+- Any account can then republish it from the repo after an edit (as a new artifact if it isn't theirs) and add the new link to the README.
