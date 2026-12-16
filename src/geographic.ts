@@ -1,4 +1,5 @@
 import L from "leaflet";
+import { plainText } from "./richtext";
 import { attachDoubleTapDragZoom } from "./doubletapzoom";
 import "leaflet/dist/leaflet.css";
 import type { Coalition, DataFile, GraphNode, Organization } from "./types";
@@ -472,7 +473,8 @@ export function createGeographicView(data: DataFile, cb: GeoCallbacks): Geograph
     const node: GraphNode = isCoal ? { ...(n as Coalition), kind: "coalition" } : { ...(n as Organization), kind: "org" };
     const count = (k: "events" | "projects" | "actions") => ((n as unknown as Record<string, unknown[] | undefined>)[k])?.length || 0;
     const coals = isCoal ? [] : data.coalitions.filter((c) => (n as Organization).coalition_ids?.includes(c.id)).map((c) => c.abbrev || c.name);
-    const desc = n.description ? (n.description.length > 170 ? `${n.description.slice(0, 168)}…` : n.description) : "";
+    const plain = plainText(n.description);
+    const desc = plain ? (plain.length > 170 ? `${plain.slice(0, 168)}…` : plain) : "";
     const box = h("div", { class: "geo-card" },
       h("div", { class: "geo-card-head" },
         n.logo ? h("img", { src: n.logo, alt: "" }) : null,

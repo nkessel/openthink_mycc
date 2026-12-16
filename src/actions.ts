@@ -1,4 +1,5 @@
 // Actions & volunteer opportunities: things a person can do (sign, call, show up) or roles groups need filled.
+import { richText } from "./richtext";
 import type { Action, DataFile, GraphNode } from "./types";
 import { allActions, ownerBadge, type Owner, sectorAttrs, sectorPill } from "./owners";
 import { itemButtons } from "./links";
@@ -129,7 +130,7 @@ export function createActionsView(data: DataFile, cb: ActionsCallbacks): Actions
         { class: `list-card${sectorAttrs(r.owner).cls}`, style: sectorAttrs(r.owner).style },
         h("div", { class: "head" }, ownerBadge(r.owner), h("div", { class: "coalition-name" }, r.owner.name), sectorPill(r.owner)),
         h("div", { class: "name" }, a.name),
-        a.description ? h("div", { class: "desc" }, a.description) : null,
+        a.description ? h("div", { class: "desc rt" }, richText(a.description)) : null,
         meta,
         itemButtons("action", a),
         staleNotice("action", r.owner.node, a.needs_info, a.verified, a),

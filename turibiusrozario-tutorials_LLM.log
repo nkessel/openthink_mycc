@@ -40,3 +40,7 @@
 - map.config.ts (approved 1.01.2): the MA map now has the template's single settings file; config files, vite.config.ts and index.html copied from the template so syncing clashes less. Built output checked: same title, land acknowledgement, data URL and client ID.
 - PENDING: 23 rows / 18 people; 13 had confirmed but append-only rows never changed; Confirm.gs logged a second PENDING row per person and also for people already confirmed. Code: markPendingConfirmed_ on confirm; Confirm.gs logs 'added' without a flag. Test added. Sheet: backed up, re-checked the 17 target rows just before writing, wrote only their flag cells, re-read the column (6 PENDING left = the 5 pending people on the Editors tab).
 - Scratch (not in this PR, waiting for approval): drag heats the layout only while the pointer moves (held still: 45–65 px/s of drift before, settles to 0 within ~4 s after); src/richtext.ts for *bold* _italic_ lists and links (DOM-built, http/https/mailto only); "Add/Modify" button bottom right.
+
+## 2026-12-16 — drag settles, formatted descriptions, Add/Modify (branch claude/keen-ride-ui, stacked on claude/keen-ride-0fq1dq)
+- Turibius approved the scratch (DR-1, MD-1, AM-1) and chose standard markdown for MD-2: **bold**, *italic*/_italic_, "* " bullets too; ***x*** = bold italic.
+- Checks: tsc, build, Apps Script tests; renderer edge cases (HTML stays text, javascript: links stay as typed, snake_case untouched, 2 * 3 * 4 untouched); drag hold measured settling to ~0 px/s in 5 s; 7 pages load with no errors.
