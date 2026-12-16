@@ -1,5 +1,6 @@
 // Organizations: a searchable, filterable list of every org, plus a "Suggested connections"
 // mode that lists pairs of similar orgs that aren't connected yet (the "holes").
+import { richText } from "./richtext";
 import type { DataFile, GraphNode, Organization } from "./types";
 import { shownType } from "./util";
 import { h, clear } from "./dom";
@@ -115,7 +116,7 @@ export function createOrgsView(data: DataFile, cb: OrgsCallbacks): OrgsView {
         sec ? { class: "list-card sector-item", style: `--sector:${sec.color}` } : { class: "list-card" },
         h("div", { class: "head" }, badge(o), h("div", { class: "coalition-name" }, [shownType(o.type), o.geographic_focus].filter(Boolean).join(" · "))),
         h("div", { class: "name" }, o.name),
-        o.description ? h("div", { class: "desc" }, o.description) : null,
+        o.description ? h("div", { class: "desc rt" }, richText(o.description)) : null,
         meta,
       );
       card.addEventListener("click", () => cb.onOrgClick({ ...o, kind: "org" }));

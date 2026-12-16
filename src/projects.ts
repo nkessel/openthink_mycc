@@ -1,4 +1,5 @@
 import type { DataFile, Project, GraphNode } from "./types";
+import { richText } from "./richtext";
 import { allProjects, ownerBadge, type Owner, sectorAttrs, sectorPill } from "./owners";
 import { itemButtons, joinLine, wantsHelp } from "./links";
 import { showItemCard } from "./itemcard";
@@ -175,7 +176,7 @@ export function createProjectsView(
           h("div", { class: "coalition-name" }, r.owner.name), sectorPill(r.owner),
         ),
         h("div", { class: "name" }, r.project.name),
-        h("div", { class: "desc" }, r.project.description),
+        h("div", { class: "desc rt" }, richText(r.project.description)),
         meta,
         r.project.status !== "completed" ? joinLine(r.project, ownerOf(r)) : null,
         itemButtons("project", r.project),

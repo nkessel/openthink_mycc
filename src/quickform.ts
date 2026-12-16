@@ -4,7 +4,8 @@
 // sheet script, which runs the same access checks and review queue as the Google Forms (apps-script/SignIn.gs). Not
 // signed in, "Send with email" emails a login link that sends it. Dec 6 (Nathan): no Google Form links any more
 // ("take out the google form links"); drafts are kept in this browser; an × closes it.
-import FIELDS from "./forms.fields.json";
+import { FIELDS } from "./forms.live"; // the questions, with the map's current coalitions as choices
+import { FORMAT_HINT } from "./richtext";
 import type { Action, Coalition, CoalitionEvent, DataFile, GraphNode, Organization, Project } from "./types";
 import { coalitionLabel, formAnswers, orgLabel } from "./fab";
 import { h } from "./dom";
@@ -179,6 +180,8 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
     } else if (f.type === 1) {
       const ta = h("textarea", { rows: "3" }) as HTMLTextAreaElement;
       row.appendChild(ta);
+      // Descriptions take a little formatting (src/richtext.ts); the line under the box says how.
+      if (/description|What people can do/i.test(title)) row.appendChild(h("span", { class: "fmt-hint" }, FORMAT_HINT));
       get = () => [ta.value.trim()]; set = (v) => { ta.value = v[0] ?? ""; };
     } else if (f.type === 4 && f.choices?.length) {
       // checkboxes -> pills (topics, skills, types, coalitions)

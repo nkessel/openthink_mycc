@@ -46,7 +46,7 @@ Running it again is safe: it skips forms that already exist (only updating their
 ## 4. Connect the website (one small PR)
 
 In `development_branch`, open a PR that:
-- pastes the web app URL into `LIVE_DATA_URL` in [`src/data.config.ts`](../src/data.config.ts).
+- pastes the web app URL into `dataUrl` in [`map.config.ts`](../map.config.ts).
 
 After that, approved edits show up on the site within a minute of a page reload, and the **+** button opens the map's form pre-filled with whatever org or coalition is open.
 
@@ -171,7 +171,7 @@ Every automated email (login links, confirmations, review alerts, notes to submi
 - **B. The team account deploys:**
   1. Share the sheet with the team account.
   2. Signed in as the team account, open Apps Script and make a **New deployment** (Web app, execute as Me, access Anyone).
-  3. That gives a **new URL**: update `LIVE_DATA_URL` in `src/data.config.ts`, the GitHub Actions variable `OPENTHINK_DATA_URL`, and the script property `WEB_APP_URL` if it's set.
+  3. That gives a **new URL**: update `dataUrl` in `map.config.ts`, the GitHub Actions variable `OPENTHINK_DATA_URL`, and the script property `WEB_APP_URL` if it's set.
   4. Leave `MAIL_FROM` blank.
 
 Limits: a regular Gmail account can email about 100 people a day from a script, and every automated email counts. Each address can ask for at most 3 login links per 15 minutes, and at most 20 forms an hour from emails that aren't on file reach Needs Review.
@@ -185,4 +185,4 @@ Use the team account:
    - Add no extra scopes (the basic email and profile scopes need no Google review).
    - Then **Publish app** ("In production"), so anyone can sign in, not only test users.
 3. Go to **Credentials → Create credentials → OAuth client ID → Web application**. Under **Authorized JavaScript origins**, add `https://ma.climateorgmap.earth` (and `http://localhost:5173` for local testing). No redirect URIs are needed. Copy the **Client ID**. It isn't a secret.
-4. Add it as the script property `GOOGLE_CLIENT_ID`, and in a small PR set `GOOGLE_CLIENT_ID` in [`src/signin.config.ts`](../src/signin.config.ts). The Google button appears once that PR is live.
+4. Add it as the script property `GOOGLE_CLIENT_ID`, and in a small PR set `googleClientId` in [`map.config.ts`](../map.config.ts). The Google button appears once that PR is live.

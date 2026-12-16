@@ -323,8 +323,14 @@ submit("fo", "point@bls.org", { [Q.whichOrg]: BLS, [Q.pointName]: "Rae Lin", [Q.
   assert.match(token, /^[0-9a-f]{32}$/, "confirm link token is always 32 hex characters (the page checks this)");
   submit("fo", "rae@bls.org", { [Q.whichOrg]: BLS, [Q.orgDesc]: "Edited by the new point person" });
   assert.notEqual(data().organizations.find((o) => o.id === "boston_latin_school_youthcan").description, "Edited by the new point person", "pending editor held");
+  const raePending = () => log().filter((r) => r.flag === "PENDING" && (r.email === "rae@bls.org" || String(r.changes).includes("rae@bls.org asked")));
+  assert.equal(raePending().length, 1, "one PENDING row while the email waits to be confirmed");
+  const otherPending = log().filter((r) => r.flag === "PENDING").length - 1;
   assert.match(G("confirmVerification_")(token), /confirmed/);
   assert.equal(ctx.readAll_().editors.find((r) => r.email === "rae@bls.org").role, "editor");
+  assert.equal(raePending().length, 0, "PENDING rows are re-flagged once the email is confirmed");
+  assert.ok(log().some((r) => /^confirmed \d{4}-\d{2}-\d{2}$/.test(r.flag) && String(r.changes).includes("rae@bls.org asked")), "the old row says when it was confirmed");
+  assert.equal(log().filter((r) => r.flag === "PENDING").length, otherPending, "other people's PENDING rows are left alone");
   assert.equal(data().organizations.find((o) => o.id === "boston_latin_school_youthcan").description, "Edited by the new point person", "held edit applied once confirmed");
   assert.match(G("confirmVerification_")(token), /expired|already used/, "one-time link");
   // the submitter's own signed-in email is already verified by Google

@@ -98,8 +98,10 @@ export function createFab(parent: HTMLElement, getContext: () => GraphNode | nul
   const menu = h("div", { class: "fab-menu", role: "menu" });
   const btn = h(
     "button",
-    { class: "fab", "aria-label": "Suggest an edit or addition", "aria-expanded": "false", title: "Suggest an edit or addition" },
-    "+",
+    { class: "fab", "aria-label": "Add or modify: suggest an addition or an edit", "aria-expanded": "false", title: "Suggest an addition or an edit" },
+    // Dec 15 (Turibius): a labeled "Add/Modify" button in the bottom-right corner instead of the round "+".
+    h("span", { class: "fab-plus", "aria-hidden": "true" }, "+"),
+    h("span", { class: "fab-text" }, "Add/Modify"),
   );
   wrap.appendChild(menu);
   wrap.appendChild(btn);
