@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T22:48:54.206Z",
+  "generated_at": "2026-12-16T17:59:33.892Z",
   "coalitions": [
     {
       "id": "mpf",
@@ -5811,18 +5811,28 @@
     {
       "id": "green_newton",
       "name": "Green Newton",
-      "type": "unknown",
+      "type": "501c3",
       "geographic_focus": "Newton",
       "description": "Newton community organization, active since 1990, that helps residents, businesses and schools take climate action through clean energy, waste reduction and green living guidance.",
       "coalition_ids": [
         "mpf"
       ],
-      "lat": 42.337,
-      "lng": -71.2092,
-      "last_activity": "2026-10-01T22:20:58.736Z",
+      "lat": 42.337041,
+      "lng": -71.209221,
+      "last_activity": "2026-12-16T16:19:55.510Z",
       "website": "https://greennewton.org/",
       "logo": "logos/green_newton.png",
-      "social_links": "https://www.facebook.com/GreenNewtonMA, https://www.instagram.com/green.newton, https://www.linkedin.com/company/green-newton/posts",
+      "public_contact": "info@greennewton.org",
+      "topic_tags": [
+        "clean_energy",
+        "climate_action",
+        "heat_pump",
+        "electrification",
+        "electric_vehicle",
+        "rooftop_solar_power",
+        "sustainable_living"
+      ],
+      "social_links": "https://www.facebook.com/GreenNewtonMA, https://www.instagram.com/green.newton, https://www.linkedin.com/company/green-newton/posts, https://www.youtube.com/@Green-Newton",
       "profile": {
         "youth_serving": false,
         "school_club": false,
@@ -7276,7 +7286,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-10-01T22:21:13.921Z",
+      "last_activity": "2026-12-16T12:54:56.262Z",
       "abbrev": "XR Boston",
       "website": "https://xrboston.org/",
       "logo": "logos/xr_boston.png",
@@ -7294,11 +7304,13 @@
         {
           "id": "xr_boston_p1",
           "name": "No New Fossil Fuel Infrastructure in Massachusetts",
-          "description": "XR Boston and allies' ongoing campaign opposing new fossil fuel infrastructure in Massachusetts, currently focused on the October 1 No More Gas in Mass rally.",
+          "description": "Ongoing campaign opposing new fossil fuel infrastructure in Massachusetts.",
           "status": "active",
           "skills_needed": [],
           "host_org_id": "xr_boston",
-          "link": "https://xrboston.org/action/no-gas-in-mass-rally/"
+          "verified": true,
+          "affiliated_only": true,
+          "help_wanted": false
         }
       ],
       "events": [
