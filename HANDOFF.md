@@ -1,6 +1,6 @@
 # Handoff: working notes for the next session
 
-Open work and decisions waiting on Nathan: [docs/STATUS.md](docs/STATUS.md) (one point of truth for every account; update it as things change). Read that and this, then `CLAUDE.md` and `LLM_GUIDELINES.md`. **Update this file at the end of every session** (newest
+Nathan's Claude accounts keep open work, decisions and standing rules in his private Google Doc "Sync doc for Nathan's two Claude accounts" (the one point of truth; read it first). Then read this, `CLAUDE.md` and `LLM_GUIDELINES.md`. **Update this file at the end of every session** (newest
 first under "Recent"), so the next person or account can pick up without a separate handoff doc.
 This repo is public: no emails, phone numbers, passwords or private sheet contents here.
 
