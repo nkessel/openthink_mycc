@@ -117,9 +117,8 @@ node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
   <table>
     <thead><tr><th>File</th><th>What to change</th></tr></thead>
     <tbody>
-      <tr><td><code>src/region.config.ts</code></td><td>Your map’s name and short name, your state’s name and code, your time zone, where the geographic map opens (<code>bounds</code>), and your main city (<code>fallback</code>, where a group with no address yet is placed). Set <code>geo: []</code> unless you add town outlines for your state (see <code>src/geodata.ts</code>).</td></tr>
+      <tr><td><code>map.config.ts</code></td><td>Your map’s name and short name (<code>title</code>, <code>shortTitle</code>), your state’s code (<code>state</code>: the state’s name, time zone, map area and main city come from it), and your land acknowledgement (<code>landAcknowledgement</code>; please write your own, for the land your team is on). Optional: where the geographic map opens (<code>bounds</code>), your main city (<code>fallback</code>, where a group with no address yet is placed) and <code>geo</code> (leave it out unless you add town outlines for your state; see <code>src/geodata.ts</code>).</td></tr>
       <tr><td><code>apps-script/Code.gs</code></td><td><code>REGION</code> at the top: the same name and state, a box around your state for checking pins, your main city’s point, and example towns and groups for the form hints. Also set <code>SEED_URL = ''</code> so your sheet starts empty.</td></tr>
-      <tr><td><code>index.html</code></td><td>The page title and the land acknowledgement. Please write your own, for the land your team is on.</td></tr>
       <tr><td><code>about.html</code></td><td>Your About page: your team, your story and how to reach you. Until you change it, it shows the MA team.</td></tr>
       <tr><td><code>privacy.html</code></td><td>Your map’s name and your team’s contact email.</td></tr>
       <tr><td><code>README.md</code></td><td>Your map’s name and who to contact.</td></tr>
@@ -148,7 +147,7 @@ node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
   <h2 id="connect">4. Connect the map to your sheet</h2>
   <p>Now tell the map where your sheet is. In one more pull request into <code>development_branch</code>:</p>
   <ol>
-    <li>Paste the web app URL into <code>LIVE_DATA_URL</code> in <code>src/data.config.ts</code>.</li>
+    <li>Paste the web app URL into <code>dataUrl</code> in <code>map.config.ts</code>.</li>
   </ol>
   <p>Then turn on the nightly backup. On GitHub, go to <strong>Settings → Secrets and variables → Actions → Variables → New repository variable</strong> and add <code>OPENTHINK_DATA_URL</code> with the same web app URL. Each night, if anything changed, you’ll get a pull request with the latest data.</p>
   <p class="done"><strong>Done when:</strong> the pull request is merged and the variable is saved.</p>
@@ -197,7 +196,7 @@ node scripts/start-new-region.mjs --yes  # makes the changes</code></pre>
   <ol>
     <li>In the <a href="https://console.cloud.google.com/">Google Cloud console</a>, make a project for your map. Then go to <strong>APIs &amp; Services → Credentials → Create credentials → OAuth client ID</strong> and choose <strong>Web application</strong>. If Google asks you to set up the consent screen first, give it your map’s name and your team’s email.</li>
     <li>Under <strong>Authorized JavaScript origins</strong>, add your map’s address (for example <code>https://&lt;your-github-name&gt;.github.io</code>, and later <code>https://&lt;region&gt;.climateorgmap.earth</code>). Copy the client ID.</li>
-    <li>Paste it into <code>GOOGLE_CLIENT_ID</code> in <code>src/signin.config.ts</code>, in a pull request into <code>development_branch</code>.</li>
+    <li>Paste it into <code>googleClientId</code> in <code>map.config.ts</code>, in a pull request into <code>development_branch</code>.</li>
     <li>In Apps Script, add the same value as the script property <code>GOOGLE_CLIENT_ID</code>.</li>
   </ol>
   <p class="done"><strong>Done when:</strong> the Google button shows when you sign in on your map.</p>
