@@ -52,12 +52,13 @@ function adminEmails_() {
  *  - MAIL_REPLY_TO: where replies go (default: MAIL_FROM).
  * If the shared team account itself deploys the web app, leave MAIL_FROM blank: mail already comes from it.
  */
-function sendMail_(to, subject, body, replyToOverride) {
+function sendMail_(to, subject, body, replyToOverride, cc) {
   var p = PropertiesService.getScriptProperties();
   var from = String(p.getProperty('MAIL_FROM') || '').trim().toLowerCase();
   var replyTo = String(replyToOverride || '').trim() || String(p.getProperty('MAIL_REPLY_TO') || '').trim() || from;
   var opts = { name: String(p.getProperty('MAIL_NAME') || '').trim() || REGION.title };
   if (replyTo) opts.replyTo = replyTo;
+  if (cc) opts.cc = cc;
   if (from && typeof GmailApp !== 'undefined') {
     var aliases = [];
     try { aliases = GmailApp.getAliases().map(function (a) { return String(a).toLowerCase(); }); } catch (e) { /* no Gmail access */ }
