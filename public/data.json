@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T22:48:54.206Z",
+  "generated_at": "2026-12-18T13:56:52.064Z",
   "coalitions": [
     {
       "id": "mpf",
@@ -328,6 +328,7 @@
         "clean_water_action",
         "unitarian_universalist_mass_action",
         "massachusetts_climate_action_network",
+        "sierra_club",
         "greenroots",
         "conservation_law_foundation",
         "environmental_league_of_ma",
@@ -335,7 +336,7 @@
         "neighbor_to_neighbor_massachusetts",
         "community_action_works"
       ],
-      "member_count": 10,
+      "member_count": 11,
       "projects": [],
       "events": [],
       "actions": [],
@@ -577,12 +578,16 @@
         "mpf",
         "mycc"
       ],
-      "lat": 42.394469,
-      "lng": -71.167221,
-      "last_activity": "2026-10-01T22:20:29.929Z",
+      "lat": 42.39826,
+      "lng": -71.182751,
+      "last_activity": "2026-12-17T20:35:37.058Z",
       "abbrev": "BHS CAC",
       "website": "https://www.belmont.k12.ma.us/o/bhs/page/activities-and-clubs/",
       "logo": "logos/belmont_high_school_climate_club.png",
+      "topic_tags": [
+        "compost",
+        "climate_action"
+      ],
       "profile": {
         "youth_serving": false,
         "school_club": true,
@@ -599,11 +604,16 @@
         {
           "id": "belmont_high_school_climate__p1",
           "name": "Belmont High School lunchtime composting",
-          "description": "Belmont High School Climate Action Club runs a lunchtime compost bin five days a week and hopes to expand to the middle school.",
+          "description": "Belmont High School Climate Action Club runs a lunchtime compost bin five days a week in both the middle and high school",
           "status": "active",
           "skills_needed": [],
           "host_org_id": "belmont_high_school_climate_club",
-          "link": "https://belmontvoice.org/in-belmont-students-lead-the-composting-charge/"
+          "topic_tags": [
+            "compost"
+          ],
+          "link": "https://belmontvoice.org/in-belmont-students-lead-the-composting-charge/",
+          "verified": true,
+          "help_wanted": false
         }
       ]
     },
@@ -3547,22 +3557,38 @@
     {
       "id": "sierra_club",
       "name": "Sierra Club",
-      "type": "unknown",
+      "type": "501c3, 501c4",
       "geographic_focus": "Statewide",
       "description": "Massachusetts chapter of the Sierra Club, a volunteer-led group that lobbies and organizes statewide on clean energy, fossil fuel and pipeline opposition, transit, pollution, forests and water.",
       "coalition_ids": [
         "mpf",
+        "ejlt",
         "hero"
       ],
-      "lat": 42.35588,
-      "lng": -71.056401,
-      "last_activity": "2026-10-01T22:20:46.644Z",
+      "lat": 42.355866,
+      "lng": -71.056387,
+      "last_activity": "2026-12-17T20:14:37.596Z",
+      "abbrev": "MASC",
       "website": "https://www.sierraclub.org/massachusetts",
-      "logo": "logos/sierra_club.png",
+      "logo": "https://drive.google.com/thumbnail?id=1IOAwRAwly7H7c-xpVo7KZawa76Fp8V9X&sz=w400",
+      "public_contact": "chapter@massachusetts.sierraclub.org",
+      "topic_tags": [
+        "environmental_justice",
+        "climate_justice",
+        "pipeline",
+        "fossil_fuel",
+        "energy",
+        "forests",
+        "sustainable_energy",
+        "transparency",
+        "public_transport_general"
+      ],
+      "social_links": "https://www.instagram.com/sierraclubma/, https://www.facebook.com/MassSierraClub, https://bsky.app/profile/sierraclubma.bsky.social, https://www.youtube.com/channel/UCWY16QZ3tuWefzx6ZZHAZnA, https://linktr.ee/sierraclubma, https://www.linkedin.com/company/sierra-club-massachusetts-chapter/",
       "profile": {
         "youth_serving": false,
         "school_club": false,
         "hub": false,
+        "membership_size": "18,000",
         "c3_tier": "1",
         "geo_precision": "exact"
       },
@@ -3584,47 +3610,8 @@
             "forests",
             "water"
           ],
-          "link": "https://www.sierraclub.org/massachusetts/protect-quabbin-wachusett-and-ware-watersheds"
-        }
-      ],
-      "events": [
-        {
-          "id": "sierra_club_e1",
-          "name": "Forest Film Screening: Old Growth Forests: Nature's Biotic Water Pump",
-          "date": "2026-10-08T19:00:00",
-          "location": "Patagonia Cambridge, Brattle St, Cambridge, MA",
-          "end": "2026-10-08T21:00",
-          "description": "Sierra Club MA Forest Protection Team film screening with panel Q&A; doors 7pm, film 7:30pm.",
-          "verified": true,
-          "host_org_id": "sierra_club",
-          "link": "https://act.sierraclub.org/events/details?formcampaignid=701Po000025ortKIAQ",
-          "rsvp_link": "https://act.sierraclub.org/events/details?formcampaignid=701Po000025ortKIAQ",
-          "lat": 42.37376,
-          "lng": -71.121039
-        },
-        {
-          "id": "sc_e_film_virtual",
-          "name": "Forest film screening (virtual): Old Growth Forests, Nature's Biotic Pump",
-          "date": "2026-10-24T10:00:00",
-          "location": "Online",
-          "description": "Film followed by a panel with Susan Masino and Bill Stubblefield. Registration required.",
-          "host_org_id": "sierra_club",
-          "topic_tags": [
-            "forests",
-            "water"
-          ],
-          "link": "http://bit.ly/OGForests",
-          "online": true
-        },
-        {
-          "id": "sierra_club_e3",
-          "name": "Wuerthner on Wildfire: Wildfire Myths and Reality (Zoom)",
-          "date": "2026-10-15T18:30:00",
-          "location": "Online",
-          "description": "Online talk by George Wuerthner of RESTORE: The North Woods in the Save Massachusetts Forests speaker series.",
-          "host_org_id": "sierra_club",
-          "link": "https://www.savemassforests.com/",
-          "online": true
+          "link": "https://www.sierraclub.org/massachusetts/protect-quabbin-wachusett-and-ware-watersheds",
+          "verified": true
         }
       ],
       "actions": [
@@ -3636,6 +3623,7 @@
           "deadline": null,
           "description": "Petition supporting permanent reserve status with minimal human intervention for the Quabbin, Ware and Wachusett watershed forests.",
           "link": "https://www.savemassforests.com/",
+          "verified": true,
           "host_org_id": "sierra_club"
         }
       ]
@@ -5811,18 +5799,28 @@
     {
       "id": "green_newton",
       "name": "Green Newton",
-      "type": "unknown",
+      "type": "501c3",
       "geographic_focus": "Newton",
       "description": "Newton community organization, active since 1990, that helps residents, businesses and schools take climate action through clean energy, waste reduction and green living guidance.",
       "coalition_ids": [
         "mpf"
       ],
-      "lat": 42.337,
-      "lng": -71.2092,
-      "last_activity": "2026-10-01T22:20:58.736Z",
+      "lat": 42.337041,
+      "lng": -71.209221,
+      "last_activity": "2026-12-16T16:19:55.510Z",
       "website": "https://greennewton.org/",
       "logo": "logos/green_newton.png",
-      "social_links": "https://www.facebook.com/GreenNewtonMA, https://www.instagram.com/green.newton, https://www.linkedin.com/company/green-newton/posts",
+      "public_contact": "info@greennewton.org",
+      "topic_tags": [
+        "clean_energy",
+        "climate_action",
+        "heat_pump",
+        "electrification",
+        "electric_vehicle",
+        "rooftop_solar_power",
+        "sustainable_living"
+      ],
+      "social_links": "https://www.facebook.com/GreenNewtonMA, https://www.instagram.com/green.newton, https://www.linkedin.com/company/green-newton/posts, https://www.youtube.com/@Green-Newton",
       "profile": {
         "youth_serving": false,
         "school_club": false,
@@ -7276,7 +7274,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-10-01T22:21:13.921Z",
+      "last_activity": "2026-12-16T12:54:56.262Z",
       "abbrev": "XR Boston",
       "website": "https://xrboston.org/",
       "logo": "logos/xr_boston.png",
@@ -7294,11 +7292,13 @@
         {
           "id": "xr_boston_p1",
           "name": "No New Fossil Fuel Infrastructure in Massachusetts",
-          "description": "XR Boston and allies' ongoing campaign opposing new fossil fuel infrastructure in Massachusetts, currently focused on the October 1 No More Gas in Mass rally.",
+          "description": "Ongoing campaign opposing new fossil fuel infrastructure in Massachusetts.",
           "status": "active",
           "skills_needed": [],
           "host_org_id": "xr_boston",
-          "link": "https://xrboston.org/action/no-gas-in-mass-rally/"
+          "verified": true,
+          "affiliated_only": true,
+          "help_wanted": false
         }
       ],
       "events": [
@@ -9196,6 +9196,10 @@
     {
       "source": "ejlt",
       "target": "massachusetts_climate_action_network"
+    },
+    {
+      "source": "ejlt",
+      "target": "sierra_club"
     },
     {
       "source": "ejlt",
