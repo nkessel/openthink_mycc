@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-18: "Add upcoming events" on the event form
+
+XR Boston asked through the map's chat whether events should be upcoming only, because the event form didn't say. Nathan: "Yes let's make it say "add upcoming events" no need to explain about past events".
+
+Live: under "Add an event" the map's form says "Add upcoming events", with nothing about past events. Editing an event and "copy as a new event" keep their own lines.
+
 ## 2026-12-06: Opening a group zooms in on its items
 
 Nathan: "it seems it's because the org bubble itself starts out small on the zoomed in view, and then grows, so it zooms in more on the smaller bubble then zooms out as it grows.  I'd love to be a bit more zoomed in when clicked, so the orgs items are easily viewed".

@@ -1030,3 +1030,5 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 
 2026-12-17 (late): Confirm mockup for the confirm-email page (Confirm 1 waiting screen, 2 done screen, 3 repeat open).
 Artifact https://claude.ai/artifact/D1vgaACLFeCu7jWR24mhWS; source in mockups/confirm/. Waits on Nathan's picks.
+
+2026-12-18 (Claude): Event form says "Add upcoming events" under "Add an event" (src/quickform.ts subtitle). Why: XR Boston asked whether events should be upcoming only; Nathan picked this wording, with nothing about past events. The old Google event form wasn't changed, since the site no longer uses the Google Forms (Dec 6). Logged in docs/DESIGN.md.
