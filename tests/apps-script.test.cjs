@@ -1232,6 +1232,27 @@ console.log("second round trip (org-owned items, locations, links) OK");
   alert = mail.slice(m0).find((m) => /New chat message/.test(m.subject));
   assert.equal(alert.to, "a@example.org,b@example.org"); assert.equal(alert.opts.replyTo, "Q@example.org,a@example.org,b@example.org", "Reply-To: sender + whole team");
   assert.equal(G("chatReplyTo_")("a@example.org", ["A@example.org", "b@example.org"]), "a@example.org,b@example.org", "no repeats");
+  // Dec 18: alert body is only what a reply may quote back to the sender; team-only bits go in a separate team note
+  assert.doesNotMatch(alert.body, /docs\.google|Feedback tab|hit Reply/i, "nothing team-only in the alert they reply to");
+  let note = mail.slice(m0).find((m) => /^Team note/.test(m.subject));
+  assert.ok(note, "team note sent"); assert.match(note.body, /Feedback tab/); assert.equal(note.opts.replyTo, "a@example.org,b@example.org", "team note: replies stay in the team");
+  // Dec 18: the team inbox gets it as To, the team on CC, and is in the Reply-To
+  props.FEEDBACK_ALERT_INBOX = "inbox@example.org";
+  m0 = mail.length;
+  assert.ok(post({ action: "feedback", message: "Inbox thread?", email: "g@example.org", page: "Review page · XR Test" }).ok);
+  alert = mail.slice(m0).find((m) => /New chat message/.test(m.subject));
+  assert.equal(alert.to, "inbox@example.org"); assert.equal(alert.opts.cc, "a@example.org,b@example.org");
+  assert.equal(alert.opts.replyTo, "g@example.org,inbox@example.org,a@example.org,b@example.org");
+  assert.equal(alert.body, "Inbox thread?\n\n— g@example.org · Review page · XR Test");
+  note = mail.slice(m0).find((m) => /^Team note/.test(m.subject));
+  assert.equal(note.to, "inbox@example.org"); assert.equal(note.opts.cc, "a@example.org,b@example.org"); assert.ok(!/g@example\.org/.test(note.opts.replyTo));
+  m0 = mail.length;
+  assert.ok(post({ action: "feedback", message: "No reply possible", email: "" }).ok);
+  assert.equal(mail.slice(m0).filter((m) => /^Team note/.test(m.subject)).length, 0, "no email: one alert, no team note");
+  assert.match(mail.slice(m0).find((m) => /New chat message/.test(m.subject)).body, /Feedback tab/);
+  assert.deepEqual(G("chatAlertAddressing_")("", ["a@x.org", "b@x.org"]), { to: "a@x.org,b@x.org", cc: "", all: ["a@x.org", "b@x.org"] });
+  assert.deepEqual(G("chatAlertAddressing_")("A@x.org", ["a@x.org", "b@x.org"]), { to: "A@x.org", cc: "b@x.org", all: ["A@x.org", "b@x.org"] });
+  delete props.FEEDBACK_ALERT_INBOX;
   m0 = mail.length;
   post({ action: "feedback", message: "spam", website: "http://x" });
   assert.equal(mail.length, m0, "honeypot: no alert");
