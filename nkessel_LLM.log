@@ -1027,3 +1027,5 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 2026-12-14 (Claude): New groups must confirm their email before reaching Needs Review (Nathan: "Require log in before submitting"). SignIn.gs sends every new-org 'Send link' a login link (no form words in the email, 20/hour cap for addresses not on file); quickform.ts shows the new-group Sent message on r.newGroup. Tests updated. Why: a PowerCorpsBOS submission arrived as NO EMAIL on Dec 14.
 
 2026-12-16: CLAUDE.md and HANDOFF.md now point to Nathan's private Sync doc (Google Doc) as the one point of truth for open work, pending decisions and standing rules, so his two Claude accounts can work in tandem. Why: he chose the shared doc over a repo status file.
+
+2026-12-18 (Claude): Event form says "Add upcoming events" under "Add an event" (src/quickform.ts subtitle). Why: XR Boston asked whether events should be upcoming only; Nathan picked this wording, with nothing about past events. The old Google event form wasn't changed, since the site no longer uses the Google Forms (Dec 6). Logged in docs/DESIGN.md.

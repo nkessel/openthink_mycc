@@ -522,7 +522,8 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
   }
 
   const heading = editing ? `Edit ${kind === "action" ? "action" : NOUN[kind]}` : kind === "org" ? "Add or update an organization" : `Add ${kind === "event" ? "an" : "a"} ${kind === "action" ? "action" : NOUN[kind]}`;
-  const sub = opts.copy ? "A new event with these details; pick its date." : "";
+  // Dec 18 (Nathan): "let's make it say 'add upcoming events' no need to explain about past events".
+  const sub = opts.copy ? "A new event with these details; pick its date." : kind === "event" && !editing ? "Add upcoming events" : "";
   const headEl = h("h2", {}, heading);
   // Org form: a line under the heading that says what this mode does (boards B, E, H).
   const modeNote = h("div", {});
