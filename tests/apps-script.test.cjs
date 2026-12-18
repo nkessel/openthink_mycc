@@ -332,7 +332,11 @@ submit("fo", "point@bls.org", { [Q.whichOrg]: BLS, [Q.pointName]: "Rae Lin", [Q.
   assert.ok(log().some((r) => /^confirmed \d{4}-\d{2}-\d{2}$/.test(r.flag) && String(r.changes).includes("rae@bls.org asked")), "the old row says when it was confirmed");
   assert.equal(log().filter((r) => r.flag === "PENDING").length, otherPending, "other people's PENDING rows are left alone");
   assert.equal(data().organizations.find((o) => o.id === "boston_latin_school_youthcan").description, "Edited by the new point person", "held edit applied once confirmed");
-  assert.match(G("confirmVerification_")(token), /expired|already used/, "one-time link");
+  // Dec 17 (Alex): opening the link again, e.g. a refresh while the page waited, says it's confirmed and grants nothing new
+  const again = G("confirmVerification_")(token);
+  assert.match(again, /confirmed/, "a used link says the email is confirmed");
+  assert.ok(!again.includes("boston_latin_school_youthcan"), "names the group, not its id");
+  assert.match(G("confirmVerification_")("0123456789abcdef0123456789abcdef"), /expired|already used/, "unknown links still say so");
   // the submitter's own signed-in email is already verified by Google
   submit("fo", "point@bls.org", { [Q.whichOrg]: BLS, [Q.pointEmail]: "point@bls.org" });
   assert.equal(ctx.readAll_().editors.find((r) => r.email === "point@bls.org").role, "editor");
@@ -970,6 +974,30 @@ console.log("second round trip (org-owned items, locations, links) OK");
   const vr = post({ action: "verify", verify: tok });
   assert.equal(vr.ok, true); assert.match(vr.message, /confirmed/);
   assert.equal(ctx.readAll_().editors.find((r) => r.email === "tina@example.org").role, "editor");
+  // Dec 17: with triggers available, the slow follow-ups wait for a one-off trigger, so the page hears back sooner
+  {
+    const made = [];
+    ctx.ScriptApp = {
+      getProjectTriggers: () => made.map((h) => ({ getHandlerFunction: () => h })),
+      newTrigger: (h) => ({ timeBased: () => ({ after: () => ({ create: () => made.push(h) }) }) }),
+      deleteTrigger: (t) => made.splice(made.indexOf(t.getHandlerFunction()), 1),
+    };
+    const e2 = "tess@example.org";
+    vm.runInContext(`savePointPerson_(${JSON.stringify(orgId)}, { [Q.pointEmail]: ${JSON.stringify(e2)}, [Q.pointName]: "Tess" }, "someone@else.org")`, ctx);
+    const t2 = /\?verify=([0-9a-f]+)/.exec(mail.filter((m) => m.to === e2).pop().body)[1];
+    const flagged = () => log().filter((r) => r.flag === "PENDING" && String(r.changes).includes(e2 + " asked")).length;
+    assert.equal(flagged(), 1);
+    assert.match(post({ action: "verify", verify: t2 }).message, /confirmed/);
+    assert.equal(ctx.readAll_().editors.find((r) => r.email === e2).role, "editor", "editor right away");
+    assert.deepEqual(made, ["afterConfirm"], "one trigger queued");
+    assert.equal(flagged(), 1, "Change Log flag waits for the trigger");
+    post({ action: "verify", verify: t2 });
+    assert.deepEqual(made, ["afterConfirm"], "a repeat open queues nothing new");
+    ctx.afterConfirm();
+    assert.equal(flagged(), 0, "the trigger re-flags it");
+    assert.deepEqual(made, [], "and removes itself");
+    delete ctx.ScriptApp;
+  }
 
   // round 3 (Nov 17): change type with the tag, and point people for one item
   {
