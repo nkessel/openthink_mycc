@@ -44,6 +44,12 @@ export interface MapConfig {
   contactEmail?: string;
   /** First names of the people who answer the map's chat ("Write to the map team"), e.g. ["Ana", "Sam"]. Default: none shown. */
   team?: string[];
+  /**
+   * Show only events, projects and actions that a group has verified (their `verified` box is TRUE in the sheet).
+   * Unverified ones stay in the sheet and on each group's review page; approving one there puts it on the map.
+   * Default false: every item shows.
+   */
+  verifiedOnly?: boolean;
 }
 
 export interface Region {
@@ -63,6 +69,7 @@ export interface Region {
   googleClientId: string;
   contactEmail: string;
   team: string[];
+  verifiedOnly: boolean;
   /** A slightly larger box than the state, for the sheet script's "is this pin in the region?" check. */
   checkBounds: { south: number; west: number; north: number; east: number };
 }
@@ -107,6 +114,7 @@ export function resolveRegion(c: MapConfig): Region {
     googleClientId: (c.googleClientId || "").trim(),
     contactEmail: (c.contactEmail || "").trim(),
     team: (c.team || []).map((n) => String(n).trim()).filter(Boolean),
+    verifiedOnly: c.verifiedOnly ?? false,
     checkBounds: { south: r2(box[0][0] - pad), west: r2(box[0][1] - pad), north: r2(box[1][0] + pad), east: r2(box[1][1] + pad) },
   };
 }

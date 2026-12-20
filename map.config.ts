@@ -41,4 +41,7 @@ export default {
   fallback: { lat: 42.3601, lng: -71.0589, town: "Boston" },
   // The researched Vermont, Oregon and USA maps (?map=vt / or / us).
   extraMaps: true,
+  // Dec 20 (Nathan): hide unverified items from the public map but keep them on groups' review pages, so groups can
+  // still approve them there (an approved item is marked verified and shows on the map by itself).
+  verifiedOnly: true,
 } satisfies MapConfig;

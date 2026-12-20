@@ -580,7 +580,7 @@ async function loadData(map: MapDef = currentMap): Promise<DataFile> {
       if (!res.ok) throw new Error(`fetch failed: ${res.status}`);
       const d = JSON.parse(quiet ? await res.text() : await readWithProgress(res)) as DataFile;
       if (!Array.isArray(d.coalitions) || !Array.isArray(d.organizations)) throw new Error("bad data");
-      return checkSources(d);
+      return checkSources(d, map.verifiedOnly);
     } finally {
       clearTimeout(timer);
     }
@@ -597,7 +597,7 @@ async function loadData(map: MapDef = currentMap): Promise<DataFile> {
       const raw = localStorage.getItem(key);
       if (raw) {
         const c = JSON.parse(raw) as { at: number; data: DataFile };
-        if (Date.now() - c.at < 7 * 86400000 && Array.isArray(c.data?.organizations)) cached = checkSources(c.data);
+        if (Date.now() - c.at < 7 * 86400000 && Array.isArray(c.data?.organizations)) cached = checkSources(c.data, map.verifiedOnly);
       }
     } catch { /* private mode or a full store: no saved copy */ }
     const live = get(liveUrl, 20000, !!cached).then((d) => {
