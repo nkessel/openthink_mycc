@@ -1319,6 +1319,19 @@ console.log("second round trip (org-owned items, locations, links) OK");
   assert.match(held.reason, /^NEW ORG — new organizations are approved by the core team/);
   assert.equal(held.email, "new-group@example.com", "held with the confirmed email, never NO EMAIL");
   assert.equal(ctx.readAll_().orgs.length, orgsBefore, "nothing added before the team approves");
+  // Dec 19: the team hears about a new group the moment it signs up, before it confirms (inbox To, team CC)
+  props.FEEDBACK_ALERT_INBOX = "inbox@example.org"; props.FEEDBACK_ALERT_EMAIL = "a@example.org, b@example.org";
+  mail.length = 0;
+  assert.ok(post({ action: "emailLink", email: "fresh@example.com", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Fresh Climate Group" } }).ok);
+  const ta = mail.find((x) => /^New group sign-up/.test(x.subject));
+  assert.ok(ta, "team alert sent before confirming"); assert.equal(ta.to, "inbox@example.org"); assert.equal(ta.opts.cc, "a@example.org,b@example.org");
+  assert.match(ta.subject, /Fresh Climate Group \(email not confirmed yet\)/); assert.match(ta.body, /fresh@example\.com/);
+  const tok2 = /\?login=([0-9a-f]{32})/.exec(mail.find((x) => x.to === "fresh@example.com").body)[1];
+  mail.length = 0;
+  assert.equal(post({ action: "login", token: tok2 }).result.status, "review");
+  const ra = mail.find((x) => /needs review/.test(x.subject));
+  assert.ok(ra, "review alert"); assert.match(ra.to, /inbox@example\.org/); assert.match(ra.to, /a@example\.org/);
+  delete props.FEEDBACK_ALERT_INBOX; delete props.FEEDBACK_ALERT_EMAIL;
   // the same reply for an email on file, so the reply still shows nobody whose email is on file
   const onFile = post({ action: "emailLink", email: "point@bls.org", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Point Person New Group" } });
   assert.equal(onFile.newGroup, true); assert.match(onFile.message, /^Sent\. Check point@bls\.org for a link/);

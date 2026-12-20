@@ -2074,6 +2074,10 @@ function queueForReview_(kind, a, email, target, reason) {
   if (ALERT_ADMINS) {
     try {
       var to = alertEmails_();
+      // Dec 19: a new group also goes to the team inbox and the team (as for chat alerts), whoever the admins are.
+      if (kind === 'org' && a[Q.whichOrg] === NEW_ORG && typeof teamAddressing_ === 'function') {
+        to = chatReplyTo_('', to.concat(teamAddressing_().all)).split(',').filter(String);
+      }
       if (to.length) sendMail_(to.join(','), REGION.title + ': submission needs review (' + reason.split(' — ')[0] + ')',
         'From: ' + (email || 'unknown') + '\nForm: ' + FORM_NAMES[kind] + '\nAbout: ' + target.label +
         '\nWhy: ' + reason + '\n\n' + summary + '\n\nReview it on the "Needs Review" tab: ' + ss_().getUrl());
