@@ -224,6 +224,7 @@ function sendLoginLink_(b) {
       } catch (e) {
         return { ok: false, error: 'We couldn\'t send the email right now. Please try again later' + (newGroup ? '.' : ', or use the Google Form.') };
       }
+      if (newGroup) newGroupTeamAlert_(email, form.answers, known);
     } else if (form) {
       // Not on file: no email (nobody has shown this address is theirs). The form waits in Needs Review with no
       // email attached, so it is never applied automatically for someone else's address; the team sees the typed one.
@@ -386,6 +387,27 @@ function chatTeamNoteText_(msg, email) {
       (msg.length > 60 ? '…' : '') + '". Check that thread first in case someone already replied.\n\n' +
       'It is saved on the Feedback tab: ' + ss_().getUrl(),
   };
+}
+/** The map team, as for chat alerts: the team inbox as To, everyone in FEEDBACK_ALERT_EMAIL on CC. */
+function teamAddressing_() { return chatAlertAddressing_(chatAlertInbox_(), chatAlertTo_()); }
+/**
+ * Dec 19 (Nathan: "It should email the team account as well as individual accounts"): the moment a new group signs up
+ * on the map, before it confirms its email, the team hears about it, since an unconfirmed sign-up never reaches Needs
+ * Review. Team-only, so it may hold the form's words. Never blocks the sign-up.
+ */
+function newGroupTeamAlert_(email, a, known) {
+  try {
+    var t = teamAddressing_();
+    if (!t.all.length || !mailBudgetOk_(t.all.length)) return;
+    var name = String(a[Q.orgName] || '(no name given)').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var site = String(a[Q.website] || '').trim().slice(0, 200);
+    sendMail_(t.to, 'New group sign-up on the map: ' + name + (known ? '' : ' (email not confirmed yet)'),
+      name + ' just signed up on the map from ' + email + (site ? '\nWebsite: ' + site : '') + '\n\n' +
+      (known ? 'That email is on file, so ' : 'They have a link to confirm their email. Once they open it, ') +
+      'the group lands on the "Needs Review" tab: ' + ss_().getUrl() +
+      (known ? '' : '\nIf they never confirm, nothing reaches Needs Review, so this email is the only record besides the Change Log.'),
+      email + ',' + t.all.join(','), t.cc);
+  } catch (e) { /* email quota or no mail access: the Change Log still has it */ }
 }
 /** Pure: Reply-To for an alert: the sender first (when they left an email), then every team address, no repeats. */
 function chatReplyTo_(email, team) {
