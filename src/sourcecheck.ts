@@ -6,6 +6,8 @@
 //  - `add` lists checked items that aren't in the sheet yet (e.g. MYCC's ways to get involved, from its public
 //    Linktree); they're added to their group if it doesn't already have them.
 // The sheet menu "Apply the source check" makes the same changes in the sheet; after that this changes nothing.
+// With `verifiedOnly` (map.config.ts, Dec 20) only items a group has verified stay on the map. The sheet and the
+// groups' review pages keep the rest, and approving one there marks it verified, so it shows here by itself.
 import type { Action, CoalitionEvent, DataFile, Project } from "./types";
 import CHECK from "./source-check.json";
 
@@ -27,7 +29,9 @@ const clean = <T extends { id: string; link?: string | null; rsvp_link?: string 
 /** Group fields the check corrected (e.g. MYCC's website → its own Linktree, where people join). */
 const groups = ((CHECK as { groups?: Record<string, Record<string, string>> }).groups ?? {});
 
-export function checkSources(d: DataFile): DataFile {
+const isVerified = (x: { verified?: boolean }) => x.verified === true;
+
+export function checkSources(d: DataFile, verifiedOnly = false): DataFile {
   for (const g of [...d.coalitions, ...d.organizations]) {
     if (groups[g.id]) Object.assign(g, groups[g.id]);
     const more = add[g.id];
@@ -40,6 +44,11 @@ export function checkSources(d: DataFile): DataFile {
     if (g.events) g.events = clean(g.events)!;
     if (g.projects) g.projects = clean(g.projects)!;
     if (g.actions) g.actions = clean(g.actions)!;
+    if (verifiedOnly) {
+      if (g.events) g.events = g.events.filter(isVerified);
+      if (g.projects) g.projects = g.projects.filter(isVerified);
+      if (g.actions) g.actions = g.actions.filter(isVerified);
+    }
   }
   return d;
 }

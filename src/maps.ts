@@ -26,6 +26,8 @@ export interface MapDef {
   geo: string[];
   /** Time zone of the map's events (calendar links). Combined maps use each group's own map (see timeZoneFor). */
   timeZone: string;
+  /** Show only verified events, projects and actions (map.config.ts `verifiedOnly`). */
+  verifiedOnly?: boolean;
   /** Prefix of this map's group ids ("vt_"), so a combined map can tell which state a group came from. Massachusetts ids have none. */
   idPrefix?: string;
 }
@@ -44,6 +46,7 @@ export const MAPS: Record<MapId, MapDef> = {
     fullTitle: REGION.title,
     sources: [LIVE_DATA_URL, SNAPSHOT_URL].filter(Boolean),
     editable: true,
+    verifiedOnly: REGION.verifiedOnly,
     geo: REGION.geo,
     timeZone: REGION.timeZone,
   },
