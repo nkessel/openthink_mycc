@@ -20,7 +20,8 @@ import { webLogo, tinyLogo } from "./weblogos";
 import { createFeedbackButton, openFeedback } from "./feedbackbtn";
 import { createFab, setFormLabelData, setItemLabelData } from "./fab";
 import { setPrefillData } from "./prefill";
-import { checkSources } from "./sourcecheck";
+import { checkSources, keepVerified } from "./sourcecheck";
+import { showUnverified } from "./unverified";
 import { lazyPage, preloadWhenQuiet } from "./lazypage";
 import { atFallback, geoCanLocate } from "./placed";
 import { setQuickFormData } from "./quickform";
@@ -557,6 +558,13 @@ function applyLateUpdate(was?: DataFile, now?: DataFile) {
 }
 
 async function loadData(map: MapDef = currentMap): Promise<DataFile> {
+  // Unverified items: hidden by default on a verifiedOnly map, shown with Map settings → "Show unverified…" (Dec 21).
+  // Applied here, after the saved copy is written, so switching it on needs no new download.
+  if (!map.combine && map.verifiedOnly && !showUnverified()) return keepVerified(await loadAll(map));
+  return loadAll(map);
+}
+
+async function loadAll(map: MapDef): Promise<DataFile> {
   if (map.combine) {
     // USA view: every state we have, side by side (a state that fails to load is skipped).
     const parts = await Promise.all(map.combine.map((id) => loadData(MAPS[id]).catch(() => null)));
@@ -580,7 +588,7 @@ async function loadData(map: MapDef = currentMap): Promise<DataFile> {
       if (!res.ok) throw new Error(`fetch failed: ${res.status}`);
       const d = JSON.parse(quiet ? await res.text() : await readWithProgress(res)) as DataFile;
       if (!Array.isArray(d.coalitions) || !Array.isArray(d.organizations)) throw new Error("bad data");
-      return checkSources(d, map.verifiedOnly);
+      return checkSources(d);
     } finally {
       clearTimeout(timer);
     }
@@ -597,7 +605,7 @@ async function loadData(map: MapDef = currentMap): Promise<DataFile> {
       const raw = localStorage.getItem(key);
       if (raw) {
         const c = JSON.parse(raw) as { at: number; data: DataFile };
-        if (Date.now() - c.at < 7 * 86400000 && Array.isArray(c.data?.organizations)) cached = checkSources(c.data, map.verifiedOnly);
+        if (Date.now() - c.at < 7 * 86400000 && Array.isArray(c.data?.organizations)) cached = checkSources(c.data);
       }
     } catch { /* private mode or a full store: no saved copy */ }
     const live = get(liveUrl, 20000, !!cached).then((d) => {
@@ -629,7 +637,8 @@ async function loadData(map: MapDef = currentMap): Promise<DataFile> {
     }
     const shownKey = strip(first);
     const shownCopy = JSON.parse(shownKey) as DataFile; // the map changes its own copy as it opens (thoughts, recurring dates)
-    live.then((d) => { if (strip(d) !== shownKey) applyLateUpdate(shownCopy, d); }).catch(() => { /* offline: keep what is shown */ });
+    const vis = (d: DataFile) => (map.verifiedOnly && !showUnverified() ? keepVerified(d) : d);
+    live.then((d) => { if (strip(vis(d)) !== strip(vis(shownCopy))) applyLateUpdate(vis(shownCopy), vis(d)); }).catch(() => { /* offline: keep what is shown */ });
     return first;
   }
   let lastErr: unknown = null;
