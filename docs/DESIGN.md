@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-21: A simpler Topics page (feedback, open)
+
+> "Can we make a simpler topics view?   That's more user friendly?  And simplify/clarify the two topic families?  It's still super confusing and complicated"
+
+- Mocked up in the [Topics mockup](https://claude.ai/artifact/VNooXbH84RGig4PKaFhcyZ) as Topics 1 (what the page shows first), Topics 2 (how the two topic lists show), Topics 3 (their names, with today's "Wikipedia topics" and "Topics named by groups" as 3A), Topics 4 (which list shows first) and Topics 5 (what tapping a topic does). All open.
+
 ## 2026-12-18: "Add upcoming events" on the event form
 
 XR Boston asked through the map's chat whether events should be upcoming only, because the event form didn't say. Nathan: "Yes let's make it say "add upcoming events" no need to explain about past events".
