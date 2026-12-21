@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T22:48:54.206Z",
+  "generated_at": "2026-12-21T16:54:38.849Z",
   "coalitions": [
     {
       "id": "mpf",
@@ -328,6 +328,7 @@
         "clean_water_action",
         "unitarian_universalist_mass_action",
         "massachusetts_climate_action_network",
+        "sierra_club",
         "greenroots",
         "conservation_law_foundation",
         "environmental_league_of_ma",
@@ -335,7 +336,7 @@
         "neighbor_to_neighbor_massachusetts",
         "community_action_works"
       ],
-      "member_count": 10,
+      "member_count": 11,
       "projects": [],
       "events": [],
       "actions": [],
@@ -577,12 +578,16 @@
         "mpf",
         "mycc"
       ],
-      "lat": 42.394469,
-      "lng": -71.167221,
-      "last_activity": "2026-10-01T22:20:29.929Z",
+      "lat": 42.39826,
+      "lng": -71.182751,
+      "last_activity": "2026-12-18T19:56:45.226Z",
       "abbrev": "BHS CAC",
       "website": "https://www.belmont.k12.ma.us/o/bhs/page/activities-and-clubs/",
       "logo": "logos/belmont_high_school_climate_club.png",
+      "topic_tags": [
+        "compost",
+        "climate_action"
+      ],
       "profile": {
         "youth_serving": false,
         "school_club": true,
@@ -599,11 +604,34 @@
         {
           "id": "belmont_high_school_climate__p1",
           "name": "Belmont High School lunchtime composting",
-          "description": "Belmont High School Climate Action Club runs a lunchtime compost bin five days a week and hopes to expand to the middle school.",
+          "description": "Belmont High School Climate Action Club runs a lunchtime compost bin five days a week in both the middle and high school",
           "status": "active",
           "skills_needed": [],
           "host_org_id": "belmont_high_school_climate_club",
-          "link": "https://belmontvoice.org/in-belmont-students-lead-the-composting-charge/"
+          "topic_tags": [
+            "compost"
+          ],
+          "link": "https://belmontvoice.org/in-belmont-students-lead-the-composting-charge/",
+          "verified": true,
+          "help_wanted": false
+        },
+        {
+          "id": "pr_native_garden",
+          "name": "Native Garden",
+          "description": "The BHS Climate Action Club planted the original BHS Native Garden in May 2023; it was expanded in October 2024. After its expansion, the Native Garden was moved to its current location in August 2025 to make room for the Mini-Forest next door! The garden is approximately 600 square feet!",
+          "status": "active",
+          "skills_needed": [],
+          "host_org_id": "belmont_high_school_climate_club",
+          "verified": true
+        },
+        {
+          "id": "pr_miyazaki_forest",
+          "name": "Miyazaki Forest",
+          "description": "Every Miyawaki forest is unique to its site: the 32 species chosen were tailored specifically to the site conditions at Belmont High School next to Clay Pit Pond. Our goal is to restore the ecology of the natural community that would have thrived here without human interference.",
+          "status": "active",
+          "skills_needed": [],
+          "host_org_id": "belmont_high_school_climate_club",
+          "verified": true
         }
       ]
     },
@@ -803,15 +831,19 @@
         "mpf",
         "mycc"
       ],
-      "lat": 42.256561,
-      "lng": -71.069991,
-      "last_activity": "2026-10-01T22:20:34.104Z",
-      "website": "https://www.milton.edu/about/sustainability-at-milton/student-involvement/",
+      "lat": 42.259061,
+      "lng": -71.073284,
+      "last_activity": "2026-12-20T21:47:26.576Z",
       "logo": "logos/lorax_at_milton_academy.png",
+      "topic_tags": [
+        "climate_change",
+        "climate_justice"
+      ],
       "profile": {
         "youth_serving": true,
         "school_club": true,
         "hub": false,
+        "membership_size": "12",
         "geo_precision": "exact"
       },
       "coalition_weights": {
@@ -2137,19 +2169,25 @@
       "id": "climate_xchange",
       "name": "Climate XChange",
       "type": "unknown",
-      "geographic_focus": "",
-      "description": "Climate XChange is a nonpartisan nonprofit dedicated to advancing fair, science-backed climate policy at the state level. Its mission is to achieve a rapid and equitable transition to a zero-emissions economy. Through its State Climate Policy Network, it connects policymakers and advocates across the country so states can learn from each other and make their climate policies more ambitious, equitable and durable. It also runs the State Climate Policy Dashboard, which tracks more than 70 climate policies across all 50 states, and hosts regular webinars on topics such as transmission, transit and grid reform.",
+      "geographic_focus": "Nationwide",
+      "description": "Climate XChange is a nonpartisan nonprofit dedicated to advancing fair, science-backed climate policy at the state level. Its mission is to achieve a rapid and equitable transition to a zero-emissions economy. Through its State Climate Policy Network, it connects policymakers and advocates across the country so states can learn from each other and make their climate policies more ambitious, equitable and durable. It also runs the State Climate Policy Dashboard, which tracks more than 70 climate policies across all 50 states, and hosts regular webinars on topics spotlighting policy design, implementation, and communications expertise.",
       "coalition_ids": [
         "mpf",
         "mycc"
       ],
-      "lat": 42.3601,
-      "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "lat": 42.358539,
+      "lng": -71.060734,
+      "last_activity": "2026-12-18T21:13:33.535Z",
       "abbrev": "CXC",
       "website": "https://climate-xchange.org/",
       "logo": "logos/climate_xchange.png",
-      "social_links": "https://www.facebook.com/ClimateXChange, https://www.instagram.com/climate_xchange, https://twitter.com/_ClimateXChange, https://twitter.com/ClimateXChngeMA",
+      "public_contact": "kristen@climate-xchange.org",
+      "topic_tags": [
+        "climate_change",
+        "state_policy",
+        "climate_policy"
+      ],
+      "social_links": "https://www.facebook.com/ClimateXChange, https://www.instagram.com/climate_xchange, https://twitter.com/_ClimateXChange",
       "profile": {
         "youth_serving": false,
         "school_club": false,
@@ -2170,7 +2208,8 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "climate_xchange",
-          "link": "https://climate-xchange.org/network"
+          "link": "https://climate-xchange.org/network",
+          "verified": true
         },
         {
           "id": "climate_xchange_p2",
@@ -2179,7 +2218,18 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "climate_xchange",
-          "link": "https://climate-xchange.org/dashboard"
+          "link": "https://climate-xchange.org/dashboard",
+          "verified": true
+        },
+        {
+          "id": "pr_pro_bono_technical_assistance",
+          "name": "Pro bono technical assistance",
+          "description": "Free, customized policy assistance on climate policy, including identifying state climate policy opportunities, providing example policies in relevant states, ideating policy design, and supporting actors in drafting and advancing policies through their legislative and regulatory environments. To supplement our own team's expertise, we also provide connections to in-state and national experts in our network.",
+          "status": "active",
+          "skills_needed": [],
+          "host_org_id": "climate_xchange",
+          "verified": true,
+          "online": true
         }
       ],
       "events": [
@@ -3547,22 +3597,38 @@
     {
       "id": "sierra_club",
       "name": "Sierra Club",
-      "type": "unknown",
+      "type": "501c3, 501c4",
       "geographic_focus": "Statewide",
       "description": "Massachusetts chapter of the Sierra Club, a volunteer-led group that lobbies and organizes statewide on clean energy, fossil fuel and pipeline opposition, transit, pollution, forests and water.",
       "coalition_ids": [
         "mpf",
+        "ejlt",
         "hero"
       ],
-      "lat": 42.35588,
-      "lng": -71.056401,
-      "last_activity": "2026-10-01T22:20:46.644Z",
+      "lat": 42.355866,
+      "lng": -71.056387,
+      "last_activity": "2026-12-17T20:14:37.596Z",
+      "abbrev": "MASC",
       "website": "https://www.sierraclub.org/massachusetts",
-      "logo": "logos/sierra_club.png",
+      "logo": "https://drive.google.com/thumbnail?id=1IOAwRAwly7H7c-xpVo7KZawa76Fp8V9X&sz=w400",
+      "public_contact": "chapter@massachusetts.sierraclub.org",
+      "topic_tags": [
+        "environmental_justice",
+        "climate_justice",
+        "pipeline",
+        "fossil_fuel",
+        "energy",
+        "forests",
+        "sustainable_energy",
+        "transparency",
+        "public_transport_general"
+      ],
+      "social_links": "https://www.instagram.com/sierraclubma/, https://www.facebook.com/MassSierraClub, https://bsky.app/profile/sierraclubma.bsky.social, https://www.youtube.com/channel/UCWY16QZ3tuWefzx6ZZHAZnA, https://linktr.ee/sierraclubma, https://www.linkedin.com/company/sierra-club-massachusetts-chapter/",
       "profile": {
         "youth_serving": false,
         "school_club": false,
         "hub": false,
+        "membership_size": "18,000",
         "c3_tier": "1",
         "geo_precision": "exact"
       },
@@ -3584,47 +3650,8 @@
             "forests",
             "water"
           ],
-          "link": "https://www.sierraclub.org/massachusetts/protect-quabbin-wachusett-and-ware-watersheds"
-        }
-      ],
-      "events": [
-        {
-          "id": "sierra_club_e1",
-          "name": "Forest Film Screening: Old Growth Forests: Nature's Biotic Water Pump",
-          "date": "2026-10-08T19:00:00",
-          "location": "Patagonia Cambridge, Brattle St, Cambridge, MA",
-          "end": "2026-10-08T21:00",
-          "description": "Sierra Club MA Forest Protection Team film screening with panel Q&A; doors 7pm, film 7:30pm.",
-          "verified": true,
-          "host_org_id": "sierra_club",
-          "link": "https://act.sierraclub.org/events/details?formcampaignid=701Po000025ortKIAQ",
-          "rsvp_link": "https://act.sierraclub.org/events/details?formcampaignid=701Po000025ortKIAQ",
-          "lat": 42.37376,
-          "lng": -71.121039
-        },
-        {
-          "id": "sc_e_film_virtual",
-          "name": "Forest film screening (virtual): Old Growth Forests, Nature's Biotic Pump",
-          "date": "2026-10-24T10:00:00",
-          "location": "Online",
-          "description": "Film followed by a panel with Susan Masino and Bill Stubblefield. Registration required.",
-          "host_org_id": "sierra_club",
-          "topic_tags": [
-            "forests",
-            "water"
-          ],
-          "link": "http://bit.ly/OGForests",
-          "online": true
-        },
-        {
-          "id": "sierra_club_e3",
-          "name": "Wuerthner on Wildfire: Wildfire Myths and Reality (Zoom)",
-          "date": "2026-10-15T18:30:00",
-          "location": "Online",
-          "description": "Online talk by George Wuerthner of RESTORE: The North Woods in the Save Massachusetts Forests speaker series.",
-          "host_org_id": "sierra_club",
-          "link": "https://www.savemassforests.com/",
-          "online": true
+          "link": "https://www.sierraclub.org/massachusetts/protect-quabbin-wachusett-and-ware-watersheds",
+          "verified": true
         }
       ],
       "actions": [
@@ -3636,6 +3663,7 @@
           "deadline": null,
           "description": "Petition supporting permanent reserve status with minimal human intervention for the Quabbin, Ware and Wachusett watershed forests.",
           "link": "https://www.savemassforests.com/",
+          "verified": true,
           "host_org_id": "sierra_club"
         }
       ]
@@ -3841,17 +3869,17 @@
     {
       "id": "slingshot",
       "name": "Slingshot",
-      "type": "unknown",
+      "type": "501c3",
       "geographic_focus": "",
-      "description": "",
+      "description": "Slingshot is a regional environmental health and justice organization that works alongside communities most impacted by environmental health threats to take aim at polluters and build community power. Based in the Northeast and fiscally sponsored by Conservation Law Foundation, we provide side-by-side organizing support to community groups facing threats from polluting infrastructure, contaminated drinking water, and toxic waste facilities. Our team delivers hands-on workshops, individual leadership coaching, strategic campaign support, and connections to legal, scientific, and public health experts — equipping residents with the tools they need to organize their neighbors and win. Since our founding in 2022, we have supported over 50 community groups.  Alongside frontline residents, we’ve won more than 40 victories for environmental health across the region.\n\nSlingshot ensures that communities have the support they need to organize against polluters and win. As communities work towards reaching their goals, Slingshot is with them every step of the way, facilitating workshops; co-developing campaign strategy; facilitating workshops on organizing and skills like public speaking, messaging, recruitment, and more. We provide individual coaching to leaders, help organize actions and events, and make connections to legal and environmental experts, as other community leaders from across the region.",
       "coalition_ids": [
         "mpf"
       ],
-      "lat": 42.3601,
-      "lng": -71.0589,
-      "last_activity": "2026-09-25T13:38:29.000Z",
+      "lat": 42.259684,
+      "lng": -71.125279,
+      "last_activity": "2026-12-18T23:17:47.488Z",
       "logo": "logos/slingshot.png",
-      "social_links": "https://www.facebook.com/slingshotaction, https://www.instagram.com/slingshotaction, https://mobile.twitter.com/slingshotaction",
+      "social_links": "https://www.facebook.com/slingshotaction, https://www.instagram.com/slingshotaction, https://mobile.twitter.com/slingshotaction, https://www.threads.net/@slingshotaction",
       "profile": {
         "youth_serving": false,
         "school_club": false,
@@ -3863,23 +3891,69 @@
       },
       "projects": [
         {
-          "id": "slingshot_p1",
-          "name": "Alliance for Health and Environment (Saugus)",
-          "description": "Coordinated effort of Saugus, Lynn and Revere residents and partner organizations to close the Saugus trash incinerator and ash landfill, supported by Slingshot.",
+          "id": "pr_build_community_power_for_environment",
+          "name": "Build Community Power for Environmental Justice",
+          "description": "We provide organizing support, coaching, organizing and campaign skill workshops, and connections to legal, scientific, and public health experts to communities facing threats to their environment and health.",
           "status": "active",
           "skills_needed": [],
           "host_org_id": "slingshot",
-          "link": "https://www.slingshot.org/communitygroups"
+          "topic_tags": [
+            "climate_justice",
+            "effects_of_climate_change_on_human_healt",
+            "environmental_justice",
+            "environmental_health"
+          ],
+          "link": "https://slingshot.org",
+          "public_contact": "info@slingshot.org",
+          "verified": true
         },
         {
-          "id": "slingshot_p2",
-          "name": "Springfield Climate Justice Coalition",
-          "description": "Springfield group opposing a fracked gas pipeline expansion project.",
+          "id": "pr_ma_clean_peak_coalition",
+          "name": "MA Clean Peak Coalition",
+          "description": "When residents in Peabody, MA fought to stop a new fracked gas peaker plant in their neighborhood, they uncovered a statewide problem. Massachusetts has dozens of fossil fuel \"peaker\" plants that fire up during high-demand periods, dumping pollution into the environmental justice communities where they are sited — and ratepayers foot the bill.\n\nBreathe Clean North Shore's fight sparked a statewide movement. The MA Clean Peak Coalition is organizing to retire every fossil fuel peaker plant in Massachusetts and replace them with clean energy alternatives like battery storage and programs that reduce electricity use during peak hours.",
           "status": "active",
           "skills_needed": [],
           "host_org_id": "slingshot",
-          "link": "https://www.slingshot.org/communitygroups",
-          "needs_info": true
+          "topic_tags": [
+            "climate_change",
+            "climate_justice",
+            "air_pollution"
+          ],
+          "verified": true
+        },
+        {
+          "id": "pr_fix_the_grid",
+          "name": "Fix the Grid",
+          "description": "ISO-New England controls the electric grid for six states. For years, they made billion-dollar decisions behind closed doors, prioritizing fossil fuels while the communities breathing the worst air had no seat at the table.\n\nFix the Grid changed that. The campaign brings together community groups, environmental organizations, and residents from across the region to demand transparency, accountability, and a real transition to clean energy.\n\nWhat the campaign has won\n- First-ever public board meeting at ISO-NE\n- A seat at the table with ISO-NE's new CEO\n- Senate delegation calls for reform\n- Community representatives elected to ISO-NE's Consumer Liaison Group",
+          "status": "active",
+          "skills_needed": [],
+          "host_org_id": "slingshot",
+          "link": "https://fix-the-grid.org",
+          "verified": true
+        },
+        {
+          "id": "pr_trash_talks",
+          "name": "Trash Talks",
+          "description": "Casella Waste Systems gets blocked in Claremont, NH, so they show up in Dalton. WIN Waste faces opposition in Saugus, MA, so they look at the next town. The waste industry counts on communities fighting alone, one at a time.\n\nTrash Talks breaks that pattern. The regional network connects waste-fighting groups across the Northeast so they can share strategies, track industry movements, and build collective power. The goal is not just to block the next bad project — it is to shift the region from a disposal-based waste system to genuine zero waste solutions.",
+          "status": "active",
+          "skills_needed": [],
+          "host_org_id": "slingshot",
+          "topic_tags": [
+            "food_loss_and_waste",
+            "zero_waste",
+            "waste_minimisation",
+            "pfas"
+          ],
+          "verified": true
+        },
+        {
+          "id": "pr_national_pfas_contamination_coalition",
+          "name": "National PFAS Contamination Coalition",
+          "description": "When families in Merrimack, NH found out their water was contaminated with PFAS, they thought they were alone. They were not. The same \"forever chemicals\" were poisoning communities in Maine, Arizona, New York, South Carolina, and dozens of other states.\n\nThe National PFAS Contamination Coalition connects over 30 community groups fighting PFAS across the country. Slingshot co-facilitates the coalition, which has become one of the most effective community-driven forces in national environmental health policy.\n\nWhat the coalition has won\n- First National PFAS Day of Action\n- First-ever national PFAS drinking water standards\n- PFOA and PFOS designated as Superfund hazardous substances\n- Nine coalition leaders quoted in White House press statement",
+          "status": "active",
+          "skills_needed": [],
+          "host_org_id": "slingshot",
+          "verified": true
         }
       ]
     },
@@ -5386,18 +5460,26 @@
     {
       "id": "fccpr_climate_crisis_task_force",
       "name": "Franklin County Continuing the Political Revolution Climate Crisis Task Force",
-      "type": "unknown",
+      "type": "informal_group",
       "geographic_focus": "Franklin County",
       "description": "Climate working group of Franklin County Continuing the Political Revolution (a Greenfield-based grassroots political group) that pushes for policy changes on energy, consumption and jobs to end fossil fuel dependence.",
       "coalition_ids": [
         "mpf"
       ],
-      "lat": 42.5879,
-      "lng": -72.5995,
-      "last_activity": "2026-10-01T22:20:56.373Z",
+      "lat": 42.587915,
+      "lng": -72.59941,
+      "last_activity": "2026-12-20T15:13:04.256Z",
       "abbrev": "Franklin County CPR Climate Crisis Task Force",
       "website": "https://fccpr.us/task-force/climate-crisis-task-force/",
       "logo": "logos/fccpr_climate_crisis_task_force.png",
+      "topic_tags": [
+        "climate_change",
+        "climate_justice",
+        "green_new_deal",
+        "climate_crisis",
+        "energy"
+      ],
+      "social_links": "https://www.facebook.com/FCContinuingPoliticalRevolution/, https://www.youtube.com/channel/UCYffEkQm3tP7GuqfhSVpIqw, https://bsky.app/profile/fccpr.bsky.social, https://www.instagram.com/franklincountycpr/",
       "profile": {
         "youth_serving": false,
         "school_club": false,
@@ -5416,7 +5498,7 @@
           "skills_needed": [],
           "host_org_id": "fccpr_climate_crisis_task_force",
           "link": "https://fccpr.us/task-force/climate-crisis-task-force/",
-          "needs_info": true
+          "verified": true
         }
       ]
     },
@@ -5811,18 +5893,28 @@
     {
       "id": "green_newton",
       "name": "Green Newton",
-      "type": "unknown",
+      "type": "501c3",
       "geographic_focus": "Newton",
       "description": "Newton community organization, active since 1990, that helps residents, businesses and schools take climate action through clean energy, waste reduction and green living guidance.",
       "coalition_ids": [
         "mpf"
       ],
-      "lat": 42.337,
-      "lng": -71.2092,
-      "last_activity": "2026-10-01T22:20:58.736Z",
+      "lat": 42.337041,
+      "lng": -71.209221,
+      "last_activity": "2026-12-16T16:19:55.510Z",
       "website": "https://greennewton.org/",
       "logo": "logos/green_newton.png",
-      "social_links": "https://www.facebook.com/GreenNewtonMA, https://www.instagram.com/green.newton, https://www.linkedin.com/company/green-newton/posts",
+      "public_contact": "info@greennewton.org",
+      "topic_tags": [
+        "clean_energy",
+        "climate_action",
+        "heat_pump",
+        "electrification",
+        "electric_vehicle",
+        "rooftop_solar_power",
+        "sustainable_living"
+      ],
+      "social_links": "https://www.facebook.com/GreenNewtonMA, https://www.instagram.com/green.newton, https://www.linkedin.com/company/green-newton/posts, https://www.youtube.com/@Green-Newton",
       "profile": {
         "youth_serving": false,
         "school_club": false,
@@ -7097,9 +7189,9 @@
       "coalition_ids": [
         "mpf"
       ],
-      "lat": 41.444995,
-      "lng": -70.618914,
-      "last_activity": "2026-10-01T22:21:12.276Z",
+      "lat": 41.426271,
+      "lng": -70.645523,
+      "last_activity": "2026-12-21T15:23:47.728Z",
       "website": "https://www.vineyardpower.org/",
       "logo": "logos/vineyard_power_cooperative.png",
       "social_links": "https://www.facebook.com/vineyardpower, https://www.instagram.com/vineyardpower, https://www.linkedin.com/company/vineyard-power/posts",
@@ -7120,7 +7212,8 @@
           "status": "active",
           "skills_needed": [],
           "host_org_id": "vineyard_power_cooperative",
-          "link": "https://www.vineyardpower.org/initiatives"
+          "link": "https://www.vineyardpower.org/initiatives",
+          "verified": true
         }
       ],
       "actions": [
@@ -7132,6 +7225,7 @@
           "deadline": null,
           "description": "Paid internship (up to 15 hours per week) supporting outreach and engagement for Vineyard Power's energy transition program; open to MVRHS students, Portuguese fluency listed as a qualification.",
           "link": "https://www.vineyardpower.org/employment",
+          "verified": true,
           "host_org_id": "vineyard_power_cooperative"
         },
         {
@@ -7142,6 +7236,7 @@
           "deadline": null,
           "description": "Martha's Vineyard residents can sign up for a free home energy assessment, the first step in weatherizing and electrifying a home; takes about 15 minutes and a recent electric bill.",
           "link": "https://www.vineyardpower.org/initiatives",
+          "verified": true,
           "host_org_id": "vineyard_power_cooperative"
         }
       ]
@@ -7276,7 +7371,7 @@
       ],
       "lat": 42.3601,
       "lng": -71.0589,
-      "last_activity": "2026-10-01T22:21:13.921Z",
+      "last_activity": "2026-12-16T12:54:56.262Z",
       "abbrev": "XR Boston",
       "website": "https://xrboston.org/",
       "logo": "logos/xr_boston.png",
@@ -7294,11 +7389,13 @@
         {
           "id": "xr_boston_p1",
           "name": "No New Fossil Fuel Infrastructure in Massachusetts",
-          "description": "XR Boston and allies' ongoing campaign opposing new fossil fuel infrastructure in Massachusetts, currently focused on the October 1 No More Gas in Mass rally.",
+          "description": "Ongoing campaign opposing new fossil fuel infrastructure in Massachusetts.",
           "status": "active",
           "skills_needed": [],
           "host_org_id": "xr_boston",
-          "link": "https://xrboston.org/action/no-gas-in-mass-rally/"
+          "verified": true,
+          "affiliated_only": true,
+          "help_wanted": false
         }
       ],
       "events": [
@@ -9196,6 +9293,10 @@
     {
       "source": "ejlt",
       "target": "massachusetts_climate_action_network"
+    },
+    {
+      "source": "ejlt",
+      "target": "sierra_club"
     },
     {
       "source": "ejlt",
