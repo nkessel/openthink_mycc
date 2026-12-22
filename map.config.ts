@@ -25,6 +25,9 @@ export default {
 </p>
 `,
 
+  // Dec 22 (Nathan picked Ack 2C): the short version on the loading screen; the full text above opens from it.
+  landShort: `This platform was designed on the ancestral homelands of the Massachusett, Nipmuc and Wampanoag peoples, and is dedicated to the welfare and benefit of all life on Earth.`,
+
   // The sheet's Apps Script web app (apps-script/SETUP.md, step 4). The site falls back to public/data.json.
   dataUrl: "https://script.google.com/macros/s/AKfycbwj2109KXf2Ndv-0ZCHp0a6MH3aVSejxkqofBOfOFHRSvMi61DXjkeIe25OlsHNbs5S/exec",
 

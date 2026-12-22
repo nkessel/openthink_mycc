@@ -54,7 +54,14 @@ function mapConfig(): Plugin {
         .replace(/%REGION_NAME%/g, esc(REGION.stateName || "the region"))
         .replace(/%DATA_URL%/g, esc(REGION.dataUrl))
         .replace(/%CONTACT_HTML%/g, contact)
-        .replace("%LAND_ACKNOWLEDGEMENT%", REGION.landHtml);
+        .replace("%LAND_ACKNOWLEDGEMENT%", REGION.landHtml)
+        // Loading screen: the short version with a button to the full page, or the full text when there is no short one.
+        .replace(
+          "%LAND_BOOT%",
+          REGION.landShortHtml
+            ? `${REGION.landShortHtml}\n<p><button type="button" class="land-more" data-open-land>Read the full acknowledgement and dedication &rarr;</button></p>`
+            : REGION.landHtml,
+        );
     },
     generateBundle() {
       const repo = process.env.GITHUB_REPOSITORY || "";

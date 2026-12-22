@@ -13,6 +13,11 @@ export interface MapConfig {
   state: string;
   /** Shown on the loading screen and in the menu. Plain text: a blank line starts a new paragraph. HTML links work. */
   landAcknowledgement: string;
+  /**
+   * Optional short version for the loading screen (same format). When set, the loading screen shows it with a
+   * "Read the full acknowledgement" button that opens the full text in a page over the map while the map keeps loading.
+   */
+  landShort?: string;
   /** The sheet's web app URL (…/exec), from Deploy → New deployment → Web app. "" until then: the map shows public/data.json. */
   dataUrl: string;
 
@@ -64,6 +69,8 @@ export interface Region {
   extraMaps: boolean;
   dataUrl: string;
   landHtml: string;
+  /** The short version for the loading screen ("" when map.config.ts has none). */
+  landShortHtml: string;
   exampleTowns: string;
   exampleOrgs: string[];
   googleClientId: string;
@@ -109,6 +116,7 @@ export function resolveRegion(c: MapConfig): Region {
     extraMaps: c.extraMaps ?? false,
     dataUrl: (c.dataUrl || "").trim(),
     landHtml: landHtml(c.landAcknowledgement),
+    landShortHtml: landHtml(c.landShort ?? ""),
     exampleTowns: c.exampleTowns ?? (fallback.town ? `${fallback.town}, statewide` : "a town or region, statewide"),
     exampleOrgs: c.exampleOrgs ?? ["Sunrise Movement — monthly", "Sierra Club — a few times a year"],
     googleClientId: (c.googleClientId || "").trim(),

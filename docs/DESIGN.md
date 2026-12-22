@@ -2,6 +2,21 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-22: Land acknowledgement, short version and full page
+
+> "I really like Ack 2C"
+
+> "with the shorter ack, we don't need the "keep this screen open" button"
+
+> "we should start building the full ack page so we can share it at the meeting. making sure it's well integrated into the rest of the site, so that the map data keeps loading seamlessly in the background, and the user can click to go to the map or the about page from the end of the acknowledgement page."
+
+What changed (on a branch for the team to look at, not live):
+- Loading screen: the one-sentence Ack 2C ("This platform was designed on the ancestral homelands of the Massachusett, Nipmuc and Wampanoag peoples, and is dedicated to the welfare and benefit of all life on Earth.") with a "Read the full acknowledgement and dedication" link. Set in `map.config.ts` as `landShort`.
+- The "Keep this screen open" button is gone.
+- The full acknowledgement opens as a page over the map, in the map's colors, while the map keeps loading behind it. It ends with two buttons: "Go to the map" and "About this map". The menu's "Land acknowledgement & dedication" and links ending in `#acknowledgement` open the same page.
+
+Still open: the full text. Nathan's other account is writing a new version in the shared doc; until then the page shows the Dec 7 text.
+
 ## 2026-12-22: Loading bar
 
 > "the load bar should be less jumpy"

@@ -40,22 +40,38 @@
       .land-text a{color:#7dd3fc;text-decoration:underline;text-underline-offset:2px}
       .land-text .ded-head{margin-top:16px;color:#cbd5e1}
       #boot .land-text{margin-top:22px}
-      #boot .boot-hold{margin:6px 0 10px}
-      /* "Keep this screen open" / "Open the map": a glossy blue-green pill with a slow light sweep */
-      #boot .boot-hold{position:relative;overflow:hidden;appearance:none;border:1px solid rgba(125,211,252,.55);cursor:pointer;
-        font:inherit;font-size:13px;font-weight:600;letter-spacing:.01em;color:#04202a;padding:8px 22px;border-radius:999px;
-        background:linear-gradient(135deg,#5eead4 0%,#22d3ee 48%,#38bdf8 100%);
-        box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -2px 6px rgba(8,47,73,.25) inset,0 4px 16px rgba(34,211,238,.28);
-        transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}
-      #boot .boot-hold::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;
-        background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:bootSheen 3.6s ease-in-out 1s infinite}
-      #boot .boot-hold:hover{filter:brightness(1.07);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -2px 6px rgba(8,47,73,.25) inset,0 6px 22px rgba(34,211,238,.4);transform:translateY(-1px)}
-      #boot .boot-hold:focus-visible{outline:2px solid #e0f2fe;outline-offset:3px}
-      @keyframes bootSheen{0%{left:-60%}55%,100%{left:130%}}
-      @media (prefers-reduced-motion: reduce){#boot .boot-hold::after{animation:none;display:none}
+      @media (prefers-reduced-motion: reduce){
         #boot .bar.busy b{background:linear-gradient(90deg,#34d399,#38bdf8);animation:bootPulse 2.4s ease-in-out infinite}
         #boot .bar b,#boot .boot-msg{transition:none}}
       @keyframes bootPulse{50%{opacity:.55}}
+      /* The full land acknowledgement (Dec 22, Nathan): a page over the map, in the map's colors, while the map keeps
+         loading behind it, so "Go to the map" opens it straight away. */
+      .land-more{appearance:none;background:none;border:0;padding:4px 0;font:inherit;font-size:13.5px;color:#7dd3fc;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+      .land-more:hover{color:#bae6fd}
+      .land-more:focus-visible,.land-page :focus-visible{outline:2px solid #e0f2fe;outline-offset:3px;border-radius:6px}
+      .land-page{position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;background:#0a0a0f;color:#e5e7eb;
+        font:400 15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;opacity:0;transition:opacity .28s ease}
+      .land-page.open{opacity:1}
+      .land-page[hidden]{display:none}
+      .land-page-inner{box-sizing:border-box;max-width:720px;margin:0 auto;padding:max(56px,env(safe-area-inset-top)) 20px max(48px,env(safe-area-inset-bottom));
+        display:flex;flex-direction:column;align-items:center;transform:translateY(10px);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+      .land-page.open .land-page-inner{transform:none}
+      .land-page h2{margin:0 0 22px;font-size:clamp(22px,4.5vw,28px);font-weight:700;line-height:1.2;text-align:center;text-wrap:balance;
+        background:linear-gradient(90deg,#22d3ee 0%,#a78bfa 50%,#ec4899 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+      @media (forced-colors: active){.land-page h2{-webkit-text-fill-color:CanvasText;background:none}}
+      .land-page .land-text{width:100%}
+      .land-page-close{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;appearance:none;border:1px solid #2a2a36;
+        background:#15151c;color:#e5e7eb;font-size:22px;line-height:1;cursor:pointer}
+      .land-page-close:hover{border-color:#38bdf8}
+      .land-page-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px;width:100%}
+      .land-page-actions a,.land-page-actions button{box-sizing:border-box;min-width:180px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;
+        padding:10px 24px;border-radius:999px;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s ease,filter .15s ease,border-color .15s ease}
+      .land-go{appearance:none;border:0;background:#38bdf8;color:#0a0a0f}
+      .land-go:hover{filter:brightness(1.08);transform:translateY(-1px)}
+      .land-about{border:1px solid #2a2a36;background:#15151c;color:#e5e7eb}
+      .land-about:hover{border-color:#38bdf8;transform:translateY(-1px)}
+      .land-page-status{margin:14px 0 0;min-height:1.4em;font-size:12.5px;color:#9ca3af;text-align:center}
+      @media (prefers-reduced-motion: reduce){.land-page,.land-page-inner{transition:none}}
       @media (max-width:600px){
         #boot{gap:9px;padding:14px 0}
         #boot canvas{width:200px;height:136px}
@@ -72,11 +88,59 @@
       <canvas id="boot-bubbles" aria-hidden="true"></canvas>
       <div class="boot-msg">Gathering the movement&hellip;</div>
       <div class="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><b></b></div>
-      <button type="button" id="boot-hold" class="boot-hold" title="The map keeps loading behind this screen">Keep this screen open</button>
       <div class="boot-hint" hidden></div>
-      <!-- The land acknowledgement comes from map.config.ts (landAcknowledgement); vite.config.ts fills it in. -->
-      <div class="land-text" id="land-dedication">%LAND_ACKNOWLEDGEMENT%</div>
+      <!-- The land acknowledgement comes from map.config.ts (landShort, landAcknowledgement); vite.config.ts fills it in. -->
+      <div class="land-text" id="land-boot">%LAND_BOOT%</div>
     </div>
+    <!-- The full land acknowledgement and dedication: a page over the map (Dec 22). The map keeps loading behind it. -->
+    <div id="land-page" class="land-page" role="dialog" aria-modal="true" aria-labelledby="land-page-title" hidden>
+      <button type="button" class="land-page-close" aria-label="Close">&times;</button>
+      <div class="land-page-inner">
+        <h2 id="land-page-title" tabindex="-1">Land acknowledgement and dedication</h2>
+        <div class="land-text" id="land-dedication">%LAND_ACKNOWLEDGEMENT%</div>
+        <div class="land-page-actions">
+          <button type="button" class="land-go">Go to the map</button>
+          <a class="land-about" href="./about">About this map</a>
+        </div>
+        <p class="land-page-status" aria-live="polite"></p>
+      </div>
+    </div>
+    <script>
+      // The full acknowledgement page: opened from the loading screen's link, the menu (window.openLandPage) or a link
+      // ending in #acknowledgement. Closing it shows the map, or the loading screen if the map isn't ready yet.
+      (function () {
+        var page = document.getElementById("land-page"), status = page.querySelector(".land-page-status");
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var opener = null, timer = null;
+        function tick() {
+          var boot = document.getElementById("boot");
+          status.textContent = boot && !boot.classList.contains("done") ? "The map keeps loading in the background." : "The map is ready.";
+        }
+        function open(from) {
+          opener = from || document.activeElement;
+          page.hidden = false;
+          page.scrollTop = 0;
+          requestAnimationFrame(function () { page.classList.add("open"); });
+          document.getElementById("land-page-title").focus({ preventScroll: true });
+          tick(); clearInterval(timer); timer = setInterval(tick, 700);
+        }
+        function close() {
+          page.classList.remove("open");
+          clearInterval(timer);
+          setTimeout(function () { page.hidden = true; }, reduce ? 0 : 280);
+          if (opener && document.body.contains(opener)) try { opener.focus({ preventScroll: true }); } catch (e) {}
+        }
+        window.openLandPage = open;
+        document.addEventListener("click", function (e) {
+          var t = e.target.closest && e.target.closest("[data-open-land]");
+          if (t) { e.preventDefault(); open(t); }
+        });
+        page.querySelector(".land-go").addEventListener("click", close);
+        page.querySelector(".land-page-close").addEventListener("click", close);
+        page.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+        if (/^#acknowledg/i.test(location.hash)) open();
+      })();
+    </script>
     <script>
       // Loading splash: one line of text at a time (main.ts bootDetail), a progress bar paced by how long the last
       // loads took and by real progress reported from main.ts, and bubbles that grow and split as loading goes on.
@@ -121,20 +185,6 @@
         window.bootProgress = function (p) {
           real = Math.max(real, Math.min(1, p));
         };
-        // The map opens by itself once it's loaded. "Keep this screen open" keeps this screen up (the map keeps loading behind it)
-        // until "Open the map" (main.ts hideBoot calls bootRelease).
-        var hold = document.getElementById("boot-hold");
-        hold.addEventListener("click", function () {
-          if (!window.bootHeld) {
-            window.bootHeld = true;
-            hold.textContent = "Open the map \u2192";
-          } else if (window.bootRelease) {
-            window.bootRelease();
-          } else {
-            window.bootHeld = false; // not loaded yet: go in as soon as it is
-            hold.textContent = "Opening when ready\u2026";
-          }
-        });
         window.bootDone = function () {
           if (finished) return;
           finished = true;

@@ -312,6 +312,9 @@ export function captureLandText(): void {
   landHtml = document.getElementById("land-dedication")?.innerHTML ?? null;
 }
 function openLandDialog(): void {
+  // The full acknowledgement page from index.html (Dec 22), the same one the loading screen opens.
+  const page = (window as Window & { openLandPage?: (from?: Element | null) => void }).openLandPage;
+  if (page) { page(document.activeElement); return; }
   if (!landHtml) return;
   const body = h("div", { class: "land-text" });
   body.innerHTML = landHtml; // our own markup from index.html
