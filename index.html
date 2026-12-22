@@ -30,7 +30,7 @@
         color:#e2e8f0;background:linear-gradient(90deg,#22d3ee 0%,#a78bfa 50%,#ec4899 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
       /* every color in the title's gradient is 5:1+ on this background; Windows high contrast drops the gradient, so show plain text there */
       @media (forced-colors: active){#boot .boot-title{-webkit-text-fill-color:CanvasText;background:none}}
-      #boot .boot-hint{max-width:360px;padding:0 16px;text-align:center;font-size:12.5px;line-height:1.45;color:#7dd3fc}
+      #boot .boot-hint{max-width:360px;padding:0 16px;text-align:center;font-size:12.5px;line-height:1.45;color:#7dd3fc;text-wrap:balance}
       #boot .boot-hint b{color:#bae6fd;font-weight:600}
       .land-text{width:min(820px,calc(100% - 40px));font-size:15px;font-weight:300;line-height:1.6;color:#d5dde8;text-align:center;text-wrap:pretty;letter-spacing:.005em}
       .land-text p{margin:0 0 16px}
@@ -40,37 +40,53 @@
       .land-text a{color:#7dd3fc;text-decoration:underline;text-underline-offset:2px}
       .land-text .ded-head{margin-top:16px;color:#cbd5e1}
       #boot .land-text{margin-top:22px}
+      /* Dec 22 review: the short version lines up with the bar and tip instead of running edge to edge */
+      #boot #land-boot{max-width:44ch;font-size:15px;font-weight:400;line-height:1.6;color:#cbd5e1;text-wrap:balance}
       @media (prefers-reduced-motion: reduce){
         #boot .bar.busy b{background:linear-gradient(90deg,#34d399,#38bdf8);animation:bootPulse 2.4s ease-in-out infinite}
         #boot .bar b,#boot .boot-msg{transition:none}}
       @keyframes bootPulse{50%{opacity:.55}}
       /* The full land acknowledgement (Dec 22, Nathan): a page over the map, in the map's colors, while the map keeps
          loading behind it, so "Go to the map" opens it straight away. */
-      .land-more{appearance:none;background:none;border:0;padding:4px 0;font:inherit;font-size:13.5px;color:#7dd3fc;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+      .land-more{appearance:none;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;line-height:1.5;color:#7dd3fc;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
       .land-more:hover{color:#bae6fd}
       .land-more:focus-visible,.land-page :focus-visible{outline:2px solid #e0f2fe;outline-offset:3px;border-radius:6px}
-      .land-page{position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;background:#0a0a0f;color:#e5e7eb;
-        font:400 15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;opacity:0;transition:opacity .28s ease}
+      .land-page h2:focus{outline:none} /* focused by script on open, so screen readers start at the title; no ring */
+      .land-page{position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;background:#0f172a;color:#e5e7eb;
+        font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;opacity:0;transition:opacity .28s ease}
       .land-page.open{opacity:1}
       .land-page[hidden]{display:none}
-      .land-page-inner{box-sizing:border-box;max-width:720px;margin:0 auto;padding:max(56px,env(safe-area-inset-top)) 20px max(48px,env(safe-area-inset-bottom));
+      .land-page-inner{box-sizing:border-box;max-width:720px;min-height:100%;margin:0 auto;justify-content:center;
+        padding:calc(72px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
         display:flex;flex-direction:column;align-items:center;transform:translateY(10px);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
       .land-page.open .land-page-inner{transform:none}
-      .land-page h2{margin:0 0 22px;font-size:clamp(22px,4.5vw,28px);font-weight:700;line-height:1.2;text-align:center;text-wrap:balance;
+      .land-page h2{margin:0 0 28px;padding-inline:8px;max-width:22ch;font-size:clamp(1.75rem,1.2rem + 2.2vw,2.5rem);font-weight:700;line-height:1.15;text-align:center;text-wrap:balance;
         background:linear-gradient(90deg,#22d3ee 0%,#a78bfa 50%,#ec4899 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
       @media (forced-colors: active){.land-page h2{-webkit-text-fill-color:CanvasText;background:none}}
-      .land-page .land-text{width:100%}
-      .land-page-close{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;appearance:none;border:1px solid #2a2a36;
+      /* the text: regular weight, about 60 characters a line, left-aligned so long paragraphs are easy to follow */
+      .land-page .land-text{width:100%;max-width:62ch;font-size:clamp(1.0625rem,1rem + .25vw,1.125rem);font-weight:400;line-height:1.65;color:#dbe3ee;text-align:left}
+      .land-page .land-text p{margin:0 0 1.1em}
+      /* the links: one row per label, names whole, no stray commas when they wrap (font-size 0 hides the ", " between them) */
+      .land-page .land-text .land-links{margin-top:1.8em;text-align:center;font-size:0;line-height:1.8}
+      .land-page .land-text .land-links strong{font-size:15px}
+      .land-page .land-text .land-links strong{display:block;margin-top:.6em;color:#e5e7eb}
+      .land-page .land-text .land-links strong:first-child{margin-top:0}
+      .land-page .land-text .land-links br{display:none}
+      .land-page .land-text .land-links a{display:inline-block;font-size:15px;white-space:nowrap;padding-block:.2em;margin-inline:.6em}
+      .land-page-close{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;appearance:none;border:1px solid #2a2a36;
         background:#15151c;color:#e5e7eb;font-size:22px;line-height:1;cursor:pointer}
       .land-page-close:hover{border-color:#38bdf8}
-      .land-page-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px;width:100%}
+      .land-page-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:2.2em;width:100%}
       .land-page-actions a,.land-page-actions button{box-sizing:border-box;min-width:180px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;
         padding:10px 24px;border-radius:999px;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s ease,filter .15s ease,border-color .15s ease}
       .land-go{appearance:none;border:0;background:#38bdf8;color:#0a0a0f}
       .land-go:hover{filter:brightness(1.08);transform:translateY(-1px)}
       .land-about{border:1px solid #2a2a36;background:#15151c;color:#e5e7eb}
       .land-about:hover{border-color:#38bdf8;transform:translateY(-1px)}
-      .land-page-status{margin:14px 0 0;min-height:1.4em;font-size:12.5px;color:#9ca3af;text-align:center}
+      .land-page-status{margin:16px 0 0;min-height:1.5em;font-size:14px;color:#9ca3af;text-align:center}
+      /* phones: full-width buttons, stacked, easy for a thumb */
+      @media (max-width:520px){.land-page-actions{flex-direction:column;align-items:stretch}
+        .land-page-actions a,.land-page-actions button{width:100%}}
       @media (prefers-reduced-motion: reduce){.land-page,.land-page-inner{transition:none}}
       @media (max-width:600px){
         #boot{gap:9px;padding:14px 0}
@@ -93,7 +109,7 @@
       <div class="land-text" id="land-boot">%LAND_BOOT%</div>
     </div>
     <!-- The full land acknowledgement and dedication: a page over the map (Dec 22). The map keeps loading behind it. -->
-    <div id="land-page" class="land-page" role="dialog" aria-modal="true" aria-labelledby="land-page-title" hidden>
+    <div id="land-page" class="land-page" role="region" aria-labelledby="land-page-title" hidden>
       <button type="button" class="land-page-close" aria-label="Close">&times;</button>
       <div class="land-page-inner">
         <h2 id="land-page-title" tabindex="-1">Land acknowledgement and dedication</h2>
@@ -102,7 +118,7 @@
           <button type="button" class="land-go">Go to the map</button>
           <a class="land-about" href="./about">About this map</a>
         </div>
-        <p class="land-page-status" aria-live="polite"></p>
+        <p class="land-page-status" role="status"></p>
       </div>
     </div>
     <script>
@@ -118,8 +134,13 @@
         function atPath() { return PATH.test(location.pathname); }
         function tick() {
           var boot = document.getElementById("boot");
-          status.textContent = boot && !boot.classList.contains("done") ? "The map keeps loading in the background." : "The map is ready.";
+          var msg = boot && !boot.classList.contains("done") ? "The map keeps loading in the background." : "The map is ready.";
+          if (status.textContent !== msg) status.textContent = msg; // only when it changes, so screen readers hear it once
           if (!page.hidden && document.title.indexOf(TITLE) !== 0) { mapTitle = document.title; document.title = TITLE + " \u00b7 " + mapTitle; }
+        }
+        // While the page is open, the map and loading screen behind it are out of reach for Tab and screen readers.
+        function setInert(on) {
+          ["app", "boot"].forEach(function (id) { var el = document.getElementById(id); if (el) { if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert"); } });
         }
         // The map's own address for the page we're on: the same folder, with no page name.
         function mapUrl() { return location.pathname.replace(PATH, "/") + location.search; }
@@ -129,6 +150,7 @@
           opener = from || document.activeElement;
           page.hidden = false;
           page.scrollTop = 0;
+          setInert(true);
           requestAnimationFrame(function () { page.classList.add("open"); });
           document.getElementById("land-page-title").focus({ preventScroll: true });
           tick(); clearInterval(timer); timer = setInterval(tick, 700);
@@ -138,6 +160,7 @@
           if (document.title.indexOf(TITLE) === 0) document.title = mapTitle;
           page.classList.remove("open");
           clearInterval(timer);
+          setInert(false);
           hideTimer = setTimeout(function () { page.hidden = true; }, reduce ? 0 : 280);
           if (opener && document.body.contains(opener)) try { opener.focus({ preventScroll: true }); } catch (e) {}
         }

@@ -2,6 +2,18 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-22: Acknowledgement page sized for phone, tablet and desktop
+
+> "can we optimize the font size and display for different screen sizes? iterating using real UX expert feedback here"
+
+Two rounds of review (typography, mobile UX, accessibility) on real screenshots at 375, 768 and 1280 wide:
+- Body text: regular weight (was light), 17 to 18px, line height 1.65, about 60 characters a line, left-aligned. Heading 28 to 40px on two balanced lines.
+- Links: one row per label, names never split, no stray commas.
+- Buttons: full width and stacked on phones, side by side from tablet up. Status line 14px, announced once.
+- Same navy as the loading screen; content centred when it is short; room for the × and the phone's notch.
+- No focus ring on the title; the map behind is out of reach for Tab while the page is open; the page is a page, not a dialog.
+- Loading screen: the short version lines up with the bar (44 characters wide, 15px), and the tip no longer leaves one word on its own line.
+
 ## 2026-12-22: Ack 4B, the acknowledgement with its own address
 
 > "ok sounds good" (to Ack 4B with its own address: the page shows as ma.climateorgmap.earth/acknowledgement, Back and shared links work like any page, and the map keeps loading underneath so "Go to the map" is instant)
