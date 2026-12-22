@@ -52,7 +52,7 @@
       .land-more:hover{color:#bae6fd}
       .land-more:focus-visible,.land-page :focus-visible{outline:2px solid #e0f2fe;outline-offset:3px;border-radius:6px}
       .land-page h2:focus{outline:none} /* focused by script on open, so screen readers start at the title; no ring */
-      .land-page{position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;background:#0f172a;color:#e5e7eb;
+      .land-page{position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;background:#0a0a0f;color:#e5e7eb;
         font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;opacity:0;transition:opacity .28s ease}
       .land-page.open{opacity:1}
       .land-page[hidden]{display:none}
@@ -112,7 +112,7 @@
     <div id="land-page" class="land-page" role="region" aria-labelledby="land-page-title" hidden>
       <button type="button" class="land-page-close" aria-label="Close">&times;</button>
       <div class="land-page-inner">
-        <h2 id="land-page-title" tabindex="-1">Land acknowledgement and dedication</h2>
+        <h2 id="land-page-title" tabindex="-1">Land acknowledgement &amp; dedication</h2>
         <div class="land-text" id="land-dedication">%LAND_ACKNOWLEDGEMENT%</div>
         <div class="land-page-actions">
           <button type="button" class="land-go">Go to the map</button>
@@ -129,7 +129,7 @@
         var page = document.getElementById("land-page"), status = page.querySelector(".land-page-status");
         var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
         var opener = null, timer = null, hideTimer = null, pushed = false, mapTitle = document.title;
-        var TITLE = "Land acknowledgement and dedication";
+        var TITLE = "Land acknowledgement & dedication";
         var PATH = /\/acknowledgement(\.html)?\/?$/;
         function atPath() { return PATH.test(location.pathname); }
         function tick() {

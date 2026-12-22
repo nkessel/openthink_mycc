@@ -10,7 +10,7 @@ Two rounds of review (typography, mobile UX, accessibility) on real screenshots 
 - Body text: regular weight (was light), 17 to 18px, line height 1.65, about 60 characters a line, left-aligned. Heading 28 to 40px on two balanced lines.
 - Links: one row per label, names never split, no stray commas.
 - Buttons: full width and stacked on phones, side by side from tablet up. Status line 14px, announced once.
-- Same navy as the loading screen; content centred when it is short; room for the × and the phone's notch.
+- Content centred when it is short; room for the × and the phone's notch. Background: the near-black #0a0a0f, like About and Privacy ("the background on before looks nicer?", Dec 22). Title: "Land acknowledgement & dedication".
 - No focus ring on the title; the map behind is out of reach for Tab while the page is open; the page is a page, not a dialog.
 - Loading screen: the short version lines up with the bar (44 characters wide, 15px), and the tip no longer leaves one word on its own line.
 
