@@ -33,7 +33,7 @@ export function count(name: string, data?: Data): void {
 /** Dec 15 (Nathan picked Track 4A): a small note on the map for two weeks once counting starts, linked to the
  * privacy policy. Shown once per visitor; "OK" hides it for good. No email goes out about it. */
 const NOTE_KEY = "openthink.usageNote";
-const NOTE_UNTIL = "2026-12-30";
+const NOTE_UNTIL = "2027-01-06";
 export function showUsageNote(): void {
   if (!document.querySelector("script[data-website-id]")) return;
   if (new Date() >= new Date(`${NOTE_UNTIL}T00:00:00`)) return;
