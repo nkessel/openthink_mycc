@@ -52,12 +52,13 @@ function adminEmails_() {
  *  - MAIL_REPLY_TO: where replies go (default: MAIL_FROM).
  * If the shared team account itself deploys the web app, leave MAIL_FROM blank: mail already comes from it.
  */
-function sendMail_(to, subject, body, replyToOverride) {
+function sendMail_(to, subject, body, replyToOverride, cc) {
   var p = PropertiesService.getScriptProperties();
   var from = String(p.getProperty('MAIL_FROM') || '').trim().toLowerCase();
   var replyTo = String(replyToOverride || '').trim() || String(p.getProperty('MAIL_REPLY_TO') || '').trim() || from;
   var opts = { name: String(p.getProperty('MAIL_NAME') || '').trim() || REGION.title };
   if (replyTo) opts.replyTo = replyTo;
+  if (cc) opts.cc = cc;
   if (from && typeof GmailApp !== 'undefined') {
     var aliases = [];
     try { aliases = GmailApp.getAliases().map(function (a) { return String(a).toLowerCase(); }); } catch (e) { /* no Gmail access */ }
@@ -1981,6 +1982,34 @@ function savePointPerson_(orgId, a, submitter) {
   if (!verified) sendVerification_(email, orgId, name, a.groupKind, a.label);
 }
 
+/**
+ * Once a point person confirms their email, their earlier Change Log rows flagged PENDING ("verification sent") are
+ * re-flagged "confirmed <date>", so PENDING only ever lists people still waiting (Dec 15: 13 of 18 had confirmed).
+ * Only the flag cell of rows naming that exact email changes: the log stays a full record otherwise.
+ */
+function markPendingConfirmed_(email) {
+  email = String(email || '').trim().toLowerCase();
+  if (!email) return 0;
+  var sheet = ss_().getSheetByName(TAB.log);
+  if (!sheet || sheet.getLastRow() < 2) return 0;
+  var values = sheet.getDataRange().getValues();
+  var h = values[0].map(function (x) { return String(x).trim(); });
+  var cFlag = h.indexOf('flag'), cEmail = h.indexOf('email'), cChanges = h.indexOf('changes');
+  if (cFlag === -1) return 0;
+  var asked = 'point person ' + email + ' asked to confirm';
+  var stamp = 'confirmed ' + nowIso_().slice(0, 10);
+  var n = 0;
+  for (var i = 1; i < values.length; i++) {
+    if (String(values[i][cFlag]).trim() !== 'PENDING') continue;
+    var who = cEmail === -1 ? '' : String(values[i][cEmail]).trim().toLowerCase();
+    var what = cChanges === -1 ? '' : String(values[i][cChanges]).toLowerCase();
+    if (who !== email && what.indexOf(asked) === -1) continue;
+    sheet.getRange(i + 1, cFlag + 1).setValue(stamp);
+    n++;
+  }
+  return n;
+}
+
 /** Editors rows waiting for their email to be confirmed: listed, but allowed nothing. */
 var PENDING_ROLE = 'pending';
 function isPending_(r) { return /^pending/i.test(str_(r.role)); }
@@ -2020,6 +2049,7 @@ function confirmVerification_(token) {
   }
   props.deleteProperty('VERIFY_' + token);
   logChange_(v.email, 'Email confirmation', 'confirmed', '', 'editor', v.org, v.org, 'point person confirmed their email');
+  try { markPendingConfirmed_(v.email); } catch (e) { /* the "confirmed" row above still records it */ }
   try { recheckWaiting_(); } catch (e) { /* held submissions are re-checked on the next Editors edit */ }
   return 'Thanks, your email is confirmed. You can now update ' + v.org + ' through the forms on the map.';
 }
@@ -2044,6 +2074,10 @@ function queueForReview_(kind, a, email, target, reason) {
   if (ALERT_ADMINS) {
     try {
       var to = alertEmails_();
+      // Dec 19: a new group also goes to the team inbox and the team (as for chat alerts), whoever the admins are.
+      if (kind === 'org' && a[Q.whichOrg] === NEW_ORG && typeof teamAddressing_ === 'function') {
+        to = chatReplyTo_('', to.concat(teamAddressing_().all)).split(',').filter(String);
+      }
       if (to.length) sendMail_(to.join(','), REGION.title + ': submission needs review (' + reason.split(' — ')[0] + ')',
         'From: ' + (email || 'unknown') + '\nForm: ' + FORM_NAMES[kind] + '\nAbout: ' + target.label +
         '\nWhy: ' + reason + '\n\n' + summary + '\n\nReview it on the "Needs Review" tab: ' + ss_().getUrl());

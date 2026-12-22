@@ -8,9 +8,8 @@
 //   - public/data.json becomes an empty map (no coalitions, groups or links)
 //   - Massachusetts logos, the researched Vermont/Oregon maps, the money layer, the social justice layers,
 //     research notes and the MA team's work log are deleted
-//   - src/region.config.ts: extraMaps = false (only your map is shown)
-//   - src/data.config.ts: LIVE_DATA_URL = "" (until you publish your own sheet's web app)
-//   - src/signin.config.ts: GOOGLE_CLIENT_ID = "" (the Massachusetts map's Google sign-in; people sign in by email until you add yours)
+//   - map.config.ts: extraMaps = false (only your map is shown), dataUrl = "" (until you publish your own sheet's
+//     web app), googleClientId = "" (the Massachusetts map's Google sign-in; people sign in by email until you add yours)
 // Afterwards it lists the files you still edit by hand.
 import { existsSync, readdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -46,19 +45,18 @@ const edit = (file, from, to, what) => {
   if (!from.test(s)) return;
   act(`${file}: ${what}`, () => writeFileSync(file, s.replace(from, to)));
 };
-edit("src/region.config.ts", /extraMaps:\s*true/, "extraMaps: false", "extraMaps = false (only your map)");
-edit("src/signin.config.ts", /export const GOOGLE_CLIENT_ID =\s*"[^"]*";/, 'export const GOOGLE_CLIENT_ID = "";', 'GOOGLE_CLIENT_ID = "" (sign-in by email until you add your own Google sign-in)');
-edit("src/data.config.ts", /export const LIVE_DATA_URL =\s*"[^"]*";/, 'export const LIVE_DATA_URL = "";', 'LIVE_DATA_URL = "" (until your web app is published)');
+edit("map.config.ts", /extraMaps:\s*true/, "extraMaps: false", "extraMaps = false (only your map)");
+edit("map.config.ts", /googleClientId:\s*"[^"]+"/, 'googleClientId: ""', 'googleClientId = "" (sign-in by email until you add your own Google sign-in)');
+edit("map.config.ts", /dataUrl:\s*"[^"]+"/, 'dataUrl: ""', 'dataUrl = "" (until your web app is published)');
 
 console.log(go ? "Done:" : "Would do (run again with --yes to make these changes):");
 for (const d of done) console.log("  - " + d);
 console.log(`
 Still to edit by hand (make-your-own.html → "Start a map for your region"):
-  - src/region.config.ts      your map's name, state, time zone, map bounds and main city
+  - map.config.ts             your map's name, state, land acknowledgement, map bounds and main city
   - apps-script/Code.gs       REGION at the top, and SEED_URL = '' to start the sheet empty
-  - index.html                the page title and the land acknowledgement
   - about.html                your About page: your team, your story and how to reach you
   - privacy.html              your map's name and your team's contact email
-  - src/data.config.ts        your web app URL, once it is published
+  - map.config.ts (dataUrl)   your web app URL, once it is published
   - GitHub Settings → Pages    your custom domain, if you have one (otherwise <you>.github.io/<repo>)
   - README.md                 your map's name`);

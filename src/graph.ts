@@ -1,4 +1,5 @@
 import { attachDoubleTapDragZoom } from "./doubletapzoom";
+import { plainText } from "./richtext";
 import { smallLogo, tinyLogo, SMALL_LOGO_PX, TINY_LOGO_PX } from "./weblogos";
 import * as d3 from "d3";
 import { largePrint, onDisplayChange, lowPower, weakDevice } from "./display";
@@ -572,12 +573,20 @@ export function createGraph(
   let dragFrom: [number, number] = [0, 0];
   let dragQuietUntil = 0;
   const dragBlocked = () => dragMoved || performance.now() < dragQuietUntil;
+  // Dec 15 (Turibius): holding a bubble still made every bubble jitter, because the layout was kept "hot"
+  // (alphaTarget 0.25) for as long as the button was down. Now it is heated only while the pointer moves, and cools
+  // off on its own ~150 ms after the pointer stops, so a bubble held still lets the map settle around it.
+  let stillTimer = 0;
+  const heat = () => {
+    sim.alphaTarget(0.25).restart();
+    clearTimeout(stillTimer);
+    stillTimer = window.setTimeout(() => sim.alphaTarget(0), 150);
+  };
   const drag = d3
     .drag<SVGGElement, GraphNode>()
     .on("start", (event, d) => {
       dragMoved = false;
       dragFrom = [event.x, event.y];
-      if (!event.active) sim.alphaTarget(0.25).restart();
       d.fx = d.x ?? 0;
       d.fy = d.y ?? 0;
     })
@@ -588,6 +597,7 @@ export function createGraph(
         clearHighlight();
         focusCard.style.display = "none";
       }
+      if (dragMoved && (event.x !== d.fx || event.y !== d.fy)) heat(); // only real movement heats the layout
       d.fx = event.x;
       d.fy = event.y;
       dotsLiveUntil = performance.now() + 1500;
@@ -595,6 +605,7 @@ export function createGraph(
     .on("end", (event, d) => {
       if (dragMoved) dragQuietUntil = performance.now() + 300; // the click that ends a drag opens nothing
       dragMoved = false;
+      clearTimeout(stillTimer);
       if (!event.active) sim.alphaTarget(0);
       // A satellite let go glides all the way back to its place (the motion used to die out halfway there).
       if (focusId && memberHome.has(d)) sim.alpha(Math.max(sim.alpha(), 0.7)).restart();
@@ -1871,7 +1882,7 @@ export function createGraph(
     if (b.kind !== "thought") focusCard.appendChild(h("h3", {}, title));
     else focusCard.appendChild(h("p", { class: "focus-card-text" }, title));
     if (meta.length) focusCard.appendChild(h("div", { class: "focus-card-meta" }, meta.join(" · ")));
-    const desc = b.kind === "thought" ? "" : (it as Project | CoalitionEvent | Action).description;
+    const desc = b.kind === "thought" ? "" : plainText((it as Project | CoalitionEvent | Action).description);
     if (desc) focusCard.appendChild(h("p", { class: "focus-card-text" }, desc));
     if (b.kind === "thought") focusCard.appendChild(h("div", { class: "focus-card-source" }, `Source: ${(it as Thought).source}`));
     if (b.kind !== "thought") {

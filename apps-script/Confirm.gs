@@ -754,7 +754,9 @@ function confirmApply_(orgId, state, who, t, kind, others) {
     savePointPerson_(orgId, a, '');
     var added = people().filter(function (p) { return p.email === w.email; })[0];
     lines.push('- ' + w.email + ' added as ' + label + (added && !added.pending ? '' : ' (asked to confirm their email)'));
-    if (keepDetails) logChange_(w.email, CONFIRM_FORM, 'added', 'PENDING', 'editor', orgId, orgId, label + ' named by ' + who.email);
+    // No PENDING flag here (Dec 15): savePointPerson_ already logged one "verification sent" PENDING row when the email
+    // still needs confirming, and someone already confirmed isn't pending at all.
+    if (keepDetails) logChange_(w.email, CONFIRM_FORM, 'added', '', 'editor', orgId, orgId, label + ' named by ' + who.email + (added && !added.pending ? '' : ' (asked to confirm their email)'));
   };
   // Round 7 (Nov 20): "Someone else" is the point person, so the person filling it in isn't added.
   if (!(state && state.selfPP === false)) addPerson(who, 'a point person', false);
@@ -780,7 +782,7 @@ function confirmApply_(orgId, state, who, t, kind, others) {
       addMissingColumns_(ss_().getSheetByName(TAB.editors), COLS[TAB.editors]);
       savePointPerson_(realId, a, '');
       lines.push('- ' + w.email + ' added as a point person for ' + itemName + ' (asked to confirm their email)');
-      logChange_(w.email, CONFIRM_FORM, 'added', 'PENDING', 'editor', realId, itemName, 'item point person named by ' + who.email);
+      logChange_(w.email, CONFIRM_FORM, 'added', '', 'editor', realId, itemName, 'item point person named by ' + who.email); // its PENDING row: savePointPerson_
     });
   });
 

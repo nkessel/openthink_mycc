@@ -224,6 +224,7 @@ function sendLoginLink_(b) {
       } catch (e) {
         return { ok: false, error: 'We couldn\'t send the email right now. Please try again later' + (newGroup ? '.' : ', or use the Google Form.') };
       }
+      if (newGroup) newGroupTeamAlert_(email, form.answers, known);
     } else if (form) {
       // Not on file: no email (nobody has shown this address is theirs). The form waits in Needs Review with no
       // email attached, so it is never applied automatically for someone else's address; the team sees the typed one.
@@ -344,6 +345,10 @@ function feedbackThanks_() { return 'Thank you! Your note went straight to the m
  * FEEDBACK_ALERT_EMAIL (comma-separated, the whole map team) if set, otherwise the account that deployed the script.
  * Dec 9: everyone gets the same email, and Reply-To is the sender plus the whole team, so a plain Reply answers them
  * and keeps the team on one thread, where everyone can see who has already replied. Never blocks the message being saved.
+ * Dec 18: script property FEEDBACK_ALERT_INBOX (the team's shared inbox) gets the alert as To, with everyone in
+ * FEEDBACK_ALERT_EMAIL on CC, and is in the Reply-To too. The alert holds only the sender's message and one line on who
+ * sent it and from where, since a reply quotes it back to them; the team-only bits (the sheet link) go in a separate
+ * short note to the team.
  */
 function chatAlertTo_() {
   var one = String(PropertiesService.getScriptProperties().getProperty('FEEDBACK_ALERT_EMAIL') || '').trim();
@@ -351,15 +356,58 @@ function chatAlertTo_() {
   try { var me = Session.getEffectiveUser().getEmail(); if (me) return [me]; } catch (e) { /* no access */ }
   return confirmAlertTo_();
 }
-/** Pure: the alert's subject and body. */
+/** The team's shared inbox (script property FEEDBACK_ALERT_INBOX), or '' when not set. */
+function chatAlertInbox_() {
+  var v = String(PropertiesService.getScriptProperties().getProperty('FEEDBACK_ALERT_INBOX') || '').trim();
+  return /@/.test(v) ? v : '';
+}
+/** Pure: To and CC for an alert: the inbox as To with the team on CC, or (no inbox) the team as To. No repeats. */
+function chatAlertAddressing_(inbox, team) {
+  var all = chatReplyTo_(inbox, team).split(',').filter(function (e) { return e; });
+  if (!inbox) return { to: all.join(','), cc: '', all: all };
+  return { to: all[0], cc: all.slice(1).join(','), all: all };
+}
+/** Pure: the alert's subject and body. With an email, the body is only what a reply may quote back to the sender. */
 function chatAlertText_(msg, email, page) {
   var first = msg.replace(/\s+/g, ' ').slice(0, 60);
+  var subject = 'New chat message on the map: ' + first + (msg.length > 60 ? '…' : '');
+  if (email) return { subject: subject, body: msg + '\n\n— ' + email + (page ? ' · ' + page : '') };
   return {
-    subject: 'New chat message on the map: ' + first + (msg.length > 60 ? '…' : ''),
-    body: msg + '\n\n— ' + (email ? email + ' (hit Reply to answer them; the team stays on the thread, so check here first in case someone already replied)' : 'No email left, so there is no way to reply.') +
-      (page ? '\nSent from: ' + page : '') +
+    subject: subject,
+    body: msg + '\n\n— No email left, so there is no way to reply.' + (page ? '\nSent from: ' + page : '') +
       '\n\nIt is saved on the Feedback tab: ' + ss_().getUrl(),
   };
+}
+/** Pure: the short note to the team that goes with an alert they can reply to (never quoted to the sender). */
+function chatTeamNoteText_(msg, email) {
+  var first = msg.replace(/\s+/g, ' ').slice(0, 60);
+  return {
+    subject: 'Team note: chat message from ' + email + ' (' + first + (msg.length > 60 ? '…' : '') + ')',
+    body: 'For the team only. To answer ' + email + ', hit Reply on the alert "New chat message on the map: ' + first +
+      (msg.length > 60 ? '…' : '') + '". Check that thread first in case someone already replied.\n\n' +
+      'It is saved on the Feedback tab: ' + ss_().getUrl(),
+  };
+}
+/** The map team, as for chat alerts: the team inbox as To, everyone in FEEDBACK_ALERT_EMAIL on CC. */
+function teamAddressing_() { return chatAlertAddressing_(chatAlertInbox_(), chatAlertTo_()); }
+/**
+ * Dec 19 (Nathan: "It should email the team account as well as individual accounts"): the moment a new group signs up
+ * on the map, before it confirms its email, the team hears about it, since an unconfirmed sign-up never reaches Needs
+ * Review. Team-only, so it may hold the form's words. Never blocks the sign-up.
+ */
+function newGroupTeamAlert_(email, a, known) {
+  try {
+    var t = teamAddressing_();
+    if (!t.all.length || !mailBudgetOk_(t.all.length)) return;
+    var name = String(a[Q.orgName] || '(no name given)').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var site = String(a[Q.website] || '').trim().slice(0, 200);
+    sendMail_(t.to, 'New group sign-up on the map: ' + name + (known ? '' : ' (email not confirmed yet)'),
+      name + ' just signed up on the map from ' + email + (site ? '\nWebsite: ' + site : '') + '\n\n' +
+      (known ? 'That email is on file, so ' : 'They have a link to confirm their email. Once they open it, ') +
+      'the group lands on the "Needs Review" tab: ' + ss_().getUrl() +
+      (known ? '' : '\nIf they never confirm, nothing reaches Needs Review, so this email is the only record besides the Change Log.'),
+      email + ',' + t.all.join(','), t.cc);
+  } catch (e) { /* email quota or no mail access: the Change Log still has it */ }
 }
 /** Pure: Reply-To for an alert: the sender first (when they left an email), then every team address, no repeats. */
 function chatReplyTo_(email, team) {
@@ -372,9 +420,12 @@ function chatReplyTo_(email, team) {
 }
 function chatAlert_(msg, email, page) {
   try {
-    var to = chatAlertTo_();
-    if (!to.length || !mailBudgetOk_(to.length)) return;
+    var a = chatAlertAddressing_(chatAlertInbox_(), chatAlertTo_());
+    if (!a.all.length || !mailBudgetOk_(a.all.length)) return;
     var t = chatAlertText_(msg, email, page);
-    sendMail_(to.join(','), t.subject, t.body, chatReplyTo_(email, to));
+    sendMail_(a.to, t.subject, t.body, chatReplyTo_(email, a.all), a.cc);
+    if (!email || !mailBudgetOk_(a.all.length)) return;
+    var n = chatTeamNoteText_(msg, email);
+    sendMail_(a.to, n.subject, n.body, a.all.join(','), a.cc);
   } catch (e) { /* email quota or no mail access: the Feedback tab still has it */ }
 }
