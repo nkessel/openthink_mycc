@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-22: Ack 4B, the acknowledgement with its own address
+
+> "ok sounds good" (to Ack 4B with its own address: the page shows as ma.climateorgmap.earth/acknowledgement, Back and shared links work like any page, and the map keeps loading underneath so "Go to the map" is instant)
+
+The full acknowledgement opens at <site>/acknowledgement. Opening it from the loading screen or the menu changes the address, Back closes it, and a direct visit or shared link opens it with the map loading underneath. Old links ending in #acknowledgement move to the new address. The build writes acknowledgement.html (a copy of the map page) so GitHub Pages serves that address.
+
 ## 2026-12-22: Land acknowledgement, short version and full page
 
 > "I really like Ack 2C"

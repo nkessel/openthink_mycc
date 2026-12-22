@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import MAP from "./map.config";
@@ -8,6 +8,24 @@ import { resolveRegion } from "./src/map-config";
 
 const REGION = resolveRegion(MAP);
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** The land acknowledgement's own address, <site>/acknowledgement (Dec 22, Nathan: "Ack 4B with its own address").
+ *  GitHub Pages serves acknowledgement.html there; it is the map page itself, which opens on the acknowledgement while
+ *  the map loads underneath (index.html's land-page script). */
+function ackPage(): Plugin {
+  let out = "dist";
+  return {
+    name: "ack-page",
+    apply: "build",
+    configResolved(c) {
+      out = resolve(c.root, c.build.outDir);
+    },
+    closeBundle() {
+      const page = resolve(out, "index.html");
+      if (existsSync(page)) copyFileSync(page, resolve(out, "acknowledgement.html"));
+    },
+  };
+}
 
 /** Each build writes dist/version.json: the release tag (e.g. v1.2.0, or the commit when there is no tag yet),
  *  the commit and when it was built, so anyone can tell which version is live (<site>/version.json). */
@@ -96,7 +114,7 @@ function mapConfig(): Plugin {
 export default defineConfig({
   // Relative base so the built site works on GitHub Pages (served from /<repo>/)
   base: "./",
-  plugins: [versionFile(), mapConfig()],
+  plugins: [versionFile(), mapConfig(), ackPage()],
   build: {
     rollupOptions: {
       input: { main: resolve(__dirname, "index.html"), confirm: resolve(__dirname, "confirm.html"), about: resolve(__dirname, "about.html"), privacy: resolve(__dirname, "privacy.html"), make: resolve(__dirname, "make-your-own.html") },

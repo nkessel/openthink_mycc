@@ -106,17 +106,26 @@
       </div>
     </div>
     <script>
-      // The full acknowledgement page: opened from the loading screen's link, the menu (window.openLandPage) or a link
-      // ending in #acknowledgement. Closing it shows the map, or the loading screen if the map isn't ready yet.
+      // The full acknowledgement page, at its own address <site>/acknowledgement (Ack 4B, Dec 22): opened from the loading
+      // screen's link, the menu (window.openLandPage), a direct visit or an old #acknowledgement link. The map keeps
+      // loading underneath; closing it (or Back) shows the map, or the loading screen if the map isn't ready yet.
       (function () {
         var page = document.getElementById("land-page"), status = page.querySelector(".land-page-status");
         var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var opener = null, timer = null;
+        var opener = null, timer = null, hideTimer = null, pushed = false, mapTitle = document.title;
+        var TITLE = "Land acknowledgement and dedication";
+        var PATH = /\/acknowledgement(\.html)?\/?$/;
+        function atPath() { return PATH.test(location.pathname); }
         function tick() {
           var boot = document.getElementById("boot");
           status.textContent = boot && !boot.classList.contains("done") ? "The map keeps loading in the background." : "The map is ready.";
+          if (!page.hidden && document.title.indexOf(TITLE) !== 0) { mapTitle = document.title; document.title = TITLE + " \u00b7 " + mapTitle; }
         }
-        function open(from) {
+        // The map's own address for the page we're on: the same folder, with no page name.
+        function mapUrl() { return location.pathname.replace(PATH, "/") + location.search; }
+        function show(from) {
+          clearTimeout(hideTimer);
+          if (!page.hidden && page.classList.contains("open")) return;
           opener = from || document.activeElement;
           page.hidden = false;
           page.scrollTop = 0;
@@ -124,12 +133,27 @@
           document.getElementById("land-page-title").focus({ preventScroll: true });
           tick(); clearInterval(timer); timer = setInterval(tick, 700);
         }
-        function close() {
+        function hide() {
+          if (page.hidden || !page.classList.contains("open")) return;
+          if (document.title.indexOf(TITLE) === 0) document.title = mapTitle;
           page.classList.remove("open");
           clearInterval(timer);
-          setTimeout(function () { page.hidden = true; }, reduce ? 0 : 280);
+          hideTimer = setTimeout(function () { page.hidden = true; }, reduce ? 0 : 280);
           if (opener && document.body.contains(opener)) try { opener.focus({ preventScroll: true }); } catch (e) {}
         }
+        // Opening adds a history entry with the page's own address, so Back closes it; closing goes back to the map's address.
+        function open(from) {
+          if (!atPath()) {
+            try { history.pushState({ land: true, tab: history.state && history.state.tab }, "", "acknowledgement" + location.search); pushed = true; } catch (e) {}
+          }
+          show(from);
+        }
+        function close() {
+          if (pushed && atPath()) { pushed = false; history.back(); return; } // popstate hides it
+          if (atPath()) try { history.replaceState(history.state, "", mapUrl()); } catch (e) {}
+          hide();
+        }
+        window.addEventListener("popstate", function () { if (atPath()) show(); else hide(); });
         window.openLandPage = open;
         document.addEventListener("click", function (e) {
           var t = e.target.closest && e.target.closest("[data-open-land]");
@@ -138,7 +162,11 @@
         page.querySelector(".land-go").addEventListener("click", close);
         page.querySelector(".land-page-close").addEventListener("click", close);
         page.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-        if (/^#acknowledg/i.test(location.hash)) open();
+        // A visit to <site>/acknowledgement, or an older link ending in #acknowledgement (moved to the page's own address).
+        if (/^#acknowledg/i.test(location.hash)) {
+          try { history.replaceState(history.state, "", location.pathname.replace(/[^/]*$/, "") + "acknowledgement" + location.search); } catch (e) {}
+        }
+        if (atPath() || /^#acknowledg/i.test(location.hash)) show();
       })();
     </script>
     <script>
