@@ -52,7 +52,7 @@
       .land-more:hover{color:#bae6fd}
       .land-more:focus-visible,.land-page :focus-visible{outline:2px solid #e0f2fe;outline-offset:3px;border-radius:6px}
       .land-page h2:focus{outline:none} /* focused by script on open, so screen readers start at the title; no ring */
-      .land-page{position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;background:#0a0a0f;color:#e5e7eb;
+      .land-page{position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;background:#0f172a;color:#e5e7eb;
         font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;opacity:0;transition:opacity .28s ease}
       .land-page.open{opacity:1}
       .land-page[hidden]{display:none}
@@ -63,8 +63,8 @@
       .land-page h2{margin:0 0 28px;padding-inline:8px;max-width:22ch;font-size:clamp(1.75rem,1.2rem + 2.2vw,2.5rem);font-weight:700;line-height:1.15;text-align:center;text-wrap:balance;
         background:linear-gradient(90deg,#22d3ee 0%,#a78bfa 50%,#ec4899 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
       @media (forced-colors: active){.land-page h2{-webkit-text-fill-color:CanvasText;background:none}}
-      /* the text: regular weight, about 60 characters a line, left-aligned so long paragraphs are easy to follow */
-      .land-page .land-text{width:100%;max-width:62ch;font-size:clamp(1.0625rem,1rem + .25vw,1.125rem);font-weight:400;line-height:1.65;color:#dbe3ee;text-align:left}
+      /* the text: regular weight, about 60 characters a line, centred (Nathan, Dec 22: "centered is better") */
+      .land-page .land-text{width:100%;max-width:62ch;font-size:clamp(1.0625rem,1rem + .25vw,1.125rem);font-weight:400;line-height:1.65;color:#dbe3ee;text-align:center;text-wrap:pretty}
       .land-page .land-text p{margin:0 0 1.1em}
       /* the links: one row per label, names whole, no stray commas when they wrap (font-size 0 hides the ", " between them) */
       .land-page .land-text .land-links{margin-top:1.8em;text-align:center;font-size:0;line-height:1.8}

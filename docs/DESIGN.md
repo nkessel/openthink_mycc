@@ -7,10 +7,10 @@ Nathan's design decisions and feedback, in his words, newest first. Add new entr
 > "can we optimize the font size and display for different screen sizes? iterating using real UX expert feedback here"
 
 Two rounds of review (typography, mobile UX, accessibility) on real screenshots at 375, 768 and 1280 wide:
-- Body text: regular weight (was light), 17 to 18px, line height 1.65, about 60 characters a line, left-aligned. Heading 28 to 40px on two balanced lines.
+- Body text: regular weight (was light), 17 to 18px, line height 1.65, about 60 characters a line. Heading 28 to 40px on two balanced lines.
 - Links: one row per label, names never split, no stray commas.
 - Buttons: full width and stacked on phones, side by side from tablet up. Status line 14px, announced once.
-- Content centred when it is short; room for the × and the phone's notch. Background: the near-black #0a0a0f, like About and Privacy ("the background on before looks nicer?", Dec 22). Title: "Land acknowledgement & dedication".
+- Content centred when it is short; room for the × and the phone's notch. Background: the lighter navy of the loading screen, #0f172a, and the paragraphs centred (Nathan, Dec 22: "I asked for the lighter background, and centered is better"). Title: "Land acknowledgement & dedication".
 - No focus ring on the title; the map behind is out of reach for Tab while the page is open; the page is a page, not a dialog.
 - Loading screen: the short version lines up with the bar (44 characters wide, 15px), and the tip no longer leaves one word on its own line.
 
