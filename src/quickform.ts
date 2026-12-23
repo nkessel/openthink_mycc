@@ -584,7 +584,7 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
         // Dec 14: a new group is only sent once its email is confirmed, so everyone gets a link (r.newGroup).
         status.replaceChildren(r.newGroup
           ? h("div", { class: "qf-sent" }, "✉️ ", h("b", {}, "Sent."),
-            ` Check ${email} for a link (look in Junk too). Open it within 15 minutes and press “Log in” to send your new group to the map team for review.`)
+            ` Check ${email} for a link (look in Junk too). Open it within 15 minutes and press “Log in” to publish your new group for the map team to review.`)
           : h("div", { class: "qf-sent" }, "✉️ ", h("b", {}, "Sent."),
             ` Point people get a login link at ${email} within a few minutes (check Junk too). Not a point person? No email comes, and that’s fine: `,
             h("b", {}, "the map team will review your changes"), "."));

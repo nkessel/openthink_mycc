@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-22: Loading bar
+
+> "the load bar should be less jumpy"
+
+The loading bar now glides toward where loading really is and never steps back. While the loading lines play it fills steadily through each line instead of jumping once per line.
+
 ## 2026-12-18: "Add upcoming events" on the event form
 
 XR Boston asked through the map's chat whether events should be upcoming only, because the event form didn't say. Nathan: "Yes let's make it say "add upcoming events" no need to explain about past events".

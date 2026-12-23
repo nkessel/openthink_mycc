@@ -53,7 +53,7 @@ const digits = (s: string) => s.replace(/\D/g, "").length;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 function msgPage(text: string) {
-  clearInterval((window as unknown as { __loadingTimer?: number }).__loadingTimer);
+  (window as unknown as { __loadingStop?: () => void }).__loadingStop?.();
   document.body.innerHTML = "";
   const p = document.createElement("p");
   p.className = "msgpage";
@@ -79,11 +79,26 @@ if (V && VERIFY_HEX.test(V)) void runVerify(V);
 else if (T && HEX.test(T)) void boot(T);
 else msgPage("This link doesn't work. Please ask the map's team for a new one.");
 
+/** Dec 17 (Alex at Sustainable Milton): the page waited on the server, he refreshed, and the one-time link then said
+ *  "expired or already used" though it had worked. A link is only used up by confirming, so once this device has sent
+ *  it, a repeat open says the email is confirmed. (The sheet script now says so too, for any device.) */
+const verifyKey = (t: string) => "confirm.verify." + t;
+const CONFIRMED = "Thank you. Your email address is confirmed.";
 async function runVerify(token: string) {
+  let seen: { sent?: number; message?: string } = {};
+  try { seen = JSON.parse(localStorage.getItem(verifyKey(token)) || "{}") || {}; } catch { /* ignore */ }
+  const note = (v: typeof seen) => { try { localStorage.setItem(verifyKey(token), JSON.stringify(v)); } catch { /* ignore */ } };
+  if (seen.message) return msgPage(seen.message);
   msgPage("Confirming your email address…");
+  const sentBefore = !!seen.sent;
+  note({ sent: Date.now() });
   try {
     const r = await call({ action: "verify", verify: token });
-    msgPage(r.ok ? String(r.message || "Thank you. Your email address is confirmed.") : String(r.error || "This link doesn't work."));
+    const text = String((r.ok ? r.message : r.error) || "");
+    const used = /expired or was already used/i.test(text);
+    if (r.ok && !used) { note({ sent: Date.now(), message: text || CONFIRMED }); return msgPage(text || CONFIRMED); }
+    if (used && sentBefore) { note({ sent: Date.now(), message: CONFIRMED }); return msgPage(CONFIRMED); }
+    msgPage(text || "This link doesn't work.");
   } catch (e) {
     msgPage((e as Error).message);
   }
@@ -102,7 +117,7 @@ async function boot(token: string) {
   try { kept = JSON.parse(localStorage.getItem(keepKey(token)) || "null"); } catch { /* ignore */ }
   if (kept && kept.org) {
     // Repeat visit: show the remembered page now; swap in the fresh copy if anything changed.
-    finishLoading();
+    (window as unknown as { __loadingStop?: () => void }).__loadingStop?.();
     start(kept, token, claimP);
     fresh.then((r) => {
       if (!r.ok) return;
@@ -124,7 +139,7 @@ async function boot(token: string) {
     return msgPage((e as Error).message);
   }
   try { localStorage.setItem(keepKey(token), JSON.stringify(data)); } catch { /* ignore */ }
-  finishLoading();
+  await finishLoading();
   start(data, token, claimP);
 }
 
@@ -325,13 +340,10 @@ function sessionId(): string {
   return id;
 }
 
-/** Fills the loading bar before the page appears. */
-function finishLoading() {
-  const bar = document.getElementById("loading-bar");
-  clearInterval((window as unknown as { __loadingTimer?: number }).__loadingTimer);
-  const eta = document.getElementById("loading-eta");
-  if (eta) eta.textContent = "Done!";
-  if (bar) { bar.style.transition = "width .25s ease-out"; bar.style.width = "100%"; }
+/** Fills the rest of the loading bar smoothly (confirm.html), then resolves, so the page appears once the bar is full (Dec 23). */
+function finishLoading(): Promise<void> {
+  const w = window as unknown as { __loadingDone?: (done: () => void) => void };
+  return new Promise((resolve) => (w.__loadingDone ? w.__loadingDone(resolve) : resolve()));
 }
 
 function start(DATA: Obj, token: string, claimP?: Promise<Obj>) {
