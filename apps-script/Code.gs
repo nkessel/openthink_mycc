@@ -52,12 +52,13 @@ function adminEmails_() {
  *  - MAIL_REPLY_TO: where replies go (default: MAIL_FROM).
  * If the shared team account itself deploys the web app, leave MAIL_FROM blank: mail already comes from it.
  */
-function sendMail_(to, subject, body, replyToOverride) {
+function sendMail_(to, subject, body, replyToOverride, cc) {
   var p = PropertiesService.getScriptProperties();
   var from = String(p.getProperty('MAIL_FROM') || '').trim().toLowerCase();
   var replyTo = String(replyToOverride || '').trim() || String(p.getProperty('MAIL_REPLY_TO') || '').trim() || from;
   var opts = { name: String(p.getProperty('MAIL_NAME') || '').trim() || REGION.title };
   if (replyTo) opts.replyTo = replyTo;
+  if (cc) opts.cc = cc;
   if (from && typeof GmailApp !== 'undefined') {
     var aliases = [];
     try { aliases = GmailApp.getAliases().map(function (a) { return String(a).toLowerCase(); }); } catch (e) { /* no Gmail access */ }
@@ -2020,10 +2021,11 @@ function sendVerification_(email, orgId, name, groupKind, labelOverride) {
   // for the confirmation page before Dec 10; the page now accepts those older links too).
   for (var i = 0; i < 4; i++) token += ('0000000' + Math.floor(Math.random() * 0x100000000).toString(16)).slice(-8);
   var kind = groupKind === 'coalition' ? 'coalition' : groupKind === 'item' ? 'item' : 'org';
-  PropertiesService.getScriptProperties().setProperty('VERIFY_' + token, JSON.stringify({ email: email, org: orgId, kind: kind, at: nowIso_() }));
+  var label = labelOverride || (LABEL_INDEX_ && LABEL_INDEX_.byId[kind] && LABEL_INDEX_.byId[kind][orgId]) || orgId;
+  // The group's name goes with the token, so the confirmation page can say it (Dec 17: it showed the id, e.g. sustainable_milton).
+  PropertiesService.getScriptProperties().setProperty('VERIFY_' + token, JSON.stringify({ email: email, org: orgId, kind: kind, label: label, at: nowIso_() }));
   // The link opens the static confirmation page (it asks the web app to confirm); the old web app address also still works.
   var url = confirmPageUrl_() + '?verify=' + token;
-  var label = labelOverride || (LABEL_INDEX_ && LABEL_INDEX_.byId[kind] && LABEL_INDEX_.byId[kind][orgId]) || orgId;
   logChange_('', FORM_NAMES.org, 'verification sent', 'PENDING', 'editor', orgId, label, 'point person ' + email + ' asked to confirm their email');
   try {
     sendMail_(email, REGION.title + ': please confirm your email',
@@ -2033,12 +2035,20 @@ function sendVerification_(email, orgId, name, groupKind, labelOverride) {
   } catch (e) { /* quota: the Change Log and Editors tab still show the pending row */ }
 }
 
-/** The confirmation link: the pending Editors row becomes an editor. Returns a short message for the page. */
+/**
+ * The confirmation link: the pending Editors row becomes an editor. Returns a short message for the page.
+ * Dec 17 (Alex at Sustainable Milton): the page waited on this call, he refreshed, and the link then said "expired or
+ * already used" though it had worked. So a used token is now kept, marked used, and opening it again says the email
+ * is confirmed (it grants nothing new). The slow follow-ups (Change Log flags, held submissions) run a moment later
+ * from a one-off trigger, so the page hears back as soon as the person is an editor.
+ */
 function confirmVerification_(token) {
   var props = PropertiesService.getScriptProperties();
   var raw = token && /^[0-9a-f]{8,64}$/.test(token) ? props.getProperty('VERIFY_' + token) : null;
   if (!raw) return 'This link has expired or was already used. If you still need access, ask the core team.';
   var v = JSON.parse(raw);
+  var done = 'Thanks, your email is confirmed. You can now update ' + confirmName_(v) + ' through the forms on the map.';
+  if (v.used) return done;
   var sheet = ss_().getSheetByName(TAB.editors);
   var table = readTable_(sheet);
   var row = table.rows.filter(function (r) { return String(r.email).toLowerCase() === v.email; })[0];
@@ -2046,11 +2056,54 @@ function confirmVerification_(token) {
     var rest = str_(row.notes).split(/;\s*/).filter(function (x) { return x && x.indexOf('waiting for them to confirm') === -1; });
     writeFields_(sheet, table.headers, row._row, { role: 'editor', notes: rest.concat(['email confirmed ' + nowIso_().slice(0, 10)]).join('; ') });
   }
-  props.deleteProperty('VERIFY_' + token);
+  v.used = nowIso_();
+  props.setProperty('VERIFY_' + token, JSON.stringify(v));
   logChange_(v.email, 'Email confirmation', 'confirmed', '', 'editor', v.org, v.org, 'point person confirmed their email');
-  try { markPendingConfirmed_(v.email); } catch (e) { /* the "confirmed" row above still records it */ }
-  try { recheckWaiting_(); } catch (e) { /* held submissions are re-checked on the next Editors edit */ }
-  return 'Thanks, your email is confirmed. You can now update ' + v.org + ' through the forms on the map.';
+  if (!laterAfterConfirm_(v.email)) {
+    try { markPendingConfirmed_(v.email); } catch (e) { /* the "confirmed" row above still records it */ }
+    try { recheckWaiting_(); } catch (e) { /* held submissions are re-checked on the next Editors edit */ }
+  }
+  return done;
+}
+
+/** The group's name for the confirmation message: saved with the token since Dec 17; older tokens look it up. */
+function confirmName_(v) {
+  if (v.label && v.label !== v.org) return String(v.label).replace(/\s*\[[^\]]*\]\s*$/, '');
+  var tabs = v.kind === 'coalition' ? [TAB.coalitions] : v.kind === 'item' ? [TAB.events, TAB.projects, TAB.actions] : [TAB.orgs];
+  for (var i = 0; i < tabs.length; i++) {
+    try {
+      var hit = readTable_(ss_().getSheetByName(tabs[i])).rows.filter(function (r) { return str_(r.id) === v.org; })[0];
+      if (hit && str_(hit.name)) return str_(hit.name);
+    } catch (e) { /* fall back to the id */ }
+  }
+  return v.org;
+}
+
+/** Queues the confirmed email for afterConfirm in about a minute. False when no trigger could be made (then the caller runs them now). */
+function laterAfterConfirm_(email) {
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var queue = JSON.parse(props.getProperty('AFTER_CONFIRM') || '[]');
+    if (queue.indexOf(email) === -1) queue.push(email);
+    props.setProperty('AFTER_CONFIRM', JSON.stringify(queue));
+    var waiting = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'afterConfirm'; });
+    if (!waiting) ScriptApp.newTrigger('afterConfirm').timeBased().after(30 * 1000).create();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+/** One-off trigger: the Change Log flags and held submissions for everyone confirmed since the last run. */
+function afterConfirm() { // a trigger handler, so no trailing _ (Apps Script can't run private functions from triggers)
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'afterConfirm') ScriptApp.deleteTrigger(t); });
+  withScriptLock_(function () {
+    var props = PropertiesService.getScriptProperties();
+    var queue = JSON.parse(props.getProperty('AFTER_CONFIRM') || '[]');
+    props.deleteProperty('AFTER_CONFIRM');
+    queue.forEach(function (email) { try { markPendingConfirmed_(email); } catch (e) { /* the "confirmed" row still records it */ } });
+    if (queue.length) { try { recheckWaiting_(); } catch (e) { /* re-checked on the next Editors edit */ } }
+  });
 }
 
 function queueForReview_(kind, a, email, target, reason) {
@@ -2073,6 +2126,10 @@ function queueForReview_(kind, a, email, target, reason) {
   if (ALERT_ADMINS) {
     try {
       var to = alertEmails_();
+      // Dec 19: a new group also goes to the team inbox and the team (as for chat alerts), whoever the admins are.
+      if (kind === 'org' && a[Q.whichOrg] === NEW_ORG && typeof teamAddressing_ === 'function') {
+        to = chatReplyTo_('', to.concat(teamAddressing_().all)).split(',').filter(String);
+      }
       if (to.length) sendMail_(to.join(','), REGION.title + ': submission needs review (' + reason.split(' — ')[0] + ')',
         'From: ' + (email || 'unknown') + '\nForm: ' + FORM_NAMES[kind] + '\nAbout: ' + target.label +
         '\nWhy: ' + reason + '\n\n' + summary + '\n\nReview it on the "Needs Review" tab: ' + ss_().getUrl());

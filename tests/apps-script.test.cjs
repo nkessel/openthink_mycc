@@ -332,7 +332,11 @@ submit("fo", "point@bls.org", { [Q.whichOrg]: BLS, [Q.pointName]: "Rae Lin", [Q.
   assert.ok(log().some((r) => /^confirmed \d{4}-\d{2}-\d{2}$/.test(r.flag) && String(r.changes).includes("rae@bls.org asked")), "the old row says when it was confirmed");
   assert.equal(log().filter((r) => r.flag === "PENDING").length, otherPending, "other people's PENDING rows are left alone");
   assert.equal(data().organizations.find((o) => o.id === "boston_latin_school_youthcan").description, "Edited by the new point person", "held edit applied once confirmed");
-  assert.match(G("confirmVerification_")(token), /expired|already used/, "one-time link");
+  // Dec 17 (Alex): opening the link again, e.g. a refresh while the page waited, says it's confirmed and grants nothing new
+  const again = G("confirmVerification_")(token);
+  assert.match(again, /confirmed/, "a used link says the email is confirmed");
+  assert.ok(!again.includes("boston_latin_school_youthcan"), "names the group, not its id");
+  assert.match(G("confirmVerification_")("0123456789abcdef0123456789abcdef"), /expired|already used/, "unknown links still say so");
   // the submitter's own signed-in email is already verified by Google
   submit("fo", "point@bls.org", { [Q.whichOrg]: BLS, [Q.pointEmail]: "point@bls.org" });
   assert.equal(ctx.readAll_().editors.find((r) => r.email === "point@bls.org").role, "editor");
@@ -970,6 +974,30 @@ console.log("second round trip (org-owned items, locations, links) OK");
   const vr = post({ action: "verify", verify: tok });
   assert.equal(vr.ok, true); assert.match(vr.message, /confirmed/);
   assert.equal(ctx.readAll_().editors.find((r) => r.email === "tina@example.org").role, "editor");
+  // Dec 17: with triggers available, the slow follow-ups wait for a one-off trigger, so the page hears back sooner
+  {
+    const made = [];
+    ctx.ScriptApp = {
+      getProjectTriggers: () => made.map((h) => ({ getHandlerFunction: () => h })),
+      newTrigger: (h) => ({ timeBased: () => ({ after: () => ({ create: () => made.push(h) }) }) }),
+      deleteTrigger: (t) => made.splice(made.indexOf(t.getHandlerFunction()), 1),
+    };
+    const e2 = "tess@example.org";
+    vm.runInContext(`savePointPerson_(${JSON.stringify(orgId)}, { [Q.pointEmail]: ${JSON.stringify(e2)}, [Q.pointName]: "Tess" }, "someone@else.org")`, ctx);
+    const t2 = /\?verify=([0-9a-f]+)/.exec(mail.filter((m) => m.to === e2).pop().body)[1];
+    const flagged = () => log().filter((r) => r.flag === "PENDING" && String(r.changes).includes(e2 + " asked")).length;
+    assert.equal(flagged(), 1);
+    assert.match(post({ action: "verify", verify: t2 }).message, /confirmed/);
+    assert.equal(ctx.readAll_().editors.find((r) => r.email === e2).role, "editor", "editor right away");
+    assert.deepEqual(made, ["afterConfirm"], "one trigger queued");
+    assert.equal(flagged(), 1, "Change Log flag waits for the trigger");
+    post({ action: "verify", verify: t2 });
+    assert.deepEqual(made, ["afterConfirm"], "a repeat open queues nothing new");
+    ctx.afterConfirm();
+    assert.equal(flagged(), 0, "the trigger re-flags it");
+    assert.deepEqual(made, [], "and removes itself");
+    delete ctx.ScriptApp;
+  }
 
   // round 3 (Nov 17): change type with the tag, and point people for one item
   {
@@ -1232,6 +1260,27 @@ console.log("second round trip (org-owned items, locations, links) OK");
   alert = mail.slice(m0).find((m) => /New chat message/.test(m.subject));
   assert.equal(alert.to, "a@example.org,b@example.org"); assert.equal(alert.opts.replyTo, "Q@example.org,a@example.org,b@example.org", "Reply-To: sender + whole team");
   assert.equal(G("chatReplyTo_")("a@example.org", ["A@example.org", "b@example.org"]), "a@example.org,b@example.org", "no repeats");
+  // Dec 18: alert body is only what a reply may quote back to the sender; team-only bits go in a separate team note
+  assert.doesNotMatch(alert.body, /docs\.google|Feedback tab|hit Reply/i, "nothing team-only in the alert they reply to");
+  let note = mail.slice(m0).find((m) => /^Team note/.test(m.subject));
+  assert.ok(note, "team note sent"); assert.match(note.body, /Feedback tab/); assert.equal(note.opts.replyTo, "a@example.org,b@example.org", "team note: replies stay in the team");
+  // Dec 18: the team inbox gets it as To, the team on CC, and is in the Reply-To
+  props.FEEDBACK_ALERT_INBOX = "inbox@example.org";
+  m0 = mail.length;
+  assert.ok(post({ action: "feedback", message: "Inbox thread?", email: "g@example.org", page: "Review page · XR Test" }).ok);
+  alert = mail.slice(m0).find((m) => /New chat message/.test(m.subject));
+  assert.equal(alert.to, "inbox@example.org"); assert.equal(alert.opts.cc, "a@example.org,b@example.org");
+  assert.equal(alert.opts.replyTo, "g@example.org,inbox@example.org,a@example.org,b@example.org");
+  assert.equal(alert.body, "Inbox thread?\n\n— g@example.org · Review page · XR Test");
+  note = mail.slice(m0).find((m) => /^Team note/.test(m.subject));
+  assert.equal(note.to, "inbox@example.org"); assert.equal(note.opts.cc, "a@example.org,b@example.org"); assert.ok(!/g@example\.org/.test(note.opts.replyTo));
+  m0 = mail.length;
+  assert.ok(post({ action: "feedback", message: "No reply possible", email: "" }).ok);
+  assert.equal(mail.slice(m0).filter((m) => /^Team note/.test(m.subject)).length, 0, "no email: one alert, no team note");
+  assert.match(mail.slice(m0).find((m) => /New chat message/.test(m.subject)).body, /Feedback tab/);
+  assert.deepEqual(G("chatAlertAddressing_")("", ["a@x.org", "b@x.org"]), { to: "a@x.org,b@x.org", cc: "", all: ["a@x.org", "b@x.org"] });
+  assert.deepEqual(G("chatAlertAddressing_")("A@x.org", ["a@x.org", "b@x.org"]), { to: "A@x.org", cc: "b@x.org", all: ["A@x.org", "b@x.org"] });
+  delete props.FEEDBACK_ALERT_INBOX;
   m0 = mail.length;
   post({ action: "feedback", message: "spam", website: "http://x" });
   assert.equal(mail.length, m0, "honeypot: no alert");
@@ -1298,6 +1347,19 @@ console.log("second round trip (org-owned items, locations, links) OK");
   assert.match(held.reason, /^NEW ORG — new organizations are approved by the core team/);
   assert.equal(held.email, "new-group@example.com", "held with the confirmed email, never NO EMAIL");
   assert.equal(ctx.readAll_().orgs.length, orgsBefore, "nothing added before the team approves");
+  // Dec 19: the team hears about a new group the moment it signs up, before it confirms (inbox To, team CC)
+  props.FEEDBACK_ALERT_INBOX = "inbox@example.org"; props.FEEDBACK_ALERT_EMAIL = "a@example.org, b@example.org";
+  mail.length = 0;
+  assert.ok(post({ action: "emailLink", email: "fresh@example.com", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Fresh Climate Group" } }).ok);
+  const ta = mail.find((x) => /^New group sign-up/.test(x.subject));
+  assert.ok(ta, "team alert sent before confirming"); assert.equal(ta.to, "inbox@example.org"); assert.equal(ta.opts.cc, "a@example.org,b@example.org");
+  assert.match(ta.subject, /Fresh Climate Group \(email not confirmed yet\)/); assert.match(ta.body, /fresh@example\.com/);
+  const tok2 = /\?login=([0-9a-f]{32})/.exec(mail.find((x) => x.to === "fresh@example.com").body)[1];
+  mail.length = 0;
+  assert.equal(post({ action: "login", token: tok2 }).result.status, "review");
+  const ra = mail.find((x) => /needs review/.test(x.subject));
+  assert.ok(ra, "review alert"); assert.match(ra.to, /inbox@example\.org/); assert.match(ra.to, /a@example\.org/);
+  delete props.FEEDBACK_ALERT_INBOX; delete props.FEEDBACK_ALERT_EMAIL;
   // the same reply for an email on file, so the reply still shows nobody whose email is on file
   const onFile = post({ action: "emailLink", email: "point@bls.org", kind: "org", answers: { [Q.whichOrg]: G("NEW_ORG"), [Q.orgName]: "Point Person New Group" } });
   assert.equal(onFile.newGroup, true); assert.match(onFile.message, /^Sent\. Check point@bls\.org for a link/);
