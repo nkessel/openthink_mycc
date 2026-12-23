@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MA Climate Organization Map</title>
+    <title>Mockup: Loading (loading screen)</title>
     <style>
       .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
       #boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;overflow:auto;padding:24px 0;background:#0f172a;color:#e2e8f0;font:500 15px system-ui,sans-serif;transition:opacity .5s ease}
@@ -333,14 +333,191 @@
       })();
     </script>
     <div id="app"></div>
-  <script>
-// Mockup driver: plays the real loading lines and progress calls on a loop, so the screen holds still for review.
+  <style>
+/* Mockup only: the review panel (the same as the Details mockup's, Dec 6). Not part of the map. */
+#mk{position:fixed;z-index:1100;right:12px;top:64px;bottom:96px;width:340px;display:flex;flex-direction:column;background:var(--bg-elev,#15151c);color:var(--text,#e5e7eb);border:1px solid #f59e0b;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);font:13px/1.5 var(--font,system-ui,sans-serif);transition:transform .32s cubic-bezier(.2,.9,.3,1),opacity .24s ease}
+#mk.shut{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}
+#mk-pill{position:fixed;z-index:1100;right:12px;top:64px;appearance:none;border:1px solid #f59e0b;background:var(--bg-elev,#15151c);color:#fbbf24;font:600 13px/1 var(--font,system-ui,sans-serif);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:opacity .2s ease}
+#mk-pill[hidden]{display:none}
+.mk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--border,#2a2a36)}
+.mk-title{font-weight:700;font-size:14px;color:#fbbf24}
+.mk-x{appearance:none;border:none;background:none;color:var(--text-dim,#9ca3af);font:inherit;font-weight:600;cursor:pointer;min-height:36px;padding:0 6px}
+.mk-scroll{overflow-y:auto;padding:4px 14px 16px;overscroll-behavior:contain}
+.mk-intro{margin:10px 0 4px;color:var(--text-dim,#9ca3af)}
+.mk-topic{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border,#2a2a36)}
+.mk-topic:first-of-type{border-top:none;padding-top:4px}
+.mk-topic h2{margin:0 0 4px;font-size:15px;font-weight:700}
+.mk-quote{margin:0 0 8px;color:var(--text-dim,#9ca3af);font-style:italic}
+.mk-dec{margin:10px 0 0;padding:10px 10px 8px;border-radius:10px;background:var(--bg,#0a0a0f);scroll-margin-top:12px;transition:box-shadow .4s ease}
+.mk-dec.flash{box-shadow:0 0 0 2px #f59e0b}
+.mk-dec h3{margin:0 0 6px;font-size:13px;font-weight:700}
+.mk-opt{display:grid;grid-template-columns:18px 1fr;gap:2px 8px;align-items:start;padding:7px 4px;border-radius:8px;cursor:pointer}
+.mk-opt:hover{background:rgba(255,255,255,.04)}
+.mk-opt input{margin:3px 0 0;accent-color:#f59e0b}
+.mk-opt code{font:700 12.5px/1.4 inherit;color:#fbbf24}
+.mk-opt span{grid-column:2;color:var(--text,#e5e7eb)}
+.mk-pick{margin:6px 4px 2px;color:var(--accent-green,#34d399);font-weight:600}
+.mk-try{appearance:none;margin:8px 4px 2px;border:1px solid var(--border,#2a2a36);background:var(--bg-elev,#15151c);color:var(--accent,#38bdf8);font:inherit;font-weight:600;border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer}
+.mk-seg{display:flex;gap:6px;margin:6px 4px 0;flex-wrap:wrap;align-items:center;color:var(--text-dim,#9ca3af)}
+.mk-seg button{appearance:none;border:1px solid var(--border,#2a2a36);background:none;color:var(--text,#e5e7eb);font:inherit;border-radius:999px;padding:0 12px;min-height:32px;cursor:pointer}
+.mk-seg button.on{border-color:#f59e0b;color:#fbbf24}
+.mk-seg[hidden]{display:none}
+.mk-list{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.mk-small{margin:6px 4px 0;color:var(--text-dim,#9ca3af)}
+.mk-scroll a{color:var(--accent,#38bdf8)}
+.mk-done{color:var(--accent-green,#34d399);font-weight:600}
+/* while the + menu is open, the notes step aside */
+body.mk-fab #mk{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}
+body.mk-fab #mk-pill{opacity:0;pointer-events:none}
+@media (min-width:721px){ body.mk-open .acct-panel{right:364px} }
+/* phones: a sheet from the bottom, and a small pill under the top bar when hidden */
+@media (max-width:720px){
+  #mk{left:0;right:0;top:auto;bottom:0;width:auto;max-height:62vh;border-radius:16px 16px 0 0;border-bottom:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+  #mk.shut{transform:translateY(calc(100% + 24px))}
+  body.mk-fab #mk{transform:translateY(calc(100% + 24px))}
+  #mk-pill{right:auto;left:50%;transform:translateX(-50%);top:calc(var(--topbar-h,56px) + 8px)}
+}
+.mk-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.mk-row .mk-try{margin:0}
+.mk-send{margin:22px 0 4px;padding:12px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,.06);scroll-margin-top:12px}
+.mk-send h2{margin:0 0 6px;font-size:15px}
+.mk-picks{box-sizing:border-box;width:100%;margin:6px 0 0;padding:8px 10px;border-radius:8px;border:1px solid var(--border,#2a2a36);background:var(--bg,#0a0a0f);color:var(--text,#e5e7eb);font:600 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;user-select:all}
+.mk-note-in{box-sizing:border-box;width:100%;margin:8px 0 0;min-height:64px;padding:8px 10px;border-radius:8px;border:1px solid var(--border,#2a2a36);background:var(--bg,#0a0a0f);color:var(--text,#e5e7eb);font:inherit;font-size:16px;resize:vertical}
+.mk-sendbtn{appearance:none;margin:10px 0 0;border:none;border-radius:999px;min-height:40px;padding:0 18px;background:#f59e0b;color:#1a1204;font:inherit;font-weight:700;cursor:pointer}
+.mk-sendbtn[hidden]{display:none}
+.mk-sent{margin:6px 0 0;color:var(--accent-green,#34d399);font-weight:600;min-height:1.2em}
+.mk-nav{display:flex;flex-direction:column;gap:6px;margin:8px 0 0}
+.mk-navrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.mk-navlabel{font-weight:600}
+.mk-nav-decide .mk-navlabel{color:#f59e0b}
+.mk-nav-review .mk-navlabel{color:#38bdf8}
+.mk-nav-done .mk-navlabel{color:#34d399}
+.mk-nav-done a{opacity:.75}
+/* Dec 7: after a pick, outline the part of the group details it changes. */
+.mk-flash{border-radius:10px;animation:mkFlash 1.6s ease}
+@keyframes mkFlash{0%,40%{box-shadow:0 0 0 2px #f59e0b}100%{box-shadow:0 0 0 2px transparent}}
+@media (prefers-reduced-motion:reduce){.mk-flash{animation:none}}
+
+</style>
+<style>
+/* Mockup only. Leaves room for the review panel, and the options under test (Loading 1-3). */
+@media (min-width:721px){body.mk-open #boot{right:364px}}
+@media (max-width:720px){#mk{left:8px;right:8px;width:auto;top:auto;bottom:8px;height:58vh}#mk-pill{top:auto;bottom:12px}}
+/* Loading 1B: a quiet outline button */
+#boot.l1-B .boot-hold{background:transparent;color:#cbd5e1;border:1px solid rgba(148,163,184,.45);box-shadow:none;font-weight:500;font-size:12.5px;padding:7px 18px}
+#boot.l1-B .boot-hold::after{display:none}
+#boot.l1-B .boot-hold:hover{border-color:#7dd3fc;color:#e0f2fe;transform:none;filter:none;box-shadow:none}
+/* Loading 1C: a plain text link */
+#boot.l1-C .boot-hold{background:none;border:0;box-shadow:none;color:#94a3b8;font-weight:500;font-size:12.5px;padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
+#boot.l1-C .boot-hold::after{display:none}
+#boot.l1-C .boot-hold:hover{color:#e2e8f0;transform:none;filter:none;box-shadow:none}
+/* Loading 2B: the acknowledgement as a calm footer under a hairline */
+#boot.l2-B .land-text{font-size:13px;line-height:1.6;color:#94a3b8;max-width:640px;border-top:1px solid #1e293b;padding-top:22px;margin-top:30px}
+#boot.l2-B .land-text strong{color:#cbd5e1}
+#boot.l2-B .land-text p{margin-bottom:12px}
+/* Loading 2C: same, and on a computer it sits at the foot of the screen */
+#boot.l2-C .land-text{font-size:13px;line-height:1.6;color:#94a3b8;max-width:640px;border-top:1px solid #1e293b;padding-top:22px;margin-top:30px}
+#boot.l2-C .land-text strong{color:#cbd5e1}
+#boot.l2-C .land-text p{margin-bottom:12px}
+@media (min-height:760px) and (min-width:721px){#boot.l2-C{justify-content:flex-start;padding-top:9vh}#boot.l2-C .land-text{margin-top:auto}}
+/* Loading 3B: the tip in quiet grey with a small label */
+#boot.l3-B .boot-hint{color:#94a3b8}
+#boot.l3-B .boot-hint b{color:#cbd5e1}
+#boot.l3-B .boot-hint .tip-tag{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;border:1px solid #334155;color:#cbd5e1;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.mk-opt .mk-mine{color:#34d399;font-weight:600}
+.mk-shots a{color:#7dd3fc}
+:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+</style>
+<button type="button" id="mk-pill" hidden>Review notes</button>
+<aside id="mk" aria-label="Review notes">
+  <div class="mk-top"><span class="mk-title">Loading: review notes</span><button type="button" class="mk-x" id="mk-hide">Hide</button></div>
+  <div class="mk-scroll">
+    <p class="mk-intro">The map’s real loading screen, held open so it doesn’t go away. Pick an option and the screen changes behind this panel. Hide the panel to see it whole. Nothing here is live.</p>
+    <nav class="mk-nav mk-small" aria-label="Decisions">
+      <div class="mk-navrow mk-nav-decide"><span class="mk-navlabel">Needs your decision:</span><a href="#loading-1">Loading 1</a><a href="#loading-2">Loading 2</a><a href="#loading-3">Loading 3</a></div>
+      <div class="mk-navrow"><a href="#mk-send">Send picks</a></div>
+    </nav>
+    <section class="mk-topic">
+      <h2>What you asked</h2>
+      <p class="mk-quote">“and the loading screen looks super professional”</p>
+      <p class="mk-small">As it stands, the glossy “Keep this screen open” button is the brightest thing on the screen, brighter than the progress. The acknowledgement is the largest block of text, so on a phone the screen scrolls. The words don’t change in any option.</p>
+    </section>
+    <section class="mk-topic">
+      <h2>The decisions</h2>
+      <div class="mk-dec" id="loading-1">
+        <h3>Loading 1: the “Keep this screen open” button</h3>
+        <label class="mk-opt"><input type="radio" name="l1" value="A"><span><code>Loading 1A</code> As now: a glossy blue-green pill with a moving shine.</span></label>
+        <label class="mk-opt"><input type="radio" name="l1" value="B"><span><code>Loading 1B</code> A quiet outlined button, no shine. It lights up when you point at it.</span></label>
+        <label class="mk-opt"><input type="radio" name="l1" value="C"><span><code>Loading 1C</code> A small underlined text link.</span></label>
+        <p class="mk-pick">My pick: Loading 1B. The progress becomes the one thing your eye goes to, and the button is still easy to tap.</p>
+      </div>
+      <div class="mk-dec" id="loading-2">
+        <h3>Loading 2: how the acknowledgement sits on the screen</h3>
+        <label class="mk-opt"><input type="radio" name="l2" value="A"><span><code>Loading 2A</code> As now: the same size and brightness as the loading text.</span></label>
+        <label class="mk-opt"><input type="radio" name="l2" value="B"><span><code>Loading 2B</code> A calm footer: slightly smaller, softer grey, under a thin line.</span></label>
+        <label class="mk-opt"><input type="radio" name="l2" value="C"><span><code>Loading 2C</code> Like Loading 2B, and on a computer it rests at the bottom of the screen, apart from the loading.</span></label>
+        <p class="mk-pick">My pick: Loading 2B. Every word stays, and the screen reads as loading first, dedication second.</p>
+      </div>
+      <div class="mk-dec" id="loading-3">
+        <h3>Loading 3: the tip under the button</h3>
+        <label class="mk-opt"><input type="radio" name="l3" value="A"><span><code>Loading 3A</code> As now: “Tip:” in bright blue text.</span></label>
+        <label class="mk-opt"><input type="radio" name="l3" value="B"><span><code>Loading 3B</code> Soft grey text with a small “Tip” label.</span></label>
+        <p class="mk-pick">My pick: Loading 3B. One accent colour on the screen (the bar) looks more finished than three.</p>
+        <p class="mk-small">The tip shows on someone’s first five visits only.</p>
+      </div>
+    </section>
+    <section class="mk-topic mk-shots">
+      <h2>Try it</h2>
+      <div class="mk-row"><button type="button" class="mk-try" id="mk-replay">Replay the loading</button></div>
+      <p class="mk-small">On a computer, narrow the window below 720 pixels to see the phone layout.</p>
+    </section>
+    <section class="mk-send" id="mk-send">
+      <h2>Your picks</h2>
+      <p class="mk-small">These follow what you pick above. You can reply “Loading: OK” to take all my picks, or send or copy this:</p>
+      <div class="mk-picks" id="mk-picks" aria-label="Your picks"></div>
+      <textarea class="mk-note-in" id="mk-note" placeholder="Anything else? (optional)" aria-label="Anything else? (optional)"></textarea>
+      <button type="button" class="mk-sendbtn" id="mk-sendbtn" hidden>Send my picks to Claude</button>
+      <div class="mk-row"><button type="button" class="mk-try" id="mk-copy">Copy my picks</button></div>
+      <p class="mk-sent" id="mk-sent" role="status"></p>
+    </section>
+  </div>
+</aside>
+<script>
+// Mockup driver: plays the real loading calls on a loop, so the screen holds still for review.
 (function(){
- var L=["Gathering 8 coalitions\u2026","Meeting 150 groups\u2026","Linking 170 coalition memberships\u2026","Finding 12 events in the next 30 days\u2026","Finding 23 actions you can take\u2026"];
- setTimeout(function(){bootDetail("Welcome to the movement map");bootProgress(0.03)},50);
- var p=0.05,iv=setInterval(function(){p=Math.min(0.78,p+0.02);bootProgress(p)},200);
- setTimeout(function(){clearInterval(iv);bootPhase("build");L.forEach(function(x){bootDetail(x)})},3500);
+  var L=["Gathering 8 coalitions\u2026","Meeting 150 groups\u2026","Linking 170 coalition memberships\u2026","Finding 12 events in the next 30 days\u2026","Finding 23 actions you can take\u2026"];
+  setTimeout(function(){bootDetail("Welcome to the movement map");bootProgress(0.03)},50);
+  var p=0.05,iv=setInterval(function(){p=Math.min(0.78,p+0.02);bootProgress(p)},200);
+  setTimeout(function(){clearInterval(iv);bootPhase("build");L.forEach(function(x){bootDetail(x)})},3500);
+  var hint=document.querySelector("#boot .boot-hint");
+  if(hint){hint.hidden=false;hint.innerHTML='<span class="mk-tipword">Tip: </span>Click any group to see its projects, events and actions.';}
 })();
+{
+  const $=(i)=>document.getElementById(i), boot=$("boot");
+  const MINE={l1:"B",l2:"B",l3:"B"}, NAMES=["l1","l2","l3"];
+  let saved={}; try{saved=JSON.parse(localStorage.getItem("mk-loading")||"{}")||{}}catch(e){saved={}}
+  const keep=()=>{try{localStorage.setItem("mk-loading",JSON.stringify(saved))}catch(e){}};
+  const pick=(n)=>document.querySelector(`input[name=${n}]:checked`)?.value||MINE[n];
+  function apply(){
+    for(const n of NAMES){for(const v of ["A","B","C"])boot.classList.remove(n+"-"+v);boot.classList.add(n+"-"+pick(n));}
+    const tw=boot.querySelector(".mk-tipword"); if(tw){tw.className="mk-tipword"+(pick("l3")==="B"?" tip-tag":"");tw.textContent=pick("l3")==="B"?"Tip":"Tip: ";}
+    $("mk-picks").textContent=`Loading 1${pick("l1")}, Loading 2${pick("l2")}, Loading 3${pick("l3")}`;
+  }
+  for(const n of NAMES){const v=saved[n]||MINE[n];for(const r of document.querySelectorAll(`input[name=${n}]`)){r.checked=r.value===v;if(r.value===MINE[n])r.nextElementSibling.querySelector("code").insertAdjacentHTML("afterend",' <span class="mk-mine">my pick</span>');r.addEventListener("change",()=>{saved[n]=r.value;keep();apply();});}}
+  const panel=$("mk"),pill=$("mk-pill"),note=$("mk-note");
+  function setOpen(o){panel.classList.toggle("shut",!o);pill.hidden=o;document.body.classList.toggle("mk-open",o);}
+  $("mk-hide").addEventListener("click",()=>setOpen(false)); pill.addEventListener("click",()=>setOpen(true));
+  function goTo(h){const t=h&&document.getElementById(h.slice(1));if(!t)return;setOpen(true);setTimeout(()=>{t.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});t.classList.remove("mk-flash");void t.offsetWidth;t.classList.add("mk-flash");setTimeout(()=>t.classList.remove("mk-flash"),1800);},60);}
+  for(const a of document.querySelectorAll(".mk-nav a"))a.addEventListener("click",(ev)=>{ev.preventDefault();history.replaceState(null,"",a.getAttribute("href"));goTo(a.getAttribute("href"));});
+  addEventListener("hashchange",()=>goTo(location.hash));
+  $("mk-replay").addEventListener("click",()=>location.reload());
+  $("mk-copy").addEventListener("click",()=>{const t=$("mk-picks").textContent+(note.value.trim()?"\n"+note.value.trim():"");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("mk-sent").textContent="Copied";},()=>{$("mk-sent").textContent="Select the picks above and copy them.";});});
+  const sendBtn=$("mk-sendbtn");
+  if(window.claude&&window.claude.use){window.claude.use("room").then(async(room)=>{const can=await room?.canSendToClaudeSession?.().catch(()=>"off");sendBtn.hidden=can!=="available";const deliver="userActivation" in MessageEvent.prototype?"send":"stage";sendBtn.onclick=()=>{$("mk-sent").textContent="";room.sendToClaudeSession({choice:$("mk-picks").textContent,note:note.value.trim()},{deliver}).then(()=>{$("mk-sent").textContent="Sent";}).catch(()=>{$("mk-sent").textContent="This may not have reached Claude.";});};}).catch(()=>{});}
+  document.body.classList.add("mk-open"); apply();
+  if(location.hash)goTo(location.hash);
+}
 </script>
 </body>
+
 </html>
