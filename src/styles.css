@@ -773,11 +773,13 @@ a.tab { display: inline-flex; align-items: center; text-decoration: none; } /* A
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px; /* Dec 23: a long label (e.g. "Show unverified…") no longer touches its switch on phones */
   margin: 4px 0 12px;
 }
 .toggle-row .ctrl-label {
   margin: 0;
 }
+.toggle-row .switch { flex-shrink: 0; }
 .toggle-row[hidden] { display: none; }
 /* "Show past events…" sits under "Show events, projects…", indented to read as part of it. */
 .toggle-row.sub-row { margin-left: 14px; margin-top: -4px; }
