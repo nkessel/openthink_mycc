@@ -2,6 +2,16 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-23: Loading bars and loading screen
+
+> "pls make sure the loading bars are actually smooth in all versions"
+
+> "and the loading screen looks super professional"
+
+Live (PR 282): the group review page's loading bar paces itself by how long the page took last time on that device and fills smoothly before the page appears, instead of sitting near half and the page cutting in. The map's own bar and the small "Adding…" card were already smooth.
+
+Open: Loading 1 to 3 in the Loading mockup (https://claude.ai/artifact/C8CGbjCHowK2qgziNxf5tF): the "Keep this screen open" button, how the acknowledgement sits on the screen, and the tip's look. The words don't change.
+
 ## 2026-12-22: Loading bar
 
 > "the load bar should be less jumpy"
