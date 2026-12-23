@@ -6,8 +6,9 @@
 //  - `add` lists checked items that aren't in the sheet yet (e.g. MYCC's ways to get involved, from its public
 //    Linktree); they're added to their group if it doesn't already have them.
 // The sheet menu "Apply the source check" makes the same changes in the sheet; after that this changes nothing.
-// With `verifiedOnly` (map.config.ts, Dec 20) only items a group has verified stay on the map. The sheet and the
-// groups' review pages keep the rest, and approving one there marks it verified, so it shows here by itself.
+// With `verifiedOnly` (map.config.ts, Dec 20) only items a group has verified show by default (keepVerified, applied in
+// main.ts after the copy is saved, so Map settings → "Show unverified…" can bring the rest back, Dec 21). The sheet and
+// the groups' review pages keep the rest, and approving one there marks it verified, so it shows here by itself.
 import type { Action, CoalitionEvent, DataFile, Project } from "./types";
 import CHECK from "./source-check.json";
 
@@ -31,7 +32,7 @@ const groups = ((CHECK as { groups?: Record<string, Record<string, string>> }).g
 
 const isVerified = (x: { verified?: boolean }) => x.verified === true;
 
-export function checkSources(d: DataFile, verifiedOnly = false): DataFile {
+export function checkSources(d: DataFile): DataFile {
   for (const g of [...d.coalitions, ...d.organizations]) {
     if (groups[g.id]) Object.assign(g, groups[g.id]);
     const more = add[g.id];
@@ -44,11 +45,18 @@ export function checkSources(d: DataFile, verifiedOnly = false): DataFile {
     if (g.events) g.events = clean(g.events)!;
     if (g.projects) g.projects = clean(g.projects)!;
     if (g.actions) g.actions = clean(g.actions)!;
-    if (verifiedOnly) {
-      if (g.events) g.events = g.events.filter(isVerified);
-      if (g.projects) g.projects = g.projects.filter(isVerified);
-      if (g.actions) g.actions = g.actions.filter(isVerified);
-    }
   }
   return d;
+}
+
+/** A copy with only the events, projects and actions a group has verified (the groups themselves all stay). */
+export function keepVerified(d: DataFile): DataFile {
+  const keep = <T extends { verified?: boolean }>(xs: T[] | undefined) => xs?.filter(isVerified);
+  const g = <G extends DataFile["organizations"][number] | DataFile["coalitions"][number]>(x: G): G => ({
+    ...x,
+    ...(x.events ? { events: keep(x.events) } : {}),
+    ...(x.projects ? { projects: keep(x.projects) } : {}),
+    ...(x.actions ? { actions: keep(x.actions) } : {}),
+  });
+  return { ...d, coalitions: d.coalitions.map(g), organizations: d.organizations.map(g) };
 }

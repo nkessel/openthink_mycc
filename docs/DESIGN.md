@@ -8,6 +8,12 @@ Nathan's design decisions and feedback, in his words, newest first. Add new entr
 
 The loading bar now glides toward where loading really is and never steps back. While the loading lines play it fills steadily through each line instead of jumping once per line.
 
+## 2026-12-21: Unverified items hidden like past ones, with a switch to show them
+
+Nathan: "I think we can hide the non-verified items like we hide the old items-- default hidden with an option to show on toggle."
+
+Built (preview, not live yet): Map settings → Events, projects & actions has "Show unverified events, projects and actions" right under "Show past events, projects and actions", the same kind of indented switch, off by default and remembered in the browser. Switching it reloads the map with the small quick card ("Adding unverified events, projects and actions…"), like the Social justice layer. Groups still verify items on their review page.
+
 ## 2026-12-18: "Add upcoming events" on the event form
 
 XR Boston asked through the map's chat whether events should be upcoming only, because the event form didn't say. Nathan: "Yes let's make it say "add upcoming events" no need to explain about past events".
