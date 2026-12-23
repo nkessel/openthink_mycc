@@ -6,11 +6,12 @@ import { SOLUTION_ICONS } from "./src/topicIcons.js";
 import { withLiveTags } from "./src/topiclive.js";
 import { TOPIC_LISTS } from "./src/topiclist.js";
 import { smallLogo } from "./src/weblogos.js";
+import * as d3 from "d3";
 
 const START_HASH = window.__mkStartHash || location.hash;
 const SAVE = "mk-topics-dec21";
-const PICKS = { t1: "B", t2: "B", t3: "B", t4: "B", t5: "B" };
-const CODE = { t1: "Topics 1", t2: "Topics 2", t3: "Topics 3", t4: "Topics 4", t5: "Topics 5" };
+const PICKS = { t1: "B", t2: "B", t3: "B", t4: "B", t5: "B", t6: "A", t7: "A" };
+const CODE = { t1: "Topics 1", t2: "Topics 2", t3: "Topics 3", t4: "Topics 4", t5: "Topics 5", t6: "Topics 6", t7: "Topics 7" };
 // Topics 3: the two lists' names. 3A is today's names.
 const NAMES = {
   A: { wiki: "Wikipedia topics", groups: "Topics named by groups" },
@@ -22,6 +23,11 @@ const NAMES = {
 const LINE = {
   wiki: "13 well-known topics with names from Wikipedia, the same on every map, so work can be compared.",
   groups: "Topics taken from how the groups describe their own events, projects and missions.",
+};
+// Topics 7 (Dec 23): what each list's ⓘ says, on today's page (Topics 1A) and with Topics 2A. No one's name in it.
+const INFO = {
+  A: { wiki: ["13 well-known topics, named after Wikipedia articles."], groups: ["Topics in the groups' own words, from their events, projects and missions."] },
+  B: { wiki: ["13 well-known topics, named after Wikipedia articles.", "Good for comparing groups and maps."], groups: ["Topics in the groups' own words, from their events, projects and missions.", "Good for local issues a standard list doesn't name."] },
 };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(SAVE) || "{}") || {}; } catch { saved = {}; }
@@ -204,8 +210,7 @@ function drawSwitch() {
     b.addEventListener("click", () => setFamily(w));
     seg.append(b);
     if (st.t2 === "A") { // today's ⓘ bubbles
-      const info = TOPIC_LISTS.find((l) => l.id === w);
-      const tip = el("span", { class: "mktp-tip", role: "tooltip" }, [el("strong", { text: name(w) }), ...info.about.map((p) => el("p", { text: p }))]);
+      const tip = el("span", { class: "mktp-tip", role: "tooltip" }, [el("strong", { text: name(w) }), ...INFO[st.t7][w].map((p) => el("p", { text: p }))]);
       const i = el("button", { type: "button", class: "topics-info", "aria-label": `What is "${name(w)}"?` , text: "i" });
       const wrap = el("span", { class: "mktp-tipwrap" }, [i, tip]);
       i.addEventListener("click", (e) => { e.stopPropagation(); wrap.classList.toggle("open"); });
@@ -220,14 +225,158 @@ async function draw() {
   drawSwitch();
   const data = await load(family);
   const ts = data.topics.filter(matches);
-  body.className = `list-body mktp-body ${st.t1 === "C" ? "mktp-tiles" : ""}`;
+  const fresh = st.t6 === "A" || st.t6 === "B" || st.t6 === "C";
+  body.className = fresh ? `list-body mktp-body mktp-fresh-${st.t6}` : `list-body mktp-body ${st.t1 === "C" ? "mktp-tiles" : ""}`;
+  if (st.t6 === "C") { body.replaceChildren(onMapNote()); return; }
   if (!ts.length) { body.replaceChildren(el("div", { class: "list-empty", text: "No topics match." })); return; }
   const max = Math.max(...ts.map((t) => t.groups.length));
-  body.replaceChildren(...ts.map((t) => (st.t1 === "C" ? tile(t, max) : card(t))));
+  if (st.t6 === "A") body.replaceChildren(bubbles(ts));
+  else if (st.t6 === "B") body.replaceChildren(plainList(ts, max));
+  else body.replaceChildren(...ts.map((t) => (st.t1 === "C" ? tile(t, max) : card(t))));
   if (st.t2 === "C") {
     const a = el("button", { type: "button", class: "mktp-otherlink", text: `See the same groups sorted by ${name(other(family))} →` });
     a.addEventListener("click", () => setFamily(other(family)));
     body.append(el("div", { class: "mktp-other" }, [a]));
+  }
+}
+/* ---------- Topics 6 (Dec 23): fresh, simpler pages ---------- */
+function logoUrl(g) {
+  const cb = window.__mkTopicsCb;
+  const raw = cb && cb.logoOf ? smallLogo(cb.logoOf(g.id)) : null;
+  return raw && raw.startsWith("data:") ? raw : null;
+}
+const initials = (n) => n.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+// 6A: one bubble per topic, sized by its groups, like the network map. Tap one to zoom in to its groups' logos.
+function bubbles(ts) {
+  const box = el("div", { class: "mktp-bub" });
+  const back = el("button", { type: "button", class: "chip mktp-bub-back", hidden: "", text: "← All topics" });
+  const hint = el("p", { class: "mktp-bub-hint", text: "Tap a topic to see who works on it" });
+  box.append(back, hint);
+  requestAnimationFrame(() => {
+    const W = Math.max(320, box.clientWidth), H = Math.max(360, box.clientHeight);
+    const root = d3.pack().size([W, H]).padding(10)(d3.hierarchy({ children: ts }).sum((d) => (d.groups ? d.groups.length : 0)));
+    const svg = d3.select(box).insert("svg", ":first-child").attr("width", W).attr("height", H).attr("viewBox", `0 0 ${W} ${H}`);
+    const zoomG = svg.append("g");
+    let open = null;
+    const node = zoomG.selectAll("g.mktp-b").data(root.leaves()).join("g").attr("class", "mktp-b").attr("transform", (d) => `translate(${d.x},${d.y})`)
+      .attr("role", "button").attr("tabindex", 0).attr("aria-label", (d) => `${d.data.label}, ${d.data.groups.length} groups`);
+    node.append("circle").attr("r", (d) => d.r).attr("fill", (d) => d.data.color).attr("fill-opacity", 0.14).attr("stroke", (d) => d.data.color).attr("stroke-opacity", 0.6).attr("stroke-width", 1.5);
+    node.append("foreignObject").attr("class", "mktp-b-fo").attr("x", (d) => -d.r * 0.8).attr("y", (d) => -d.r * 0.62).attr("width", (d) => d.r * 1.6).attr("height", (d) => d.r * 1.24)
+      .append("xhtml:div").attr("class", "mktp-b-label").style("font-size", (d) => {
+        // as big as fits: the longest word on one line, and up to four lines
+        const longest = Math.max(...d.data.label.split(/\s+/).map((w) => w.length));
+        return `${Math.max(8, Math.min(17, d.r / 4.2, (1.5 * d.r) / (longest * 0.6)))}px`;
+      })
+      .each(function (d) {
+        const paths = SOLUTION_ICONS[d.data.parent] || SOLUTION_ICONS.broad;
+        if (d.r > 34) this.innerHTML = `<svg viewBox="0 0 24 24" width="${Math.min(30, d.r / 2.6)}" height="${Math.min(30, d.r / 2.6)}" fill="none" stroke="${d.data.color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths.map((p) => `<path d="${p}"/>`).join("")}</svg>`;
+        this.append(el("b", { text: d.data.label }));
+        if (d.r > 44) this.append(el("small", { text: `${d.data.groups.length} groups` }));
+      });
+    function zoomTo(d) {
+      open = d;
+      const k = d ? Math.min(W, H) / (2 * d.r * 1.08) : 1;
+      const tx = d ? W / 2 - d.x * k : 0, ty = d ? H / 2 - d.y * k : 0;
+      zoomG.transition().duration(matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650).ease(d3.easeCubicInOut).attr("transform", `translate(${tx},${ty}) scale(${k})`);
+      node.transition().duration(400).style("opacity", (n) => (!d || n === d ? 1 : 0.08));
+      node.select(".mktp-b-fo").transition().duration(300).style("opacity", (n) => (d ? 0 : 1));
+      zoomG.selectAll("g.mktp-b-groups").remove();
+      back.hidden = !d;
+      hint.textContent = d ? `${d.data.label}: ${d.data.groups.length} groups. Tap one to see it on the map.` : "Tap a topic to see who works on it";
+      if (!d) return;
+      // the topic's groups, packed inside its bubble, each with its logo, as on the network map
+      const inner = d3.pack().size([2 * d.r * 0.92, 2 * d.r * 0.92]).padding(d.r * 0.02)(d3.hierarchy({ children: d.data.groups }).sum(() => 1));
+      const gg = zoomG.append("g").attr("class", "mktp-b-groups").attr("transform", `translate(${d.x - d.r * 0.92},${d.y - d.r * 0.92})`).style("opacity", 0);
+      const one = gg.selectAll("g").data(inner.leaves()).join("g").attr("class", "mktp-b-g").attr("transform", (n) => `translate(${n.x},${n.y})`)
+        .attr("role", "button").attr("tabindex", 0).attr("aria-label", (n) => n.data.name)
+        .on("click", (e, n) => { e.stopPropagation(); openGroup(n.data.id); });
+      one.append("title").text((n) => n.data.name);
+      one.append("circle").attr("r", (n) => n.r * 0.86).attr("fill", (n) => (logoUrl(n.data) ? "#fff" : "#3a3a4a")).attr("stroke", "rgba(255,255,255,.25)").attr("stroke-width", (n) => n.r * 0.03);
+      one.each(function (n) {
+        const u = logoUrl(n.data), g = d3.select(this), r = n.r * 0.86;
+        if (u) {
+          g.append("clipPath").attr("id", `mkc-${n.data.id}`).append("circle").attr("r", r * 0.92);
+          g.append("image").attr("href", u).attr("x", -r * 0.72).attr("y", -r * 0.72).attr("width", r * 1.44).attr("height", r * 1.44).attr("clip-path", `url(#mkc-${n.data.id})`).attr("preserveAspectRatio", "xMidYMid meet");
+        } else g.append("text").attr("text-anchor", "middle").attr("dy", "0.35em").attr("font-size", r * 0.55).attr("font-weight", 700).attr("fill", "#e5e7eb").text(initials(n.data.name));
+      });
+      gg.transition().delay(350).duration(400).style("opacity", 1);
+    }
+    node.on("click", (e, d) => { e.stopPropagation(); zoomTo(open === d ? null : d); })
+      .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); zoomTo(d); } });
+    svg.on("click", () => open && zoomTo(null));
+    back.addEventListener("click", (e) => { e.stopPropagation(); zoomTo(null); });
+  });
+  return box;
+}
+// 6B: one plain line per topic, with a bar for how many groups work on it. Tap a line to see its groups.
+function plainList(ts, max) {
+  const box = el("div", { class: "mktp-plain" });
+  for (const t of ts) {
+    const row = el("button", { type: "button", class: "mktp-prow", "aria-expanded": "false" }, [
+      icon(t.parent, t.color),
+      el("span", { class: "mktp-pname", text: t.label }),
+      el("span", { class: "mktp-pbar" }, [el("i", { style: `width:${Math.round((100 * t.groups.length) / max)}%;background:${t.color}` })]),
+      el("span", { class: "mktp-pn", text: `${t.groups.length} groups` }),
+    ]);
+    const list = el("div", { class: "mktp-groups mktp-pgroups", hidden: "" }, t.groups.map(groupRow));
+    row.addEventListener("click", () => {
+      const opening = list.hidden;
+      for (const o of box.querySelectorAll(".mktp-pgroups")) o.hidden = true;
+      for (const r of box.querySelectorAll(".mktp-prow")) r.setAttribute("aria-expanded", "false");
+      if (!opening) return;
+      list.hidden = false; row.setAttribute("aria-expanded", "true");
+      list.animate([{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.2,.9,.3,1)" });
+    });
+    box.append(el("div", { class: "mktp-pitem" }, [row, list]));
+  }
+  return box;
+}
+// 6C: no Topics page. A row of topics across the network map; tap one and only its groups stay lit.
+function onMapNote() {
+  const b = el("button", { type: "button", class: "mk-try", text: "Show me on the network map" });
+  b.addEventListener("click", () => $('.tab[data-tab="map"]')?.click());
+  return el("div", { class: "list-empty mktp-onmap" }, [el("p", { text: "With Topics 6C there's no Topics page. The topics sit in a row across the top of the network map." }), b]);
+}
+let mapBar = null, mapPick = null;
+async function syncMapBar() {
+  const wrap = $(".graph-wrap");
+  if (st.t6 !== "C") { if (mapBar) { mapBar.remove(); mapBar = null; light(null); } return; }
+  if (!wrap) return;
+  const data = await load(family);
+  if (mapBar) mapBar.remove();
+  mapBar = el("div", { class: "mktp-mapbar" });
+  const row = el("div", { class: "mktp-maprow", role: "group", "aria-label": "Topics" });
+  const all = el("button", { type: "button", class: "chip active", text: "All groups" });
+  all.addEventListener("click", () => pick(null, all));
+  row.append(all);
+  for (const t of data.topics) {
+    const c = el("button", { type: "button", class: "chip" }, [t.label + " ", el("span", { class: "mktp-n", text: String(t.groups.length) })]);
+    c.addEventListener("click", () => pick(mapPick === t ? null : t, mapPick === t ? all : c));
+    row.append(c);
+  }
+  const line = el("p", { class: "mktp-mapline", hidden: "" });
+  function pick(t, chip) {
+    mapPick = t;
+    for (const c of row.children) c.classList.toggle("active", c === chip);
+    line.hidden = !t;
+    line.textContent = t ? `${t.groups.length} groups work on ${t.label}` : "";
+    light(t);
+  }
+  mapBar.append(row, line);
+  wrap.append(mapBar);
+}
+function light(t) {
+  const ids = t ? new Set(t.groups.map((g) => g.id)) : null;
+  for (const g of document.querySelectorAll(".nodes > g")) {
+    const on = !ids || (g.__data__ && ids.has(g.__data__.id));
+    g.style.transition = "opacity .35s ease";
+    g.style.opacity = on ? "" : "0.1";
+  }
+  for (const l of document.querySelectorAll(".links line, .links path")) {
+    const d = l.__data__;
+    const on = !ids || (d && ids.has(d.source?.id ?? d.source) && ids.has(d.target?.id ?? d.target));
+    l.style.transition = "opacity .35s ease";
+    l.style.opacity = on ? "" : "0.04";
   }
 }
 function firstFamily() { return st.t4 === "A" ? "wiki" : "groups"; }
@@ -283,15 +432,24 @@ function showOld(v) {
 // Topics 3 also renames the buttons on today's page (Topics 1A), so the names can be seen in both
 function renameOld() {
   for (const b of document.querySelectorAll(".topics-listseg button[data-l]")) b.textContent = name(b.dataset.l);
+  for (const t of document.querySelectorAll(".topics-listseg .topics-tip")) {
+    const w = t.id.replace("topics-tip-", "");
+    if (INFO[st.t7][w]) t.replaceChildren(el("strong", { text: name(w) }), ...INFO[st.t7][w].map((p) => el("p", { text: p })));
+  }
+  for (const i of document.querySelectorAll(".topics-listseg .topics-info")) {
+    const w = (i.getAttribute("aria-describedby") || "").replace("topics-tip-", "");
+    if (NAMES[st.t3][w]) i.setAttribute("aria-label", `What is "${name(w)}"?`);
+  }
 }
 function apply() {
   const host = $(".topics-view");
   if (!host) return;
-  host.classList.toggle("mktp-new", st.t1 !== "A");
+  host.classList.toggle("mktp-new", st.t1 !== "A" || ["A", "B", "C"].includes(st.t6));
   if (moreBar) moreBar.hidden = true;
   renameOld();
   if (picksBox) picksBox.textContent = picksText();
-  if (st.t1 !== "A") draw();
+  if (st.t1 !== "A" || ["A", "B", "C"].includes(st.t6)) draw();
+  syncMapBar();
 }
 
 /* ---------- the review panel ---------- */
@@ -303,7 +461,10 @@ function opt(key, val, desc) {
   input.addEventListener("change", () => {
     st[key] = val; keep("st", st);
     if (key === "t4") family = firstFamily();
-    if (key === "t1" && val !== "A") showPage();
+    // Topics 1 and 5 only apply with Topics 6D, so picking one moves Topics 6 to 6D
+    if ((key === "t1" || key === "t5") && st.t6 !== "D") { st.t6 = "D"; keep("st", st); const r = document.querySelector('input[name="t6"][value="D"]'); if (r) r.checked = true; }
+    if (key === "t1" || key === "t6") showPage();
+    if (key === "t6" && val === "C") $('.tab[data-tab="map"]')?.click();
     closeSheet();
     apply();
   });
@@ -363,10 +524,31 @@ function buildPanel() {
   const link = ([id, label]) => { const a = el("a", { href: "#" + id, text: label }); a.addEventListener("click", (e) => { e.preventDefault(); goTo("#" + id); }); return a; };
 
   const scroll = el("div", { class: "mk-scroll" }, [
-    el("p", { class: "mk-intro", text: "A copy of today's map, built from its real code and data, open on the Topics page. Pick an option and the page changes. Tap a group's name to open it on the map, as today. Nothing here is live." }),
+    el("p", { class: "mk-intro", text: "Updated Dec 23 with Topics 6 and 7. A copy of today's map, built from its real code and data, open on the Topics page. Pick an option and the page changes. Tap a group's name to open it on the map, as today. Nothing here is live." }),
     el("nav", { class: "mk-nav mk-small", "aria-label": "Decisions" }, [
-      el("div", { class: "mk-navrow mk-nav-decide" }, [el("span", { class: "mk-navlabel", text: "Needs your decision:" }), ...[["mk-topics-1", "Topics 1"], ["mk-topics-2", "Topics 2"], ["mk-topics-3", "Topics 3"], ["mk-topics-4", "Topics 4"], ["mk-topics-5", "Topics 5"]].map(link)]),
+      el("div", { class: "mk-navrow mk-nav-decide" }, [el("span", { class: "mk-navlabel", text: "New (Dec 23), needs your decision:" }), ...[["mk-topics-6", "Topics 6"], ["mk-topics-7", "Topics 7"]].map(link)]),
+      el("div", { class: "mk-navrow mk-nav-decide" }, [el("span", { class: "mk-navlabel", text: "From Dec 21, still open:" }), ...[["mk-topics-1", "Topics 1"], ["mk-topics-2", "Topics 2"], ["mk-topics-3", "Topics 3"], ["mk-topics-4", "Topics 4"], ["mk-topics-5", "Topics 5"]].map(link)]),
       el("div", { class: "mk-navrow" }, [link(["mk-send", "Send picks"])]),
+    ]),
+
+    el("section", { class: "mk-topic" }, [
+      el("h2", { text: "Simpler pages (Dec 23)" }),
+      el("p", { class: "mk-quote", text: "“we need to come up with some simpler topic page ideas because the one we have right now is like just so complicated for the user.”" }),
+      dec("mk-topics-6", "Topics 6: a much simpler Topics page", [
+        opt("t6", "A", "Topic bubbles, like the network map: one bubble per topic, bigger when more groups work on it. Tap a bubble to zoom in to its groups' logos, and tap a logo to open the group on the map."),
+        opt("t6", "B", "A plain list: one line per topic, with a bar for how many groups work on it. Tap a line to see its groups."),
+        opt("t6", "C", "No Topics page: a row of topics across the top of the network map. Tap one and only its groups stay lit."),
+        opt("t6", "D", "None of these: use the Topics 1 options below."),
+      ], "My pick: Topics 6A. It looks and works like the network map people already know, and one tap shows who works on a topic.", [
+        small("Topics 6A to 6C show only the main topics, with no sub-topics, so each topic is one tap. Topics 1 and 5 apply only with 6D."),
+      ]),
+      el("p", { class: "mk-quote", text: "“three paragraphs for each is way too much, way too much. So the information for the complicated views needs to be simplified”" }),
+      dec("mk-topics-7", "Topics 7: what each list's ⓘ says", [
+        opt("t7", "A", "One line each: “13 well-known topics, named after Wikipedia articles.” and “Topics in the groups' own words, from their events, projects and missions.”"),
+        opt("t7", "B", "Two short lines each: the line in 7A, then what it's good for (“Good for comparing groups and maps.” / “Good for local issues a standard list doesn't name.”)."),
+      ], "My pick: Topics 7A. It says what the list is in one line, with no one's name.", [
+        small("Shown on today's page (Topics 1A) and with Topics 2A. Open an ⓘ there to see it. Neither names anyone."),
+      ]),
     ]),
 
     el("section", { class: "mk-topic" }, [
