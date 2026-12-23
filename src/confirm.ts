@@ -79,11 +79,26 @@ if (V && VERIFY_HEX.test(V)) void runVerify(V);
 else if (T && HEX.test(T)) void boot(T);
 else msgPage("This link doesn't work. Please ask the map's team for a new one.");
 
+/** Dec 17 (Alex at Sustainable Milton): the page waited on the server, he refreshed, and the one-time link then said
+ *  "expired or already used" though it had worked. A link is only used up by confirming, so once this device has sent
+ *  it, a repeat open says the email is confirmed. (The sheet script now says so too, for any device.) */
+const verifyKey = (t: string) => "confirm.verify." + t;
+const CONFIRMED = "Thank you. Your email address is confirmed.";
 async function runVerify(token: string) {
+  let seen: { sent?: number; message?: string } = {};
+  try { seen = JSON.parse(localStorage.getItem(verifyKey(token)) || "{}") || {}; } catch { /* ignore */ }
+  const note = (v: typeof seen) => { try { localStorage.setItem(verifyKey(token), JSON.stringify(v)); } catch { /* ignore */ } };
+  if (seen.message) return msgPage(seen.message);
   msgPage("Confirming your email address…");
+  const sentBefore = !!seen.sent;
+  note({ sent: Date.now() });
   try {
     const r = await call({ action: "verify", verify: token });
-    msgPage(r.ok ? String(r.message || "Thank you. Your email address is confirmed.") : String(r.error || "This link doesn't work."));
+    const text = String((r.ok ? r.message : r.error) || "");
+    const used = /expired or was already used/i.test(text);
+    if (r.ok && !used) { note({ sent: Date.now(), message: text || CONFIRMED }); return msgPage(text || CONFIRMED); }
+    if (used && sentBefore) { note({ sent: Date.now(), message: CONFIRMED }); return msgPage(CONFIRMED); }
+    msgPage(text || "This link doesn't work.");
   } catch (e) {
     msgPage((e as Error).message);
   }

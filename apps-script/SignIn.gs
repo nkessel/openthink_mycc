@@ -185,7 +185,7 @@ function sendLoginLink_(b) {
   // A new group: everyone gets a link (on file or not), so the reply says so and still shows nobody whose email is on file.
   var newGroup = !!form && form.kind === 'org' && form.answers[Q.whichOrg] === NEW_ORG;
   var neutral = newGroup
-    ? 'Sent. Check ' + email + ' for a link (look in Junk too). Open it within ' + LOGIN_LINK_MINUTES + ' minutes and press \u201cLog in\u201d to send your new group to the map team for review.'
+    ? 'Sent. Check ' + email + ' for a link (look in Junk too). Open it within ' + LOGIN_LINK_MINUTES + ' minutes and press \u201cLog in\u201d to publish your new group for the map team to review.'
     : form
     ? 'Thanks. If ' + email + ' belongs to a point person for this group, we\'ve emailed a link to log in and send your changes. ' +
       'It works for ' + LOGIN_LINK_MINUTES + ' minutes (check Junk or Spam too). If it doesn\'t, the map team will check your changes.'
