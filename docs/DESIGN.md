@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-22: Loading bar
+
+> "the load bar should be less jumpy"
+
+The loading bar now glides toward where loading really is and never steps back. While the loading lines play it fills steadily through each line instead of jumping once per line.
+
 ## 2026-12-21: Unverified items hidden like past ones, with a switch to show them
 
 Nathan: "I think we can hide the non-verified items like we hide the old items-- default hidden with an option to show on toggle."
