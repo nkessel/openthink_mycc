@@ -23,11 +23,14 @@ const LEAFLET_CSS = `https://cdn.jsdelivr.net/npm/leaflet@${ver("leaflet")}/dist
 
 const srcDir = path.join(repo, "src");
 fs.mkdirSync(path.join(out, "src"), { recursive: true });
+const rootFiles = new Set(); // repo-root .ts files that src/ imports
 const cssOf = {}, depsOf = {}; // per module: its CSS, and the modules it imports
 let cur = "";
 function fixSpec(spec) {
   if (spec === "leaflet/dist/leaflet.css") { cssOf[cur].push(LEAFLET_CSS); return null; }
   if (!spec.startsWith(".")) return spec; // d3, leaflet: the import map
+  // a settings file at the repo root, such as "../map.config" (since Dec 2026): built next to src/ below
+  if (spec.startsWith("../") && fs.existsSync(path.join(repo, spec.slice(3) + ".ts"))) { rootFiles.add(spec.slice(3)); return spec + ".js"; }
   if (spec.endsWith(".css")) { cssOf[cur].push("./src/" + spec.slice(2)); return null; }
   if (fs.existsSync(path.join(srcDir, spec + ".ts"))) depsOf[cur].push(spec.slice(2));
   if (spec.endsWith(".json")) return spec + ".js";
@@ -56,6 +59,12 @@ for (const f of fs.readdirSync(srcDir)) {
     fs.copyFileSync(full, path.join(out, "src", f));
   }
 }
+for (const f of rootFiles) {
+  const js = ts.transpileModule(fs.readFileSync(path.join(repo, f + ".ts"), "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020, verbatimModuleSyntax: false }, fileName: f + ".ts",
+  }).outputText;
+  fs.writeFileSync(path.join(out, f + ".js"), js);
+}
 // only the CSS of modules the map page reaches from main.ts (confirm.css belongs to the review page)
 const css = new Set(), seen = new Set();
 (function walk(m) { if (seen.has(m)) return; seen.add(m); cssOf[m].forEach((c) => css.add(c)); depsOf[m].forEach(walk); })("main");
@@ -68,6 +77,12 @@ fs.writeFileSync(path.join(out, "src", "leaflet-shim.js"), `import * as L from "
 const map = `<script type="importmap">${JSON.stringify({ imports: { d3: D3, leaflet: "./src/leaflet-shim.js" } })}</script>`;
 html = html.replace(/<script type="module" src="\/src\/main\.ts"><\/script>/, `<script type="module" src="./src/main.js"></script>`);
 html = html.replace("</head>", `    ${map}\n    ${links}\n  </head>`);
+// placeholders Vite fills from map.config.ts (vite.config.ts): the title and the land acknowledgement
+if (fs.existsSync(path.join(out, "map.config.js"))) {
+  const cfg = (await import(path.join(out, "map.config.js"))).default;
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  html = html.replace(/%MAP_TITLE%/g, esc(cfg.title || "")).replace("%LAND_ACKNOWLEDGEMENT%", cfg.landAcknowledgement || "");
+}
 fs.writeFileSync(path.join(out, "index.html"), html);
 // the data the map fetches
 for (const f of ["data.json", "thoughts.json", "topics.json", "topics-wiki.json", "topics-wiki-catalog.json"]) fs.copyFileSync(path.join(repo, "public", f), path.join(out, f));

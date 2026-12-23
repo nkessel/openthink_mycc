@@ -2,11 +2,26 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-23: Much simpler Topics ideas, and short topic-list info (feedback, open)
+
+Nathan, on a call: "We need to create some new ideas that make it a lot simpler. Kind of like how the graph view is simpler. Like yeah, we need to come up with some simpler topic page ideas because the one we have right now is like just so complicated for the user."
+
+> "I thought we talked about this already for the Wikipedia topics. Info thing. It shouldn't say Turibius's name. Absolutely not. It's like, geez, and like it's way too like three paragraphs for each is way too much, way too much. So the information for the complicated views needs to be simplified, and we need to brainstorm some simpler views also."
+
+- The info for each topic list never names a person, and is a line or two, not paragraphs.
+- Mocked up in the [Topics mockup](https://claude.ai/artifact/VNooXbH84RGig4PKaFhcyZ) as Topics 6 (6A topic bubbles like the network map, 6B a plain list with bars, 6C topics as a row on the network map, 6D none of these) and Topics 7 (the info's wording, one line or two). Topics 1 to 5 stay open.
+
 ## 2026-12-22: Loading bar
 
 > "the load bar should be less jumpy"
 
 The loading bar now glides toward where loading really is and never steps back. While the loading lines play it fills steadily through each line instead of jumping once per line.
+
+## 2026-12-21: A simpler Topics page (feedback, open)
+
+> "Can we make a simpler topics view?   That's more user friendly?  And simplify/clarify the two topic families?  It's still super confusing and complicated"
+
+- Mocked up in the [Topics mockup](https://claude.ai/artifact/VNooXbH84RGig4PKaFhcyZ) as Topics 1 (what the page shows first), Topics 2 (how the two topic lists show), Topics 3 (their names, with today's "Wikipedia topics" and "Topics named by groups" as 3A), Topics 4 (which list shows first) and Topics 5 (what tapping a topic does). All open.
 
 ## 2026-12-18: "Add upcoming events" on the event form
 
