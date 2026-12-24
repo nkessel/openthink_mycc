@@ -34,6 +34,7 @@ import { rollRecurringForward } from "./recurrence";
 import { parseEventDate } from "./util";
 import { attachSectors, createSectorSection } from "./sectors";
 import { attachMoney, createMoneySection } from "./money";
+import { Scope } from "./remount";
 
 // The splash in index.html shows a progress bar; these tell it how far along we really are.
 type BootWindow = Window & { bootPhase?: (p: "build") => void; bootProgress?: (p: number, label?: string) => void; bootDetail?: (text: string) => void; bootDone?: () => void; bootHeld?: boolean; bootRelease?: () => void; bootDetailPendingMs?: () => number; bootAfterLines?: (cb: () => void, maxMs: number) => void };
@@ -113,7 +114,26 @@ async function main() {
     return;
   }
 
-  bootWin.bootPhase?.("build"); // the bar's second stage follows the lines below
+  mounted = await build(data, app, quick);
+  // Newer data that arrived while the map was still being built goes in now (applyLateUpdate).
+  if (pendingUpdate) { const d = pendingUpdate; pendingUpdate = null; applyLateUpdate(undefined, d); }
+}
+
+/** What one build of the map leaves behind: its element, what it hooked onto the page, and its graph. */
+interface Mounted {
+  app: HTMLElement;
+  scope: Scope;
+  graph: ReturnType<typeof createGraph>;
+}
+let mounted: Mounted | null = null;
+let pendingUpdate: DataFile | null = null;
+
+/**
+ * Build the map into `app` from `data`. `quick` skips the loading screen's counting lines; `soft` is a rebuild with
+ * newer data behind the map that is already showing (no loading screen at all).
+ */
+async function build(data: DataFile, app: HTMLElement, quick: boolean, soft = false): Promise<Mounted> {
+  if (!soft) bootWin.bootPhase?.("build"); // the bar's second stage follows the lines below
   // The loading lines: a warm verb, then a true count from the data (Nathan picked Load 2A, 2026-12-02).
   // The first number in each line counts up on screen (countUp in index.html).
   const n = (verb: string, count: number, label: string) => `${verb} ${count} ${label}\u2026`;
@@ -178,6 +198,10 @@ async function main() {
   // The map's first view uses the 32px copies for groups (graph.ts sharpens them later); coalitions are few and large.
   const logosReady = preloadLogos([...data.coalitions.map((c) => c.logo), ...data.organizations.map((o) => tinyLogo(o.logo))]);
 
+  // Everything below hooks onto the page; the scope records it so a rebuild with newer data can unhook this copy.
+  const scope = new Scope();
+  try {
+  scope.begin();
   let activeTab: TopTab = "map";
 
   const topbar = createTopbar(
@@ -493,8 +517,10 @@ async function main() {
     return cur && (cur as { sector?: string }).sector ? null : cur;
   });
 
+  scope.end();
   // Give the logos a moment so the map doesn't open on empty circles (they keep loading after that anyway).
   await Promise.race([logosReady, new Promise((r) => setTimeout(r, 1500))]);
+  scope.begin();
   if (startTab !== "map" && !(startTab === "topics" && largePrint())) setTab(startTab, false);
   // A link like …/?group=mycc opens the map zoomed in on that group, with its details open (Nov 19: the Group 1
   // outreach emails link "<group> is already on the map" here for groups with 3 or more items).
@@ -516,14 +542,23 @@ async function main() {
       graphApi?.setSelectedNode(null);
     }
   });
+  scope.end();
+  return { app, scope, graph: graphApi! };
+  } catch (err) {
+    scope.dispose();
+    throw err;
+  }
 }
 
 /** Live data from the Google Sheet when configured, else the committed snapshot. */
 let lastErrBg: unknown = null;
 /**
  * The live sheet had something newer than what is shown, but arrived after the map was up (Oct 27: no more "The map
- * has new updates · Show them" note). If nobody has touched the page yet, reload quietly (the small quick-start card,
- * from the copy just saved); otherwise the newer data is already saved and shows on the next visit or reload.
+ * has new updates · Show them" note). If nobody has touched the page yet, the map takes it in place (Dec 24, Nathan:
+ * "can you fix the issue where the whole map reloads when it loads the newer map data?"): a second copy is built with
+ * the newer data under the one showing, starting from the same layout, the same page and the same open group, and the
+ * old copy fades out. Only if that fails does the page reload (the small quick-start card, from the copy just saved).
+ * If the page has been touched, the newer data is already saved and shows on the next visit or reload.
  */
 let touched = false;
 for (const ev of ["pointerdown", "keydown", "wheel", "touchstart"]) window.addEventListener(ev, () => { touched = true; }, { once: true, capture: true, passive: true });
@@ -550,10 +585,68 @@ function refreshLine(was: DataFile, now: DataFile): string {
   return REFRESH_FALLBACK;
 }
 function applyLateUpdate(was?: DataFile, now?: DataFile) {
-  if (touched || document.visibilityState !== "visible") return;
+  if (touched || document.visibilityState !== "visible" || !now) return;
+  if (!mounted) { pendingUpdate = now; return; } // still building the first copy: take it in as soon as that is up
+  void swapInPlace(now).catch((err) => {
+    console.warn("Couldn't update the map in place, reloading:", err);
+    reloadForUpdate(was, now);
+  });
+}
+/** The old way (until Dec 24), now only a fallback: reload the page, with the small quick-start card. */
+function reloadForUpdate(was?: DataFile, now?: DataFile) {
   try { sessionStorage.setItem("openthink.quickboot", "1"); } catch { /* ignore */ }
   try { if (was && now) sessionStorage.setItem(REFRESH_KEY, refreshLine(was, now)); } catch { /* ignore */ }
   location.reload();
+}
+let swapping = false;
+/** Build the map again with `data` under the copy showing now, then fade the old copy out. Nothing moves or flashes. */
+async function swapInPlace(data: DataFile) {
+  if (swapping || !mounted) return;
+  swapping = true;
+  const old = mounted;
+  const next = document.createElement("div");
+  next.id = "app"; // the same styles; old.app loses its id once it is gone
+  // The old copy stays on top, exactly where it is, until the new one is ready; clicks already reach the new one.
+  const cover = old.app.style;
+  const was = { position: cover.position, top: cover.top, left: cover.left, zIndex: cover.zIndex, pointerEvents: cover.pointerEvents };
+  Object.assign(cover, { position: "fixed", top: "0", left: "0", zIndex: "1", pointerEvents: "none" });
+  next.style.position = "relative";
+  next.style.zIndex = "0";
+  old.app.after(next);
+  let fresh: Mounted;
+  try {
+    fresh = await build(data, next, true, true);
+  } catch (err) {
+    next.remove();
+    Object.assign(cover, was);
+    swapping = false;
+    throw err;
+  }
+  mounted = fresh;
+  // Let the new copy settle behind the old one (an opened group zooms in over about half a second), unless the
+  // visitor starts using the map: then show the new copy straight away.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("low-power");
+  await new Promise<void>((resolve) => {
+    const evs = ["pointerdown", "keydown", "wheel", "touchstart"];
+    const done = () => { clearTimeout(t); evs.forEach((e) => window.removeEventListener(e, done, true)); resolve(); };
+    const t = setTimeout(done, 700);
+    evs.forEach((e) => window.addEventListener(e, done, { capture: true, passive: true }));
+  });
+  // Every group where it sits in the old copy, at the same zoom, so only what is new changes as the old copy fades.
+  try { fresh.graph.adoptLayout(old.graph.layout()); } catch { /* keep the new copy's own layout */ }
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const finish = () => {
+    old.graph.dispose();
+    old.scope.dispose();
+    old.app.remove();
+    next.style.position = "";
+    next.style.zIndex = "";
+    swapping = false;
+  };
+  if (reduce || touched || !old.app.animate) { finish(); return; }
+  const fade = old.app.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: "ease-out", fill: "forwards" });
+  fade.onfinish = finish;
+  fade.oncancel = finish;
 }
 
 async function loadData(map: MapDef = currentMap): Promise<DataFile> {
