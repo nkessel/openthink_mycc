@@ -2,6 +2,7 @@ import { accessibilityButton } from "./display";
 import { h } from "./dom";
 import { accountButton } from "./auth";
 import { currentMap, MAPS, switchMap, type MapId } from "./maps";
+import { trackDispose } from "./remount";
 
 /** The heading over About, Contact us and Accessibility in the folded menu (Dec 6: Nathan asked for a suggestion). */
 const INFO_HEAD = "Help & about";
@@ -107,6 +108,8 @@ export function createTopbar(
   const hintSeen = () => { try { return localStorage.getItem(HINT_KEY) === "1"; } catch { return true; } };
   if (!hintSeen()) {
     let tries = 0;
+    let shown: HTMLElement | null = null;
+    trackDispose(() => shown?.remove()); // this copy of the map was replaced by one with newer data (src/remount.ts)
     const wait = window.setInterval(() => {
       const boot = document.getElementById("boot");
       const ready = !boot || boot.classList.contains("done");
@@ -135,6 +138,7 @@ export function createTopbar(
       ok.addEventListener("click", (e) => { e.stopPropagation(); dropHint(); });
       window.addEventListener("resize", place);
       document.body.appendChild(tip);
+      shown = tip;
       menuBtn.classList.add("hinting");
       place();
     }, 500);
