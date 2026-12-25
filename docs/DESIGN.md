@@ -10,6 +10,12 @@ Built on branch `acct1/details-picks` from the Dec 6 picks below, waiting on Nat
 - Where 1A + Statewide 1C: a group's place sits on its own line under its name; a group with one specific place (one town, neighborhood or campus, or an exact address) gets "Show on geographic map" at the end of that line, and the separate "Locate on geographic map" button is gone from a group's header. Statewide groups show a tiny Massachusetts outline with "All of Massachusetts".
 - Labels 2B, 3B, 4C: overlapping names give way to the bigger group (coalitions first); on phones names are two lines of about 14 letters with "…", growing back to the full name where it fits; on phones groups push each other a little further apart (about half of Labels 4B's spread).
 
+## 2026-12-17: New group's thanks once its email is confirmed (Confirm 2)
+
+> "Thanks for updating the map! A member of our team reviews each new group before it goes on the map. We'll send you an email when [group] has been approved."
+
+Built Dec 25 in the sheet script (SignIn.gs `submitAs_`): a new group that confirms its email and waits in Needs Review now sees this, with its name in place of [group]. It shows once the sheet script is pasted and deployed as a new version.
+
 ## 2026-12-22: Loading bar
 
 > "the load bar should be less jumpy"

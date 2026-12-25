@@ -1343,6 +1343,8 @@ console.log("second round trip (org-owned items, locations, links) OK");
   const tok = /\?login=([0-9a-f]{32})/.exec(m.body)[1];
   const li = post({ action: "login", token: tok });
   assert.ok(li.ok); assert.equal(li.email, "new-group@example.com"); assert.equal(li.result.status, "review");
+  // Confirm 2 (Dec 17): the new-group thanks, with the group's name
+  assert.equal(li.result.message, "Thanks for updating the map! A member of our team reviews each new group before it goes on the map. We'll send you an email when Brand New Climate Group <a href=x>click</a> has been approved.");
   const held = review().slice(-1)[0];
   assert.match(held.reason, /^NEW ORG — new organizations are approved by the core team/);
   assert.equal(held.email, "new-group@example.com", "held with the confirmed email, never NO EMAIL");
