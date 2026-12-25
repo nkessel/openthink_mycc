@@ -305,6 +305,11 @@ function submitAs_(email, kind, a, via) {
     VIA_ = '';
   }
   if (!queued) return { status: 'live', message: 'Saved. It shows on the map within a few minutes (reload the page to see it).' };
+  // Confirm 2 (Nathan, Dec 17): what a new group sees once its email is confirmed and it waits for the team.
+  if (kind === 'org' && a[Q.whichOrg] === NEW_ORG) {
+    var groupName = String(str_(a[Q.orgName]) || '').replace(/\s+/g, ' ').slice(0, 120) || 'your group';
+    return { status: 'review', newGroup: true, message: 'Thanks for updating the map! A member of our team reviews each new group before it goes on the map. We\'ll send you an email when ' + groupName + ' has been approved.' };
+  }
   if (/^UNAUTHORIZED/.test(queued)) {
     return { status: 'review', notOnFile: true, message: 'This email isn\'t registered with a point person for this group. Your changes were sent to the map team to review.' };
   }
