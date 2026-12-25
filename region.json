@@ -1,0 +1,29 @@
+{
+  "title": "MA Climate Organization Map",
+  "short": "MA Climate Map",
+  "stateName": "Massachusetts",
+  "stateCode": "MA",
+  "timeZone": "America/New_York",
+  "bounds": {
+    "south": 41.14,
+    "west": -73.61,
+    "north": 42.99,
+    "east": -69.83
+  },
+  "center": {
+    "lat": 42.3601,
+    "lng": -71.0589
+  },
+  "town": "Boston",
+  "exampleTowns": "Boston, statewide",
+  "exampleOrgs": [
+    "Sunrise Movement — monthly",
+    "Sierra Club — a few times a year"
+  ],
+  "googleClientId": "838855407809-pk1fssg60u3bjgsi3m5el1ojojmm01ai.apps.googleusercontent.com",
+  "dataUrl": "https://script.google.com/macros/s/AKfycbwj2109KXf2Ndv-0ZCHp0a6MH3aVSejxkqofBOfOFHRSvMi61DXjkeIe25OlsHNbs5S/exec",
+  "hasLandAcknowledgement": true,
+  "repo": "",
+  "branch": "",
+  "scriptHash": "129f63e078c6"
+}

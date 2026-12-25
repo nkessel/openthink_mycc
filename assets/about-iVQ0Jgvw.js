@@ -1,0 +1,1 @@
+import"./data.config-CtllL-5o.js";import{b as e}from"./topbar-DHuzteMw.js";const t=document.getElementById("site-top");t&&e(t,{onTabChange:o=>{location.href=o==="map"?"./":`./#${o}`},onHome:()=>{location.href="./"}},"about");

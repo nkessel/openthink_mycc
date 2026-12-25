@@ -1,0 +1,144 @@
+{
+ "generated_at": "2026-12-15T22:48:58.299Z",
+ "sector": "immigrant-rights",
+ "source": "Social justice sheet (nightly backup)",
+ "coalitions": [
+  {
+   "id": "sector_immigrant_rights",
+   "name": "Immigrant rights",
+   "abbrev": "Immigrant rights",
+   "description": "Groups and actions in Massachusetts standing with immigrant neighbors. This is a sector on the map, not a coalition.",
+   "focus_tags": [
+    "immigrant_rights"
+   ],
+   "geographic_scope": "Western Massachusetts",
+   "color": "#0e7490",
+   "lat": 42.45,
+   "lng": -72.6,
+   "member_ids": [
+    "jewish_activists_for_immigration_justice",
+    "luce_franklin_county"
+   ],
+   "member_count": 2,
+   "projects": [],
+   "events": [],
+   "actions": [
+    {
+     "id": "imm_a_milkweed",
+     "kind": "action",
+     "name": "Operation Milkweed: give directly to families facing ICE enforcement",
+     "skills_needed": [],
+     "deadline": null,
+     "description": "Direct support for Massachusetts families facing ICE enforcement: choose your city and give to families who need help now.",
+     "link": "https://operationmilkweed.org/"
+    },
+    {
+     "id": "imm_a_isc",
+     "kind": "action",
+     "name": "Donate to the Immigrant Solidarity Collective",
+     "skills_needed": [],
+     "deadline": null,
+     "description": "Raises funds to support Western Massachusetts immigrant community members.",
+     "link": "https://secure.anedot.com/arisespringfield/immigrant_solidarity_collective"
+    },
+    {
+     "id": "imm_a_asylum",
+     "kind": "action",
+     "name": "Donate to the Western Massachusetts Asylum Support Network",
+     "skills_needed": [],
+     "deadline": null,
+     "description": "All donations go directly to people seeking asylum.",
+     "link": "https://www.mightycause.com/story/Western-Mass-Asylum-Support"
+    }
+   ],
+   "last_activity": "2026-10-02T12:00:00.000Z"
+  }
+ ],
+ "organizations": [
+  {
+   "id": "jewish_activists_for_immigration_justice",
+   "name": "Jewish Activists for Immigration Justice",
+   "type": "unknown",
+   "geographic_focus": "Western Massachusetts",
+   "description": "Jewish activists in Western Massachusetts standing with their immigrant neighbors.",
+   "coalition_ids": [
+    "sector_immigrant_rights"
+   ],
+   "lat": 42.3732,
+   "lng": -72.5199,
+   "last_activity": "2026-10-02T12:00:00.000Z",
+   "abbrev": "JAIJ",
+   "profile": {
+    "geo_precision": "approx"
+   },
+   "events": [
+    {
+     "id": "imm_jaij_e1",
+     "name": "Casting Away Fear, Building Shelter for All",
+     "date": "2026-10-04T09:30:00",
+     "location": "Groff Park, Amherst, MA",
+     "end": "2026-10-04T11:30:00",
+     "description": "An afternoon of reflection and spiritual renewal focused on standing with immigrant neighbors: singing, then a short walk to the Mill River for a Tashlich ceremony. Light refreshments; bring something to share if you like.",
+     "host_org_id": "jewish_activists_for_immigration_justice",
+     "rsvp_link": "https://docs.google.com/forms/d/e/1FAIpQLSflvOyOfDgq-sB2ESBaFglOARHgJQTsBJpCHPsme0CtmztslA/viewform",
+     "lat": 42.3732,
+     "lng": -72.5199
+    }
+   ]
+  },
+  {
+   "id": "luce_franklin_county",
+   "name": "LUCE (Franklin County hub)",
+   "type": "unknown",
+   "geographic_focus": "Franklin County",
+   "description": "Franklin County hub of LUCE, which runs an ICE hotline staffed by volunteers who send verifiers to document reported ICE activity.",
+   "coalition_ids": [
+    "sector_immigrant_rights"
+   ],
+   "lat": 42.5876,
+   "lng": -72.5995,
+   "last_activity": "2026-10-02T12:00:00.000Z",
+   "abbrev": "LUCE",
+   "website": "https://www.lucemass.org/",
+   "profile": {
+    "geo_precision": "approx"
+   },
+   "events": [
+    {
+     "id": "imm_luce_e1",
+     "name": "Stone Soup Solidarity Workshop Series",
+     "date": "2026-10-06T14:00:00",
+     "location": "Stone Soup Cafe, 399 Main St, Greenfield, MA",
+     "end": "2026-10-06T16:00:00",
+     "description": "The Franklin County LUCE hub's workshop series, a good way for new people to get involved. Dinner and childcare provided.",
+     "host_org_id": "luce_franklin_county",
+     "rsvp_link": "https://docs.google.com/forms/d/e/1FAIpQLSc-SIfildJlNl2326yMeY-xhXg-qCgvI5weOYRDA4HfH5rVuQ/viewform",
+     "lat": 42.5876,
+     "lng": -72.5995
+    }
+   ],
+   "actions": [
+    {
+     "id": "imm_luce_a1",
+     "kind": "action",
+     "name": "Donate to the LUCE ICE hotline",
+     "skills_needed": [],
+     "deadline": null,
+     "description": "Supports the volunteer-staffed hotline that verifies and documents reported ICE activity.",
+     "link": "https://www.lucemass.org/",
+     "host_org_id": "luce_franklin_county"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "sector_immigrant_rights",
+   "target": "jewish_activists_for_immigration_justice"
+  },
+  {
+   "source": "sector_immigrant_rights",
+   "target": "luce_franklin_county"
+  }
+ ]
+}
