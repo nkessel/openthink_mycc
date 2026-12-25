@@ -35,9 +35,10 @@ section.dec.on{display:block}
 .why{font-size:14px;color:var(--muted)}
 .why summary{cursor:pointer;color:var(--pick)}
 .frames{display:flex;gap:12px;align-items:flex-start;justify-content:center}
+.frames>div:first-child{flex:none}
 .ph,.dk{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#000;flex:none}
 .ph{width:195px;height:422px}
-.dk{width:min(100%,320px);aspect-ratio:1280/800}
+.dk{width:100%;aspect-ratio:1280/800}
 .ph iframe{width:390px;height:844px;transform:scale(.5);transform-origin:0 0;border:0}
 .dk iframe{width:1280px;height:800px;transform-origin:0 0;border:0}
 .lbl{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
