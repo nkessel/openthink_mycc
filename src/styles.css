@@ -3704,3 +3704,11 @@ html, body { overflow-x: clip; max-width: 100%; }
   .fab { width: auto; height: 40px; padding: 0 14px 0 11px; font-size: 14px; gap: 6px; }
   .fab .fab-plus { font-size: 19px; }
 }
+/* Dec 15 (Nathan picked Track 4A): the two-week note that the map now counts visits and clicks (usage.ts). */
+.usage-note { position: fixed; left: 50%; top: calc(var(--topbar-h, 56px) + 10px); translate: -50% 0; z-index: 2000; width: min(340px, calc(100vw - 24px)); box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #16161f; border: 1px solid rgba(103, 232, 249, 0.35); color: #e5e7eb; font-size: 14px; line-height: 1.4; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); display: flex; align-items: flex-end; gap: 12px; animation: usage-note-in 0.3s ease-out; transition: opacity 0.25s, transform 0.25s; }
+.usage-note p { margin: 0; flex: 1; }
+.usage-note a { color: #67e8f9; }
+.usage-note-ok { flex: none; min-height: 40px; min-width: 52px; padding: 0 14px; border: 0; border-radius: 999px; background: #67e8f9; color: #0b0b12; font: inherit; font-weight: 600; cursor: pointer; }
+.usage-note.leaving { opacity: 0; transform: translateY(-8px); }
+@keyframes usage-note-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .usage-note { animation: none; transition: none; } }

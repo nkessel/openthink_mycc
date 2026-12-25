@@ -34,6 +34,7 @@ import { rollRecurringForward } from "./recurrence";
 import { parseEventDate } from "./util";
 import { attachSectors, createSectorSection } from "./sectors";
 import { attachMoney, createMoneySection } from "./money";
+import { count as countUse, showUsageNote } from "./usage";
 import { Scope } from "./remount";
 
 // The splash in index.html shows a progress bar; these tell it how far along we really are.
@@ -55,6 +56,7 @@ function hideBoot() {
   const go = () => {
     el.classList.add("done");
     setTimeout(() => el.remove(), 600);
+    setTimeout(showUsageNote, 1200);
   };
   // Someone pressed "Keep this screen open": wait for their "Open the map".
   if (bootWin.bootHeld) {
@@ -478,7 +480,10 @@ async function build(data: DataFile, app: HTMLElement, quick: boolean, soft = fa
     if (t !== activeTab) setTab(t, false);
   });
 
+  // Dec 15: which pages people open (usage.ts). Names as the top bar shows them.
+  const PAGE_NAME: Record<TopTab, string> = { map: "Network map", geo: "Geographic map", orgs: "Organizations", events: "Events", projects: "Projects", actions: "Actions", topics: "Topics" };
   function setTab(tab: TopTab, remember = true) {
+    if (tab !== activeTab) countUse("Open page", { page: PAGE_NAME[tab] ?? tab });
     if (remember && tab !== activeTab) {
       try { history.pushState({ tab }, "", urlFor(tab)); } catch { /* ignore */ }
     }
@@ -522,6 +527,7 @@ async function build(data: DataFile, app: HTMLElement, quick: boolean, soft = fa
   await Promise.race([logosReady, new Promise((r) => setTimeout(r, 1500))]);
   scope.begin();
   if (startTab !== "map" && !(startTab === "topics" && largePrint())) setTab(startTab, false);
+  else countUse("Open page", { page: PAGE_NAME[activeTab] ?? activeTab });
   // A link like …/?group=mycc opens the map zoomed in on that group, with its details open (Nov 19: the Group 1
   // outreach emails link "<group> is already on the map" here for groups with 3 or more items).
   const startGroup = new URLSearchParams(location.search).get("group");

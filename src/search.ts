@@ -4,6 +4,7 @@ import { currentMap } from "./maps";
 import type { DataFile } from "./types";
 import { allActions, allEvents, allProjects } from "./owners";
 import { sectorById } from "./sectors";
+import { count as countUse } from "./usage";
 
 /** "Palestinian rights · " in front of a sector layer's results, so they read as part of that layer. */
 const sec = (x: { sector?: string }) => { const s = sectorById(x.sector); return s ? `${s.label} · ` : ""; };
@@ -122,6 +123,15 @@ export function createNodeSearch(
   let active = 0;
   let seq = 0;
   let timer: number | undefined;
+  // Dec 15: count a search once the person stops typing, and whether it found anything (never the words).
+  let countTimer: number | undefined;
+  let lastCounted = "";
+  const countSearch = () => {
+    const q = input.value.trim().toLowerCase();
+    if (q.length < 2 || q === lastCounted) return;
+    lastCounted = q;
+    countUse("Search", { found: results.length > 0 });
+  };
 
   const close = () => {
     list.replaceChildren();
@@ -134,6 +144,8 @@ export function createNodeSearch(
     seq++;
     window.clearTimeout(timer);
     close();
+    window.clearTimeout(countTimer);
+    countUse("Search pick", { kind: item.kind });
     onPick(item.id, item);
   };
   const render = () => {
@@ -175,6 +187,8 @@ export function createNodeSearch(
   input.addEventListener("input", () => {
     window.clearTimeout(timer);
     timer = window.setTimeout(update, opts.extra ? 250 : 0);
+    window.clearTimeout(countTimer);
+    countTimer = window.setTimeout(countSearch, 1500);
   });
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") { active = Math.min(active + 1, results.length - 1); render(); e.preventDefault(); }

@@ -8,6 +8,7 @@ import { liveEntry, prefill } from "./prefill";
 import { openQuickForm } from "./quickform";
 import { openFeedback } from "./feedbackbtn";
 import type { Action, CoalitionEvent, Project } from "./types";
+import { count as countUse } from "./usage";
 
 export type FormKind = "org" | "event" | "project" | "action" | "feedback";
 export type EditKind = Exclude<FormKind, "feedback">;
@@ -110,7 +111,7 @@ export function createFab(parent: HTMLElement, getContext: () => GraphNode | nul
   const setOpen = (open: boolean) => {
     wrap.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
-    if (open) render();
+    if (open) { render(); countUse("+ button"); }
   };
 
   function item(kind: FormKind, label: string, hint: string): HTMLElement {

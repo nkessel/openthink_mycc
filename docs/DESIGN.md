@@ -19,6 +19,11 @@ The loading bar now glides toward where loading really is and never steps back. 
 XR Boston asked through the map's chat whether events should be upcoming only, because the event form didn't say. Nathan: "Yes let's make it say "add upcoming events" no need to explain about past events".
 
 Live: under "Add an event" the map's form says "Add upcoming events", with nothing about past events. Editing an event and "copy as a new event" keep their own lines.
+## 2026-12-15: Counting visits and clicks (Umami)
+
+Nathan asked: "let's set up better tracking so we know more about how the site is being used to give us UX improvement insights". On the Track review page he picked Track 1A (Umami Cloud, free, no cookies), 2A (count the main steps), 3A (no recordings of clicks or mouse movement) and 4A (a note on the map plus the updated privacy policy). On 4A: "4A seems like too much communication based on all the emails sent recently", so no email goes out about it. Then: "ok lets get set up with it".
+
+Built: page views and these steps are counted: Open page, Open group, Open item, + button, Form opened, Form sent, Sign in opened, Sign in started, Signed in, Chat opened, Search (only whether it found something, never the words) and Search pick. Only the live site counts. Login links, group tokens and the confirm page are never sent. A small note under the top bar says so until Jan 5, once per visitor, with an OK button and a link to the privacy policy.
 
 ## 2026-12-06: Opening a group zooms in on its items
 
