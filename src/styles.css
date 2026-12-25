@@ -437,6 +437,7 @@ a.tab { display: inline-flex; align-items: center; text-decoration: none; } /* A
 .tooltip .stat.k-action .val, .tooltip .stat.k-action .type-icon { color: var(--k-action); }
 .tooltip .stat.k-volunteer .val, .tooltip .stat.k-volunteer .type-icon { color: var(--k-volunteer); }
 .tooltip .stat .lbl .type-icon { vertical-align: -2px; }
+.tooltip .stats.three { grid-template-columns: repeat(3, 1fr); }
 .tooltip .footer {
   margin-top: 8px;
   font-size: 10px;

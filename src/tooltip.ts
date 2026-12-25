@@ -127,7 +127,7 @@ export function createTooltip(): Tooltip {
         ...(desc ? [h("div", { class: "desc" }, desc)] : []),
         h(
           "div",
-          { class: "stats" },
+          { class: roles ? "stats" : "stats three" }, // three counts sit in one row; four make two rows of two
           ...(roles ? [kindStat(roles, roles === 1 ? "Volunteer role" : "Volunteer roles", "volunteer")] : []),
           ...activityStats(node),
         ),

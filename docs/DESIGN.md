@@ -2,6 +2,14 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-25: Hover, Where, Statewide and Labels picks built (not live yet)
+
+Built on branch `acct1/details-picks` from the Dec 6 picks below, waiting on Nathan's OK to merge:
+
+- Hover 1A + 3B: the hover card shows the group's description (two lines), each count in its item type's colour with its icon, "Last updated" as a quiet line at the bottom, and volunteer roles where the Coalitions count was (left out when there are none). Volunteer roles are now counted apart from actions on the hover card.
+- Where 1A + Statewide 1C: a group's place sits on its own line under its name; a group with one specific place (one town, neighborhood or campus, or an exact address) gets "Show on geographic map" at the end of that line, and the separate "Locate on geographic map" button is gone from a group's header. Statewide groups show a tiny Massachusetts outline with "All of Massachusetts".
+- Labels 2B, 3B, 4C: overlapping names give way to the bigger group (coalitions first); on phones names are two lines of about 14 letters with "…", growing back to the full name where it fits; phones spread groups about 28% further apart.
+
 ## 2026-12-22: Loading bar
 
 > "the load bar should be less jumpy"
