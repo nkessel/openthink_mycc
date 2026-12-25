@@ -356,7 +356,7 @@ export function createGraph(
     .on("end", () => { if (!oneFingerZoom) zoomEnded(); });
   /** True during a double-tap-and-drag zoom, which reports an "end" on every move: the after-zoom work waits for the real end. */
   let oneFingerZoom = false;
-  function zoomEnded() { queueDetail(); ensureInView(); if (largePrint()) scheduleNameCull(); sharpenLogos(); }
+  function zoomEnded() { queueDetail(); ensureInView(); if (largePrint()) scheduleNameCull(); scheduleNameFit(); sharpenLogos(); }
 
   let currentZoomScale = 1;
   let currentTransform: d3.ZoomTransform = d3.zoomIdentity;
@@ -419,11 +419,13 @@ export function createGraph(
   let groups: GroupRule[] = [];
 
   // Helpers to compute the actual force strengths from normalized 0..1 sliders.
+  /** Labels 4C (Dec 6 pick): on phones groups get a little more room, about half of Labels 4B's spread. */
+  const phoneSpread = () => (window.innerWidth <= 720 ? 1 + (0.6 * 13) / 28 : 1);
   function chargeStrengthFor(n: GraphNode): number {
     // Repel force 0..1 → coalition: -800..-6000, org: -100..-800
-    return n.kind === "coalition"
+    return phoneSpread() * (n.kind === "coalition"
       ? -(200 + settings.coalitionRepel * 7200) // 0.3 = the old default (-2360)
-      : -(100 + settings.repelForce * 700);
+      : -(100 + settings.repelForce * 700));
   }
   function linkDistanceFor(l: GraphLink): number {
     const src =
@@ -468,12 +470,15 @@ export function createGraph(
     // org links: named by both groups twice as thick as one-way ones (and a little more with how often, when known)
     return l.kind === "org" ? settings.linkThickness * (l.oneWay ? 1 : 2) * (0.8 + (l.weight ?? 1) * 0.2) : settings.linkThickness;
   }
-  function activityCounts(n: GraphNode): { projects: number; events: number; actions: number } {
+  function activityCounts(n: GraphNode): { projects: number; events: number; actions: number; roles: number } {
+    const acts = n.kind === "org" ? orgActions(data, n) : n.actions;
+    // Volunteer roles are kept with actions; the hover card counts them on their own (Hover 3B).
+    const roles = acts.filter((a) => a.kind === "role").length;
     return n.kind === "org"
-      ? { projects: orgProjects(data, n).length, events: orgEvents(data, n).length, actions: orgActions(data, n).length }
-      : { projects: n.projects.length, events: n.events.length, actions: n.actions.length };
+      ? { projects: orgProjects(data, n).length, events: orgEvents(data, n).length, actions: acts.length - roles, roles }
+      : { projects: n.projects.length, events: n.events.length, actions: acts.length - roles, roles };
   }
-  const countCache = new Map<string, { projects: number; events: number; actions: number }>();
+  const countCache = new Map<string, { projects: number; events: number; actions: number; roles: number }>();
   function countsOf(n: GraphNode) {
     let c = countCache.get(n.id);
     if (!c) countCache.set(n.id, (c = activityCounts(n)));
@@ -484,7 +489,7 @@ export function createGraph(
     const { weightEvents: we, weightProjects: wp, weightActions: wa } = settings;
     if (!we && !wp && !wa) return 1;
     const c = countsOf(n);
-    const v = we * c.events + wp * c.projects + wa * c.actions;
+    const v = we * c.events + wp * c.projects + wa * (c.actions + c.roles); // roles still count toward size, as before
     return Math.min(2.8, 0.8 + 0.3 * Math.sqrt(v)); // no activity → a bit smaller; the more, the bigger
   }
   function nodeRadiusOf(n: GraphNode): number {
@@ -1151,8 +1156,106 @@ export function createGraph(
     }
     for (const [id, sp] of lpSpans) sp.el.classList.toggle("off", !used.has(id));
   }
-  onDisplayChange(() => { applyTextFade(); applyItemScale(); cullNames(); });
-  window.addEventListener("resize", () => { if (largePrint()) scheduleNameCull(); });
+  onDisplayChange(() => { applyTextFade(); applyItemScale(); cullNames(); scheduleNameFit(); });
+  window.addEventListener("resize", () => { if (largePrint()) scheduleNameCull(); scheduleNameFit(); });
+
+  // ----- Names on the map (Labels 2B and 3B, Dec 6 picks) -----
+  // 2B: where two names would overlap, the bigger group keeps its name (coalitions first); the other shows as you
+  // zoom in. 3B: on phones a name is two short lines of about 14 letters, the rest trimmed with "…", and the full
+  // name comes back once you zoom in enough for it to fit. The opened group and its partners always keep theirs.
+  // Worked out when the map comes to rest (end of a zoom or of the layout), not on every frame.
+  // var, not let: zoomEnded() can run while the map is still being set up, before these lines.
+  // eslint-disable-next-line no-var
+  var fitTimer = 0;
+  // eslint-disable-next-line no-var
+  var nameMode = new Map<string, "full" | "short">();
+  // eslint-disable-next-line no-var
+  var fullSizeCache = new Map<string, { w: number; h: number }>();
+  function scheduleNameFit() {
+    if (fitTimer) return;
+    fitTimer = window.setTimeout(() => { fitTimer = 0; window.requestAnimationFrame(fitNames); }, 120);
+  }
+  function setNameLines(t: SVGTextElement, d: GraphNode, mode: "full" | "short") {
+    if (nameMode.get(d.id) === mode) return;
+    nameMode.set(d.id, mode);
+    const lines = mode === "full" ? wrapLines(d.name, 24) : shortLines(d.name);
+    while (t.firstChild) t.removeChild(t.firstChild);
+    lines.forEach((l, i) => {
+      const ts = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+      ts.setAttribute("x", "0");
+      ts.setAttribute("dy", i ? "1.15em" : "0");
+      ts.textContent = l;
+      t.appendChild(ts);
+    });
+  }
+  /** Labels 3B: two lines of about 14 letters, the second trimmed with "…" if the name runs on. */
+  function shortLines(name: string): string[] {
+    const lines = wrapLines(name, 14);
+    if (lines.length <= 2) return lines;
+    const last = lines[1];
+    return [lines[0], (last.length > 13 ? last.slice(0, 13) : last) + "…"];
+  }
+  type Box = { left: number; right: number; top: number; bottom: number };
+  const hits = (a: Box, b: Box) => a.left < b.right + 2 && a.right > b.left - 2 && a.top < b.bottom + 2 && a.bottom > b.top - 2;
+  function fitNames() {
+    if (largePrint() || !settings.showText) return;
+    const phone = window.innerWidth <= 720;
+    const base = wrap.getBoundingClientRect();
+    if (!base.width) return;
+    type Row = { g: SVGGElement; t: SVGTextElement; d: GraphNode; pri: number; keep: boolean; ring: DOMRect | null; r?: DOMRect };
+    const rows: Row[] = [];
+    nodeSel.each(function (d) {
+      const g = this as SVGGElement;
+      const t = g.querySelector<SVGTextElement>(":scope > text.node-name");
+      if (!t) return;
+      const keep = g.classList.contains("selected") || g.classList.contains("focused") || g.classList.contains("member-ring");
+      // names first set (writes), measured below (reads), so the page lays out once
+      setNameLines(t, d, phone && !keep ? "short" : "full");
+      if (g.style.display === "none") return;
+      rows.push({ g, t, d, keep, ring: null, pri: (keep ? 1e6 : 0) + (d.kind === "coalition" ? 1e5 : 0) + nodeRadiusOf(d) });
+    });
+    const onScreen: Row[] = [];
+    for (const x of rows) {
+      const ring = x.g.querySelector("circle.ring") as SVGCircleElement | null;
+      x.ring = ring ? ring.getBoundingClientRect() : null;
+      if (!x.ring || x.ring.bottom < base.top - 60 || x.ring.top > base.bottom || x.ring.right < base.left - 60 || x.ring.left > base.right + 60) {
+        x.g.classList.remove("name-cull");
+        continue;
+      }
+      x.r = x.t.getBoundingClientRect();
+      onScreen.push(x);
+    }
+    onScreen.sort((a, b) => b.pri - a.pri);
+    // 3B: a short name grows back to the full name once the full name would touch no other bubble or name.
+    if (phone) {
+      for (const x of onScreen) {
+        if (x.keep || !x.r || !x.r.width || wrapLines(x.d.name, 24).join() === shortLines(x.d.name).join()) continue;
+        const fs = getComputedStyle(x.t).fontSize;
+        const key = `${x.d.name}|${fs}|${currentZoomScale.toFixed(3)}`;
+        let sz = fullSizeCache.get(key);
+        if (!sz) {
+          setNameLines(x.t, x.d, "full");
+          const fr = x.t.getBoundingClientRect();
+          setNameLines(x.t, x.d, "short");
+          sz = { w: fr.width, h: fr.height };
+          if (fullSizeCache.size > 2000) fullSizeCache.clear();
+          fullSizeCache.set(key, sz);
+        }
+        const cx = (x.r.left + x.r.right) / 2;
+        const R = { left: cx - sz.w / 2, right: cx + sz.w / 2, top: x.r.top, bottom: x.r.top + sz.h };
+        const blocked = onScreen.some((o) => o !== x && ((o.ring && hits(R, o.ring)) || (o.r && hits(R, o.r))));
+        if (!blocked) { setNameLines(x.t, x.d, "full"); x.r = new DOMRect(R.left, R.top, sz.w, sz.h); }
+      }
+    }
+    // 2B: bigger groups first; a name that would overlap one already placed waits until you zoom in.
+    const placed: Box[] = [];
+    for (const x of onScreen) {
+      const shown = x.r && x.r.width > 0;
+      const hit = !!shown && !x.keep && placed.some((q) => hits(x.r!, q));
+      x.g.classList.toggle("name-cull", hit);
+      if (shown && !hit) placed.push(x.r!);
+    }
+  }
   function refreshSpacing(alpha = 0.5) {
     satCountCache.clear();
     collideForce.radius(collideRadius);
@@ -1486,7 +1589,7 @@ export function createGraph(
   //  - the view is fitted once, then again (smoothly) only if the map ended up noticeably bigger or smaller.
   // The fitting stops as soon as the visitor moves the map themselves.
   const layoutSig = [settings.showBubbles, allNodes.filter((n) => n.sector).length, settings.repelForce, settings.coalitionRepel,
-    settings.centerForce, settings.linkForce, settings.linkDistance, settings.nodeSize].join("|");
+    settings.centerForce, settings.linkForce, settings.linkDistance, settings.nodeSize, phoneSpread().toFixed(2)].join("|");
   let mapHash = 0;
   for (const ch of data.coalitions.map((c) => c.id).sort().join(",")) mapHash = (mapHash * 31 + ch.charCodeAt(0)) | 0;
   const LAYOUT_KEY = `openthink.layout.${location.pathname}.${mapHash}`;
@@ -1545,8 +1648,9 @@ export function createGraph(
   };
   sim.on("end", () => {
     if (largePrint()) scheduleNameCull();
+    scheduleNameFit();
     if (layoutSig === [settings.showBubbles, allNodes.filter((n) => n.sector).length, settings.repelForce, settings.coalitionRepel,
-      settings.centerForce, settings.linkForce, settings.linkDistance, settings.nodeSize].join("|")) saveLayout();
+      settings.centerForce, settings.linkForce, settings.linkDistance, settings.nodeSize, phoneSpread().toFixed(2)].join("|")) saveLayout();
     lastFit();
   });
   // Fallback in case "end" doesn't fire in time (large graphs)
@@ -2007,7 +2111,8 @@ export function createGraph(
   /** A group's full name under it, wrapped onto a few short lines (never cut off). */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function nameLines(t: d3.Selection<SVGTextElement, any, any, any>, name: string) {
-    wrapLines(name, 24).forEach((l, i) => t.append("tspan").attr("x", 0).attr("dy", i ? "1.15em" : 0).text(l));
+    // Labels 3B: phones start with the short name (fitNames brings the full one back where it fits), so nothing jumps.
+    (window.innerWidth <= 720 ? shortLines(name) : wrapLines(name, 24)).forEach((l, i) => t.append("tspan").attr("x", 0).attr("dy", i ? "1.15em" : 0).text(l));
   }
   /** Split text into lines of about `max` characters at word breaks; nothing is cut off. */
   function wrapLines(text: string, max: number): string[] {
@@ -2088,6 +2193,7 @@ export function createGraph(
 
   function enterFocus(id: string) {
     note("open group", { id, k: +currentTransform.k.toFixed(2) });
+    scheduleNameFit();
     parent.classList.add("focus-on"); // shows the "Sizes in this view" panel (controls.ts)
     sharpenLogos(id);
     const n = nodeById.get(id);
@@ -2514,6 +2620,7 @@ export function createGraph(
   }
 
   function exitFocus(fit = true) {
+    scheduleNameFit();
     note("close group", { k: +currentTransform.k.toFixed(2) });
     if (!focusId) return;
     if (!fit) refocusId = focusId;
