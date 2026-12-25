@@ -92,7 +92,7 @@ export default defineConfig({
   plugins: [versionFile(), mapConfig()],
   build: {
     rollupOptions: {
-      input: { main: resolve(__dirname, "index.html"), confirm: resolve(__dirname, "confirm.html"), about: resolve(__dirname, "about.html"), privacy: resolve(__dirname, "privacy.html"), make: resolve(__dirname, "make-your-own.html") },
+      input: { main: resolve(__dirname, "index.html"), confirm: resolve(__dirname, "confirm.html"), about: resolve(__dirname, "about.html"), privacy: resolve(__dirname, "privacy.html"), land: resolve(__dirname, "land.html"), make: resolve(__dirname, "make-your-own.html") },
     },
   },
   server: {

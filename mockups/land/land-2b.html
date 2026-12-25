@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Land acknowledgement &amp; dedication · Massachusetts Climate Organization Map</title>
+    <meta name="description" content="The land acknowledgement and dedication of the Massachusetts Climate Organization Map." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Public+Sans:wght@400;600&display=swap">
+    <!-- Dec 25: the full land acknowledgement and dedication, from the Claude Doc "Land acknowledgment: full text" (unchanged).
+         Same look as privacy.html. The loading screen's shorter text (map.config.ts) links here. -->
+    <style>
+:root{
+  /* Dec 2: the map's palette, dark only, to match the map and About */
+  --bg:#0a0a0f; --surface:#15151c; --ink:#e5e7eb; --muted:#9ca3af; --line:#2a2a36; --accent:#38bdf8;
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.about-top{border-bottom:1px solid var(--line);font-size:.875rem}
+.about-top .wrap{max-width:1040px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:12px}
+.about-top a{color:var(--accent);font-weight:600;text-decoration:none}
+.about-top a:hover{text-decoration:underline}
+.about-top span{color:var(--muted)}
+main{padding-block:clamp(36px,6vw,64px)}
+h1,h2{font-family:var(--f-display);font-weight:700;text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.02em}
+h1+p{color:var(--muted);font-size:.9375rem;margin-top:8px}
+h2{font-size:1.375rem;margin:40px 0 10px}
+p{margin:0 0 12px}
+.land-links{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:.9375rem;color:var(--muted)}
+.land-links strong{color:var(--ink);font-weight:600}
+a{color:var(--accent)}
+footer{border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+footer .wrap{padding-block:28px 40px}
+footer a{color:inherit}
+    
+/* Land 2B: the loading screen's look */
+main{text-align:center}
+main p{font-weight:300;color:#d5dde8;font-size:1.0625rem;line-height:1.7;text-wrap:pretty}
+h1{background:linear-gradient(90deg,#34d399,#38bdf8 34%,#a78bfa 67%,#f87171);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:28px}
+.land-links{border-top:0;color:#9ca3af}
+.about-top .wrap,footer .wrap{justify-content:center;text-align:center}
+</style>
+  </head>
+  <body>
+    <nav class="about-top" aria-label="Site"><div class="wrap"><a href="#">← Back to the map</a><span>Massachusetts Climate Organization Map</span></div></nav>
+    <main class="wrap">
+      <h1>Land acknowledgement &amp; dedication</h1>
+
+      <p>This platform was designed in Natick, Cambridge, and Boston, MA&mdash;on the ancestral homelands of the Massachusett, Nipmuc and Wampanoag peoples.</p>
+      <p>It was built with the help of Claude (AI), which was built on land taken from the Ramaytush Ohlone (San Francisco), Duwamish and Suquamish (Seattle), and Lenape (New York) peoples. It runs on data centers in the stolen homeland of the Pokagon Potawatomi in Indiana, and other places whose names we don't yet know. We honor these first peoples, and the lands and waters they have cared for over countless generations.</p>
+      <p>With respect and gratitude, we receive the many gifts of the Earth along with the great labors of our sisters and brothers across the planet: including minerals in our computer chips mined by slaves, water extracted for cooling data centers, and the electricity generated from coal, gas, wind, and sunlight that powers this platform.</p>
+      <p>We acknowledge the harm woven into this, and commit to its repair, beginning with the return of land to Indigenous peoples and the freedom of enslaved people everywhere.</p>
+      <p>This platform is dedicated to all of our ancestors, all of our future ancestors, and to the welfare and benefit of all life on Earth.</p>
+
+      <p class="land-links"><strong>Whose land are you on?</strong> <a href="https://native-land.ca" target="_blank" rel="noopener noreferrer">Native Land Digital</a><br>
+        <strong>Give back:</strong> <a href="https://www.realrentduwamish.org" target="_blank" rel="noopener noreferrer">Real Rent Duwamish</a>,
+        <a href="https://www.ramaytush.org/donate.html" target="_blank" rel="noopener noreferrer">Association of Ramaytush Ohlone</a>,
+        <a href="https://thelenapecenter.com" target="_blank" rel="noopener noreferrer">Lenape Center</a><br>
+        <strong>Learn more:</strong> <a href="https://www.pokagonband-nsn.gov" target="_blank" rel="noopener noreferrer">Pokagon Band of Potawatomi</a></p>
+    </main>
+    <footer><div class="wrap"><p>Massachusetts Climate Organization Map · <a href="#">About</a> · <a href="#">Privacy</a></p></div></footer>
+  </body>
+</html>

@@ -17,6 +17,7 @@ export default {
 <p>It was made with the help of Claude (AI), which was built on land taken from the Ramaytush Ohlone (San Francisco), Duwamish and Suquamish (Seattle), and Lenape (New York) peoples. It runs on data centers in the stolen homelands of the Pokagon Potawatomi in Indiana and of many other peoples.</p>
 <p>We acknowledge the harm woven into all of this, seen and unseen, and commit to its repair, beginning with the return of land to Indigenous peoples.</p>
 <p>This platform is dedicated to the first peoples of these lands, to all those most harmed by colonial and extractive culture, to all of our ancestors, all of our future ancestors, and to the welfare and benefit of all life on Earth.</p>
+<p class="land-more"><a href="./land">Read the full acknowledgement &rarr;</a></p>
 <p class="land-links"><strong>Whose land are you on?</strong> <a href="https://native-land.ca" target="_blank" rel="noopener noreferrer">Native Land Digital</a><br>
   <strong>Give back:</strong> <a href="https://www.realrentduwamish.org" target="_blank" rel="noopener noreferrer">Real Rent Duwamish</a>,
   <a href="https://www.ramaytush.org/donate.html" target="_blank" rel="noopener noreferrer">Association of Ramaytush Ohlone</a>,
