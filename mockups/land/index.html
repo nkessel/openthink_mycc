@@ -34,8 +34,7 @@ section.dec.on{display:block}
 .badge{background:var(--pick);color:#032016;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
 .why{font-size:14px;color:var(--muted)}
 .why summary{cursor:pointer;color:var(--pick)}
-.frames{display:flex;gap:12px;align-items:flex-start;justify-content:center}
-.frames>div:first-child{flex:none}
+.frames{display:grid;grid-template-columns:195px minmax(0,1fr);gap:12px;align-items:start}
 .ph,.dk{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#000;flex:none}
 .ph{width:195px;height:422px}
 .dk{width:100%;aspect-ratio:1280/800}
@@ -47,7 +46,7 @@ section.dec.on{display:block}
 .reply{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:8px}
 .reply output{display:block;font-size:20px;font-weight:700;margin:6px 0 10px}
 .note{font-size:13px;color:var(--muted)}
-@media(max-width:600px){.frames{flex-direction:column;align-items:center}.dk{width:100%}}
+@media(max-width:600px){.frames{grid-template-columns:1fr;justify-items:center}.frames>div{width:100%;display:grid;justify-items:center}}
 @media(prefers-reduced-motion:no-preference){.opt{transition:border-color .2s}}
 </style>
 </head>
@@ -140,7 +139,7 @@ section.dec.on{display:block}
   let cur = 0;
   function frames(el, src){
     el.innerHTML = '<div><div class="ph"><iframe loading="lazy" title="Phone, 390 wide" src="'+src+'"></iframe></div><div class="lbl">Phone</div></div>'+
-      '<div style="flex:1 1 auto;min-width:0"><div class="dk"><iframe loading="lazy" title="Desktop, 1280 wide" src="'+src+'"></iframe></div><div class="lbl">Desktop</div></div>';
+      '<div><div class="dk"><iframe loading="lazy" title="Desktop, 1280 wide" src="'+src+'"></iframe></div><div class="lbl">Desktop</div></div>';
   }
   document.querySelectorAll(".frames").forEach(f=>frames(f,f.dataset.src));
   function fit(){ document.querySelectorAll(".dk").forEach(d=>{const i=d.querySelector("iframe"); i.style.transform="scale("+(d.clientWidth/1280)+")";}); }
