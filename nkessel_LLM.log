@@ -1044,4 +1044,6 @@ Source: all open items from the Running doc + Turibius's 2026-10-11-MACOM-Feedba
 
 2026-12-25 Claude (Account 1): Confirm 2 (Nathan, Dec 17) built: a new group confirmed and waiting in Needs Review gets his thanks text with its name (SignIn.gs submitAs_), with a test. Needs a sheet script paste + new version to show.
 
+2026-12-27 Claude (Account 1): Verified items with no web link stay on the map (src/sourcecheck.ts). The source check dropped every event, project and action without a link, even ones a group verified itself, so LORAX's verified "Sustainability and Healthcare Conference" (completed, no link) never showed: not around the group with "Show past…" on, and not under Past in its details. Verified items now skip the link rule; the remove list and unverified items are unchanged. Why: Nathan asked for the bug fix (Dec 27).
+
 2026-12-25 Claude (Account 1): Dec 6 Details/Labels picks built on acct1/details-picks: Hover 1A+3B (tooltip.ts), Where 1A + Statewide 1C (drawer.ts placeLine, stateoutline.ts), Labels 2B/3B/4C (graph.ts fitNames, phoneSpread). Checked in Chromium at 1440x900 and 500x900 from a preview build. Repeat 1B+1C, Updated 1C, Event 1B, Itemview 1B+2B not built: their mockups (Details, Itemview) weren't found on this account.
