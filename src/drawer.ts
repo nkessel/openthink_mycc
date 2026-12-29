@@ -21,6 +21,7 @@ import { moneyDetails } from "./money";
 import { orgProjects, orgEvents, orgActions } from "./owners";
 import { isPastAction, isPastEvent, isPastProject } from "./past";
 import { typeIcon } from "./icons";
+import { STATE_OUTLINE } from "./stateoutline";
 import { suggestionsFor } from "./suggestions";
 import { topicsUrl, topicListInfo, onTopicListChange, topicList } from "./topiclist";
 import { withLiveTags } from "./topiclive";
@@ -80,7 +81,7 @@ export function createDrawer(
   const coalitionsById = new Map(data.coalitions.map((c) => [c.id, c]));
 
   /** The pane never moves a map by itself; these buttons do, when you ask. */
-  function locateRow(node: GraphNode, item?: { kind: ItemKind; item: CoalitionEvent | Project | Action }): HTMLElement | null {
+  function locateRow(node: GraphNode, item?: { kind: ItemKind; item: CoalitionEvent | Project | Action }, groupHead = false): HTMLElement | null {
     if (!cb.onLocate) return null;
     const row = h("div", { class: "locate-row" });
     const b = (label: string, where: "map" | "geo") => {
@@ -91,8 +92,51 @@ export function createDrawer(
     // no button for the map you're already looking at
     const here = cb.currentView?.();
     if (here !== "map") b("Locate on strategy map", "map");
-    if (here !== "geo" && (cb.canLocateGeo?.(node, item?.item) ?? true)) b("Locate on geographic map", "geo");
+    // Where 1A (Dec 6): a group's own place line carries "Show on geographic map", so its head has no second button.
+    if (!groupHead && here !== "geo" && (cb.canLocateGeo?.(node, item?.item) ?? true)) b("Locate on geographic map", "geo");
     return row.childElementCount ? row : null;
+  }
+
+  /**
+   * Where 1A + Statewide 1C (Dec 6): the group's place on its own line under the name. Only a group with one specific
+   * place (one town, one Boston neighborhood, one campus, or an address) gets a small "Show on geographic map" link at
+   * the end; regional, statewide and national groups get none. Statewide groups show a tiny state outline instead.
+   */
+  function placeLine(o: Organization): HTMLElement | null {
+    const where = (o.geographic_focus || "").trim();
+    const line = h("div", { class: "place-line" });
+    const state = REGION.stateName || "";
+    const statewide = /^statewide\b/i.test(where) || (!!state && new RegExp(`^${state}(\\s*\\(.*\\))?$`, "i").test(where));
+    if (statewide) {
+      const shape = STATE_OUTLINE[REGION.stateCode];
+      if (shape) {
+        const NS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("viewBox", `0 0 ${shape.w} ${shape.h}`);
+        svg.setAttribute("class", "state-outline");
+        svg.setAttribute("aria-hidden", "true");
+        const path = document.createElementNS(NS, "path");
+        path.setAttribute("d", shape.d);
+        svg.appendChild(path);
+        line.appendChild(svg);
+      }
+      line.appendChild(h("span", {}, state ? `All of ${state}` : where));
+      return line;
+    }
+    if (!where) return null;
+    line.appendChild(h("span", {}, where));
+    const specific = o.profile?.geo_precision === "exact" || onePlace(where);
+    if (specific && cb.onLocate && cb.currentView?.() !== "geo" && (cb.canLocateGeo?.(o as GraphNode) ?? false)) {
+      const a = h("button", { type: "button", class: "place-geo" }, "Show on geographic map");
+      a.addEventListener("click", () => cb.onLocate!("geo", o as GraphNode));
+      line.appendChild(a);
+    }
+    return line;
+  }
+  /** One town, one Boston neighborhood or one campus: no list, no region, nothing wider than a town. */
+  function onePlace(where: string): boolean {
+    if (!where || /[,/;]|\band\b|&/i.test(where)) return false;
+    return !/\b(greater|county|counties|valley|shore|coast|cape|region|regional|area|watershed|corridor|vineyard|island|islands|north|south|east|west|western|eastern|central|new england|northeast|national|statewide|massachusetts|state)\b/i.test(where);
   }
 
   function renderHead(node: GraphNode): HTMLElement {
@@ -144,9 +188,9 @@ export function createDrawer(
       const badge = o.logo
         ? h("div", { class: "badge logo" }, h("img", { src: o.logo, alt: "" }))
         : h("div", { class: "badge", style: "background:#3a3a4a;color:#e5e7eb" }, initials(o.name));
-      const sub = [o.abbrev, shownType(o.type), o.geographic_focus].filter(Boolean).join(" · ");
+      const sub = [o.abbrev, shownType(o.type)].filter(Boolean).join(" · ");
       head.appendChild(
-        h("div", { class: "title-row" }, badge, h("div", {}, h("h2", {}, o.name), h("div", { class: "sub" }, sub))),
+        h("div", { class: "title-row" }, badge, h("div", {}, h("h2", {}, o.name), sub ? h("div", { class: "sub" }, sub) : null, placeLine(o))),
       );
       head.appendChild(
         o.description
@@ -740,7 +784,7 @@ export function createDrawer(
       if (c.classList?.contains("close") || c.classList?.contains("title-row")) head.appendChild(c);
       else summary.appendChild(c);
     }
-    const loc = locateRow(currentNode);
+    const loc = locateRow(currentNode, undefined, true);
     if (loc) head.appendChild(loc);
     el.appendChild(head);
     el.appendChild(renderTabs(currentNode));
