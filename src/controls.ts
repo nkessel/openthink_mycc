@@ -2,6 +2,8 @@ import type { GraphNode, OrgNode, CoalitionNode } from "./types";
 import type { GraphSettings, GroupRule } from "./graph";
 import { DEFAULT_GRAPH_SETTINGS } from "./graph";
 import { showPast, setShowPast } from "./past";
+import { showUnverified, setShowUnverified } from "./unverified";
+import { currentMap } from "./maps";
 import { h, clear } from "./dom";
 import { typeLabel, typeList } from "./util";
 
@@ -255,9 +257,18 @@ export function createControls(
   pastRow.classList.add("sub-row");
   pastRow.title = "Finished projects, events that have happened and actions whose deadline has passed. Each group's details always list them under Past.";
 
-  // These two switches open the "Events, projects & actions" section (Oct 29), above which kinds to show.
+  // Unverified items (Dec 21): hidden by default like past ones, with the same kind of switch right under it.
+  const unverifiedRow = currentMap.verifiedOnly
+    ? makeToggle("Show unverified events, projects and actions", showUnverified(), (v) => setShowUnverified(v))
+    : null;
+  if (unverifiedRow) {
+    unverifiedRow.classList.add("sub-row");
+    unverifiedRow.title = "Items a group hasn't confirmed yet. Groups confirm them on their review page, and then they show by themselves.";
+  }
+
+  // These switches open the "Events, projects & actions" section (Oct 29), above which kinds to show.
   const { section: sizeSection, body: sizeBody } = makeSection("Events, projects & actions");
-  sizeBody.append(showRow, pastRow);
+  sizeBody.append(showRow, pastRow, ...(unverifiedRow ? [unverifiedRow] : []));
 
   // 2. Which kinds to show (the legend's Show / Hide buttons drive the same switches).
   const kindBox = h("div", { class: "kind-toggles" });
@@ -296,6 +307,7 @@ export function createControls(
     masterSwitch.classList.toggle("on", itemsOn);
     showSwitch.classList.toggle("on", previewsOn);
     pastRow.hidden = !previewsOn;
+    if (unverifiedRow) unverifiedRow.hidden = !previewsOn;
     kindBox.classList.toggle("disabled", !previewsOn);
     kindBox.querySelectorAll("button").forEach((i) => ((i as HTMLButtonElement).disabled = !previewsOn));
     window.dispatchEvent(new CustomEvent("openthink:previewsshown", { detail: { on: previewsOn } }));
