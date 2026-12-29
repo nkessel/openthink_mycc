@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Confirm: the confirm-email page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0a0a0f}
+a{color:#34d399}a:hover{color:#6ee7b7}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:700px){.opts{grid-template-columns:minmax(0,1fr)}}
+.busy{animation:busy 1.4s linear infinite}
+@keyframes busy{from{background-position:0 0}to{background-position:-200% 0}}
+.spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.busy,.spin,.pop{animation:none}}
+</style>
+</helmet>
+<div style="background: #0a0a0f; color: #e5e7eb; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 16px; line-height: 1.5; padding: 40px 20px 80px; min-height: 100vh; box-sizing: border-box">
+<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+
+<header style="display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; color: #a1a8b3; letter-spacing: .06em; text-transform: uppercase">Mockup · Confirm</div>
+<h1 style="margin: 0; font-size: 34px; line-height: 1.2">The page people see after they tap the confirm-email link</h1>
+<p style="margin: 0; color: #a1a8b3; max-width: 680px">Alex saw plain text with nothing moving, so the page looked stuck. Pick one option for each question below. Your reply fills in at the bottom of this card as you pick.</p>
+<div style="background: #15151c; border: 1px solid #2f2f3c; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center">
+<div style="font-weight: 600; font-size: 18px">3 decisions</div>
+<a href="#confirm-1" style="text-decoration: none">1 · While it confirms</a>
+<a href="#confirm-2" style="text-decoration: none">2 · Once it's confirmed</a>
+<a href="#confirm-3" style="text-decoration: none">3 · A refresh or second open</a>
+</div>
+<div style="color: #a1a8b3; font-size: 15px">My picks: 1A, 2B, 3B. Each pick has a Why? beside it.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div style="flex: 1 1 260px; background: #0a0a0f; border: 1px solid #2f2f3c; border-radius: 10px; padding: 12px 14px; font-family: ui-monospace, Menlo, monospace; font-size: 17px">{{reply}}</div>
+<button type="button" onClick="{{copy}}" style="font: inherit; font-weight: 600; min-height: 46px; padding: 0 20px; border-radius: 10px; border: 1px solid #34d399; background: #34d399; color: #0a0a0f; cursor: pointer">{{copyLabel}}</button>
+<button type="button" onClick="{{reset}}" style="font: inherit; min-height: 46px; padding: 0 16px; border-radius: 10px; border: 1px solid #2f2f3c; background: #15151c; color: #e5e7eb; cursor: pointer">Use my picks</button>
+</div>
+</div>
+</header>
+
+<section id="confirm-1" style="display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; color: #a1a8b3">Confirm 1</div>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.25">What should the page show while it confirms?</h2>
+<p style="margin: 0; color: #a1a8b3">Today it shows "Confirming your email address…" in plain text, with nothing moving, for up to 15 seconds.</p>
+<div class="opts">
+<button type="button" onClick="{{pick1A}}" style="font: inherit; color: #e5e7eb; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; transition: background .2s, border-color .2s; background: {{bg1A}}; border: 2px solid {{bd1A}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-weight: 700; font-size: 18px">1A · Moving bar</span><span style="font-size: 13px; background: #10322a; color: #34d399; border-radius: 999px; padding: 2px 10px">My pick</span></div>
+<div style="background: #0a0a0f; border: 1px solid #2f2f3c; border-radius: 18px; padding: 36px 22px; display: flex; flex-direction: column; gap: 10px; min-height: 180px; box-sizing: border-box; justify-content: center">
+<div style="font-weight: 600">Confirming your email address…</div>
+<div style="height: 6px; border-radius: 3px; background: #334155; overflow: hidden"><div class="busy" style="height: 100%; background: linear-gradient(90deg, #34d399, #38bdf8, #a7f3d0, #38bdf8, #34d399); background-size: 200% 100%"></div></div>
+<div style="color: #a1a8b3; font-size: 14px">This can take up to 15 seconds. Please keep this page open.</div>
+</div>
+<div style="color: #a1a8b3; font-size: 14px">The same bar people see while they sign in.</div>
+</button>
+<button type="button" onClick="{{pick1B}}" style="font: inherit; color: #e5e7eb; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; transition: background .2s, border-color .2s; background: {{bg1B}}; border: 2px solid {{bd1B}}">
+<div style="font-weight: 700; font-size: 18px">1B · Small spinner</div>
+<div style="background: #0a0a0f; border: 1px solid #2f2f3c; border-radius: 18px; padding: 36px 22px; display: flex; flex-direction: column; gap: 10px; min-height: 180px; box-sizing: border-box; justify-content: center">
+<div style="display: flex; gap: 12px; align-items: center"><div class="spin" aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid #334155; border-top-color: #34d399; flex: none"></div><div style="font-weight: 600">Confirming your email address…</div></div>
+<div style="color: #a1a8b3; font-size: 14px">This can take up to 15 seconds. Please keep this page open.</div>
+</div>
+<div style="color: #a1a8b3; font-size: 14px">Smaller, but new to the app.</div>
+</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><button type="button" onClick="{{toggleWhy1}}" style="align-self: flex-start; font: inherit; font-size: 14px; background: none; border: 0; color: #34d399; cursor: pointer; padding: 6px 0">Why 1A?</button>
+<sc-if value="{{why1}}" hint-placeholder-val="{{ false }}"><div style="color: #e5e7eb; font-size: 15px">It reuses the bar people already know from signing in, so the map feels like one app.</div></sc-if></div>
+</section>
+
+<section id="confirm-2" style="display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; color: #a1a8b3">Confirm 2</div>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.25">What should people see once they're confirmed?</h2>
+<p style="margin: 0; color: #a1a8b3">Today it's one line of text and no way onward.</p>
+<div class="opts">
+<button type="button" onClick="{{pick2A}}" style="font: inherit; color: #e5e7eb; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; transition: background .2s, border-color .2s; background: {{bg2A}}; border: 2px solid {{bd2A}}">
+<div style="font-weight: 700; font-size: 18px">2A · Message only</div>
+<div style="background: #0a0a0f; border: 1px solid #2f2f3c; border-radius: 18px; padding: 36px 22px; display: flex; flex-direction: column; gap: 10px; min-height: 200px; box-sizing: border-box; justify-content: center">
+<div>Thanks, your email is confirmed. You can now update Sustainable Milton through the forms on the map.</div>
+</div>
+<div style="color: #a1a8b3; font-size: 14px">As it is today, with the group's name fixed.</div>
+</button>
+<button type="button" onClick="{{pick2B}}" style="font: inherit; color: #e5e7eb; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; transition: background .2s, border-color .2s; background: {{bg2B}}; border: 2px solid {{bd2B}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-weight: 700; font-size: 18px">2B · Check mark and a button</span><span style="font-size: 13px; background: #10322a; color: #34d399; border-radius: 999px; padding: 2px 10px">My pick</span></div>
+<div style="background: #0a0a0f; border: 1px solid #2f2f3c; border-radius: 18px; padding: 28px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; box-sizing: border-box; justify-content: center">
+<div class="pop" aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #34d399; color: #04202a; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+<div>Thanks, your email is confirmed. You can now update Sustainable Milton through the forms on the map.</div>
+<span style="align-self: flex-start; background: #34d399; color: #0a0a0f; font-weight: 600; border-radius: 8px; padding: 9px 16px">Open the map</span>
+</div>
+<div style="color: #a1a8b3; font-size: 14px">The check pops in once, like the sign-in panel's.</div>
+</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><button type="button" onClick="{{toggleWhy2}}" style="align-self: flex-start; font: inherit; font-size: 14px; background: none; border: 0; color: #34d399; cursor: pointer; padding: 6px 0">Why 2B?</button>
+<sc-if value="{{why2}}" hint-placeholder-val="{{ false }}"><div style="color: #e5e7eb; font-size: 15px">On Dec 6 you asked for "a little animation to confirm", and the button gives people a next step.</div></sc-if></div>
+</section>
+
+<section id="confirm-3" style="display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; color: #a1a8b3">Confirm 3</div>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.25">What should a refresh or second open say?</h2>
+<p style="margin: 0; color: #a1a8b3">Alex saw "expired or already used" here. Both options below replace that.</p>
+<div class="opts">
+<button type="button" onClick="{{pick3A}}" style="font: inherit; color: #e5e7eb; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; transition: background .2s, border-color .2s; background: {{bg3A}}; border: 2px solid {{bd3A}}">
+<div style="font-weight: 700; font-size: 18px">3A · Same thanks as the first time</div>
+<div style="background: #0a0a0f; border: 1px solid #2f2f3c; border-radius: 18px; padding: 28px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; box-sizing: border-box; justify-content: center">
+<sc-if value="{{withCheck}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #34d399; color: #04202a; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div></sc-if>
+<div>Thanks, your email is confirmed. You can now update Sustainable Milton through the forms on the map.</div>
+<sc-if value="{{withCheck}}" hint-placeholder-val="{{ true }}"><span style="align-self: flex-start; background: #34d399; color: #0a0a0f; font-weight: 600; border-radius: 8px; padding: 9px 16px">Open the map</span></sc-if>
+</div>
+<div style="color: #a1a8b3; font-size: 14px">What the waiting fix does now.</div>
+</button>
+<button type="button" onClick="{{pick3B}}" style="font: inherit; color: #e5e7eb; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; transition: background .2s, border-color .2s; background: {{bg3B}}; border: 2px solid {{bd3B}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-weight: 700; font-size: 18px">3B · "Already confirmed"</span><span style="font-size: 13px; background: #10322a; color: #34d399; border-radius: 999px; padding: 2px 10px">My pick</span></div>
+<div style="background: #0a0a0f; border: 1px solid #2f2f3c; border-radius: 18px; padding: 28px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; box-sizing: border-box; justify-content: center">
+<sc-if value="{{withCheck}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #34d399; color: #04202a; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div></sc-if>
+<div>You're already confirmed for Sustainable Milton. You can update your group through the forms on the map.</div>
+<sc-if value="{{withCheck}}" hint-placeholder-val="{{ true }}"><span style="align-self: flex-start; background: #34d399; color: #0a0a0f; font-weight: 600; border-radius: 8px; padding: 9px 16px">Open the map</span></sc-if>
+</div>
+<div style="color: #a1a8b3; font-size: 14px">Shown with your Confirm 2 pick.</div>
+</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><button type="button" onClick="{{toggleWhy3}}" style="align-self: flex-start; font: inherit; font-size: 14px; background: none; border: 0; color: #34d399; cursor: pointer; padding: 6px 0">Why 3B?</button>
+<sc-if value="{{why3}}" hint-placeholder-val="{{ false }}"><div style="color: #e5e7eb; font-size: 15px">It's what you told Alex we'd change it to: telling people they're already confirmed.</div></sc-if></div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { p1: 'A', p2: 'B', p3: 'B', why1: false, why2: false, why3: false, copied: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const mine = s.p1 === 'A' && s.p2 === 'B' && s.p3 === 'B';
+    const reply = mine ? 'Confirm: OK' : 'Confirm 1' + s.p1 + ', 2' + s.p2 + ', 3' + s.p3;
+    const card = (k, on) => ({ ['bg' + k]: on ? '#10322a' : '#15151c', ['bd' + k]: on ? '#34d399' : '#2f2f3c' });
+    const set = (k, v) => () => this.setState({ [k]: v, copied: false });
+    return {
+      reply,
+      copyLabel: s.copied ? 'Copied' : 'Copy reply',
+      copy: () => { try { navigator.clipboard.writeText(reply); } catch (e) {} this.setState({ copied: true }); },
+      reset: () => this.setState({ p1: 'A', p2: 'B', p3: 'B', copied: false }),
+      pick1A: set('p1', 'A'), pick1B: set('p1', 'B'),
+      pick2A: set('p2', 'A'), pick2B: set('p2', 'B'),
+      pick3A: set('p3', 'A'), pick3B: set('p3', 'B'),
+      ...card('1A', s.p1 === 'A'), ...card('1B', s.p1 === 'B'),
+      ...card('2A', s.p2 === 'A'), ...card('2B', s.p2 === 'B'),
+      ...card('3A', s.p3 === 'A'), ...card('3B', s.p3 === 'B'),
+      withCheck: s.p2 === 'B',
+      why1: s.why1, why2: s.why2, why3: s.why3,
+      toggleWhy1: () => this.setState({ why1: !s.why1 }),
+      toggleWhy2: () => this.setState({ why2: !s.why2 }),
+      toggleWhy3: () => this.setState({ why3: !s.why3 }),
+    };
+  }
+}
+</script>
+</body>
+</html>
