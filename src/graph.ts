@@ -119,6 +119,12 @@ export const DEFAULT_GRAPH_SETTINGS: GraphSettings = {
   focusCoalSize: 1, // Oct 29: coalitions around an opened org were too big (up to 80% of it); now about 45%
 };
 
+/** Every group's place in the layout, and the zoom (see Graph.layout). */
+export interface MapLayout {
+  pos: Record<string, [number, number]>;
+  t: { k: number; x: number; y: number };
+}
+
 export interface Graph {
   setVisibleCoalitions(ids: Set<string>): void;
   /** Center on any node (coalition or org). */
@@ -133,6 +139,12 @@ export interface Graph {
   exitFocus(): void;
   /** Reset the view if nothing is on screen. */
   ensureInView(): void;
+  /** Where every group sits now, and the zoom: a rebuild with newer data takes them over (adoptLayout). */
+  layout(): MapLayout;
+  /** Put every group where `l` has it and show the same view, with no fitting or settling of its own. */
+  adoptLayout(l: MapLayout): void;
+  /** Stop the layout's physics (this copy of the map is being replaced). */
+  dispose(): void;
   /** The "org-to-org connections" checkbox, for the host page to place (the sidebar). */
   orgLinkToggle(): HTMLElement;
   updateSettings(partial: Partial<GraphSettings>): void;
@@ -2685,6 +2697,26 @@ export function createGraph(
     },
     bubblesOn() {
       return settings.showBubbles;
+    },
+    layout() {
+      const pos: Record<string, [number, number]> = {};
+      for (const n of allNodes) if (n.x !== undefined && n.y !== undefined) pos[n.id] = [n.x, n.y];
+      return { pos, t: { k: currentTransform.k, x: currentTransform.x, y: currentTransform.y } };
+    },
+    adoptLayout(l) {
+      let kept = 0;
+      for (const n of allNodes) {
+        const p = l.pos[n.id];
+        if (p) { n.x = p[0]; n.y = p[1]; n.vx = 0; n.vy = 0; kept++; }
+      }
+      didInitialFit = true; // this view stays: no fitting of its own
+      svg.interrupt();
+      svg.call(zoom.transform, d3.zoomIdentity.translate(l.t.x, l.t.y).scale(l.t.k));
+      sim.alpha(kept === allNodes.length ? 0.005 : 0.05).restart(); // draws them there; a new group finds its place
+    },
+    dispose() {
+      sim.stop();
+      focusSim?.stop();
     },
   };
 

@@ -1,3 +1,4 @@
+import { trackDispose } from "./remount";
 // Two whole-site display modes, remembered in this browser:
 //  - Large print: bigger text and buttons, fewer things on screen (no item dots around groups, no legend, no
 //    Topics page), for anyone who finds the full map too busy or too small to read.
@@ -34,6 +35,7 @@ const root = document.documentElement;
 const subs = new Set<() => void>();
 export function onDisplayChange(f: () => void) {
   subs.add(f);
+  trackDispose(() => subs.delete(f)); // a copy of the map replaced by newer data stops listening (src/remount.ts)
 }
 
 export const lowPower = () => root.classList.contains("low-power");

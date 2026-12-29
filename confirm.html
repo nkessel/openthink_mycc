@@ -15,7 +15,7 @@
       .loading{max-width:760px;margin:0 auto;padding:40px 0 0}
       .loading .t{font-weight:600;font-size:1.15em}.loading .n{color:#a1a8b3;font-size:.95em;min-height:1.5em;margin:2px 0 14px}
       .lbar{height:8px;border-radius:99px;background:#2f2f3c;overflow:hidden}
-      #loading-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#34d399,#38bdf8);transition:width .3s linear}
+      #loading-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#34d399,#38bdf8);will-change:width} /* moved every frame by the script below, so no CSS transition (Dec 23) */
       .eta{color:#a1a8b3;font-size:.85em;margin-top:6px;min-height:1.3em}
       .sk{background:#15151c;border:1px solid #2f2f3c;border-radius:12px;padding:16px;margin:16px 0}
       .sk i{display:block;height:12px;border-radius:6px;margin:10px 0;background:linear-gradient(90deg,#1f1f29 25%,#2a2a36 50%,#1f1f29 75%);background-size:200% 100%;animation:sh 1.4s linear infinite}
@@ -33,14 +33,48 @@
       <div class="sk" aria-hidden="true"><i style="width:35%"></i><i style="width:75%"></i></div>
     </div></div>
     <script>
-      // Round 7 (Nov 20): the bar plans for 14 s (the page usually takes about 7), so it finishes early, never late.
+      // Dec 23 (Nathan: "make sure the loading bars are actually smooth"): the bar used to plan for 14 s while the page
+      // usually takes about 7, so it sat near half and the page then cut in. Now it paces itself by how long the page
+      // took last time on this device, glides every frame, slows near the end instead of stopping, and fills the
+      // last stretch smoothly before the page appears (confirm.ts calls __loadingDone).
       (function () {
-        var PLAN = 14000, t0 = Date.now(), bar = document.getElementById("loading-bar"), eta = document.getElementById("loading-eta");
-        window.__loadingTimer = setInterval(function () {
-          var t = Date.now() - t0, left = Math.ceil((PLAN - t) / 1000);
-          if (bar) bar.style.width = Math.min(95, (t / PLAN) * 95) + "%";
-          if (eta) eta.textContent = left > 1 ? "About " + left + " seconds left" : "Almost done…";
-        }, 250);
+        var KEY = "confirm.loadMs", expected = 7000;
+        try { var v = +localStorage.getItem(KEY); if (v > 800 && v < 60000) expected = v; } catch (e) {}
+        var bar = document.getElementById("loading-bar"), eta = document.getElementById("loading-eta");
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var t0 = performance.now(), shown = 0, stopped = false, lastEta = -1;
+        // 0 to 90% over the expected time, easing out; past it, creeping toward 98% so it never looks stuck.
+        function target(t) {
+          if (t < expected) { var f = t / expected; return 0.9 * (1 - Math.pow(1 - f, 2)); }
+          return 0.9 + 0.08 * (1 - Math.exp(-(t - expected) / expected));
+        }
+        function paint(p) { if (bar) bar.style.width = (p * 100).toFixed(2) + "%"; }
+        function frame() {
+          if (stopped) return;
+          var t = performance.now() - t0;
+          shown = target(t);
+          paint(shown);
+          var left = Math.ceil((expected - t) / 1000);
+          if (eta && left !== lastEta) { lastEta = left; eta.textContent = left > 1 ? "About " + left + " seconds left" : "Almost done\u2026"; }
+          requestAnimationFrame(frame);
+        }
+        if (reduce) { // no gliding: a calm step every half second
+          window.__loadingTimer = setInterval(function () { shown = target(performance.now() - t0); paint(shown); }, 500);
+        } else requestAnimationFrame(frame);
+        window.__loadingStop = function () { stopped = true; clearInterval(window.__loadingTimer); };
+        // Fill the rest of the bar smoothly, then run done (the page appears once the bar is full).
+        window.__loadingDone = function (done) {
+          window.__loadingStop();
+          var ms = performance.now() - t0;
+          try { localStorage.setItem(KEY, String(Math.round(expected * 0.4 + ms * 0.6))); } catch (e) {}
+          if (eta) eta.textContent = "Done!";
+          var from = shown, span = reduce ? 0 : Math.round(220 + 260 * (1 - from)), s0 = performance.now();
+          (function fill() {
+            var f = span ? Math.min(1, (performance.now() - s0) / span) : 1;
+            paint(from + (1 - from) * (1 - Math.pow(1 - f, 3)));
+            if (f < 1) requestAnimationFrame(fill); else setTimeout(done, reduce ? 0 : 120);
+          })();
+        };
       })();
     </script>
     <div class="bar" id="bar" role="region" aria-label="Save or submit" hidden>

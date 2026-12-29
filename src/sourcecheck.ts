@@ -2,7 +2,7 @@
 //  - src/source-check.json holds the results of the last check of every item's page
 //    (research/verification/*.csv): moved links, changed dates and reworded names are corrected, and items whose
 //    page is gone, never named them, or exists only in an email are left off.
-//  - Then any item with no web link (link, or an event's RSVP link) is left off too.
+//  - Then any item with no web link (link, or an event's RSVP link) is left off too, unless its group verified it.
 //  - `add` lists checked items that aren't in the sheet yet (e.g. MYCC's ways to get involved, from its public
 //    Linktree); they're added to their group if it doesn't already have them.
 // The sheet menu "Apply the source check" makes the same changes in the sheet; after that this changes nothing.
@@ -21,16 +21,19 @@ const add = ((CHECK as { add?: Record<string, Adds> }).add ?? {}) as Record<stri
 const addById = new Map<string, Record<string, unknown>>(
   Object.values(add).flatMap((a) => [...(a.events ?? []), ...(a.projects ?? []), ...(a.actions ?? [])].map((x) => [x.id, x as unknown as Record<string, unknown>])),
 );
-const clean = <T extends { id: string; link?: string | null; rsvp_link?: string | null }>(xs: T[] | undefined): T[] | undefined =>
+const isVerified = (x: { verified?: boolean }) => x.verified === true;
+
+// An item its group has verified (on its review page or a form) needs no web page: the group itself vouches for it.
+// (Dec 27: LORAX's verified "Sustainability and Healthcare Conference" has no link, so it was left off the map and
+// out of the group's details pane, Past section included.)
+const clean = <T extends { id: string; link?: string | null; rsvp_link?: string | null; verified?: boolean }>(xs: T[] | undefined): T[] | undefined =>
   xs
     ?.filter((x) => !remove.has(x.id))
     .map((x) => (fix[x.id] || addById.has(x.id) ? { ...x, ...addById.get(x.id), ...fix[x.id] } : x))
-    .filter((x) => hasPage(x.link) || hasPage(x.rsvp_link));
+    .filter((x) => isVerified(x) || hasPage(x.link) || hasPage(x.rsvp_link));
 
 /** Group fields the check corrected (e.g. MYCC's website → its own Linktree, where people join). */
 const groups = ((CHECK as { groups?: Record<string, Record<string, string>> }).groups ?? {});
-
-const isVerified = (x: { verified?: boolean }) => x.verified === true;
 
 export function checkSources(d: DataFile): DataFile {
   for (const g of [...d.coalitions, ...d.organizations]) {

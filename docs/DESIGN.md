@@ -2,6 +2,12 @@
 
 Nathan's design decisions and feedback, in his words, newest first. Add new entries at the top with the date.
 
+## 2026-12-17: New group's thanks once its email is confirmed (Confirm 2)
+
+> "Thanks for updating the map! A member of our team reviews each new group before it goes on the map. We'll send you an email when [group] has been approved."
+
+Built Dec 25 in the sheet script (SignIn.gs `submitAs_`): a new group that confirms its email and waits in Needs Review now sees this, with its name in place of [group]. It shows once the sheet script is pasted and deployed as a new version.
+
 ## 2026-12-22: Loading bar
 
 > "the load bar should be less jumpy"
