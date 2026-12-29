@@ -11,6 +11,7 @@ import { coalitionLabel, formAnswers, orgLabel } from "./fab";
 import { h } from "./dom";
 import { attachPlaceSuggest } from "./placeSuggest";
 import { emailBox, googleButton, googleEnabled, HEADS_UP, onSessionChange, session, signOut, submitSignedIn, waitBox, type Answers } from "./auth";
+import { count as countUse } from "./usage";
 
 type Field = { entry: string; type: number; choices?: string[] };
 const forms = FIELDS as Record<string, Record<string, Field>>;
@@ -77,6 +78,7 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
   const fields = forms[kind];
   if (!fields || !data) return false;
   const editing = !!item && !opts.copy;
+  countUse("Form opened", { form: kind, editing });
   const orgs = data.organizations;
   // Dec 6 (Nathan): the Group field takes coalitions too (the sheet script files a coalition typed there as the
   // coalition: normalizeTyped_ in apps-script/Code.gs).
@@ -602,7 +604,7 @@ export function openQuickForm(kind: Kind, context: GraphNode | null, item: Item 
     const r = await submitSignedIn(kind, answers());
     submit.disabled = false;
     status.textContent = r.ok ? r.message : r.error || "That didn't work. Please try again.";
-    if (r.ok) { finished = true; renderFoot(); }
+    if (r.ok) { finished = true; renderFoot(); countUse("Form sent", { form: kind, how: "signed in" }); }
   });
 
   built = true;

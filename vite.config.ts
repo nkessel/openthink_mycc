@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { UMAMI_DOMAIN, UMAMI_WEBSITE_ID } from "./src/usage.config";
 import { createHash } from "node:crypto";
 import MAP from "./map.config";
 import { resolveRegion } from "./src/map-config";
@@ -86,10 +87,36 @@ function mapConfig(): Plugin {
   };
 }
 
+/** Adds the Umami counting script (src/usage.config.ts) to each built page once its Website ID is set.
+ *  Skips confirm.html, whose links carry each group's private token. The tag counts only on the live domain,
+ *  and leaves out query strings (login links) and #tabs (the map counts tab changes itself, by name). */
+function usage(): Plugin {
+  const ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(UMAMI_WEBSITE_ID);
+  return {
+    name: "umami-usage",
+    apply: "build",
+    transformIndexHtml(html, ctx) {
+      if (!ok || /confirm\.html$/.test(ctx.filename)) return html;
+      return [{
+        tag: "script",
+        injectTo: "head",
+        attrs: {
+          defer: true,
+          src: "https://cloud.umami.is/script.js",
+          "data-website-id": UMAMI_WEBSITE_ID,
+          "data-domains": UMAMI_DOMAIN,
+          "data-exclude-search": "true",
+          "data-exclude-hash": "true",
+        },
+      }];
+    },
+  };
+}
+
 export default defineConfig({
   // Relative base so the built site works on GitHub Pages (served from /<repo>/)
   base: "./",
-  plugins: [versionFile(), mapConfig()],
+  plugins: [versionFile(), mapConfig(), usage()],
   build: {
     rollupOptions: {
       input: { main: resolve(__dirname, "index.html"), confirm: resolve(__dirname, "confirm.html"), about: resolve(__dirname, "about.html"), privacy: resolve(__dirname, "privacy.html"), make: resolve(__dirname, "make-your-own.html") },
